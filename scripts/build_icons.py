@@ -33,6 +33,11 @@ def used_icons() -> set[str]:
     for p in data:
         names.update(f['icon'] for f in p['features'])
         names.update(v['icon'] for v in p['app']['views'])
+    import re
+    for js in list((ROOT / 'assets' / 'js').rglob('*.js')) + list((ROOT / 'demos').rglob('*.js')):
+        names.update(re.findall(r'''\bicon\(\s*['"]([a-z0-9-]+)['"]''', js.read_text()))
+    for page in list(ROOT.glob('*.html')) + list((ROOT / 'demos').rglob('*.html')):
+        names.update(re.findall(r'lucide\.svg#i-([a-z0-9-]+)', page.read_text()))
     names.discard('sparkle')  # banned decoration; never shipped
     return names
 

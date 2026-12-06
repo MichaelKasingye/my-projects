@@ -169,7 +169,7 @@ def ctas(p, size='btn-lg'):
         return (f'<a class="btn btn-primary {size}" href="login.html" data-launch>{icon("arrow-right", "icon-sm")} Launch demo</a>'
                 f'<a class="btn {size}" href="{interest}" {di}>Express interest</a>')
     return (f'<a class="btn btn-primary {size}" href="{interest}" {di} data-launch>Prototype in build — register interest</a>'
-            f'<a class="btn {size}" href="#problem">Read the problem</a>')
+            f'<a class="btn {size}" href="./#problem">Read the problem</a>')
 
 
 def section(p, key):
@@ -235,7 +235,7 @@ def hero(p):
     if comp == 'metrics-led':
         items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in p['story']['outcomes'])
         return (f'<header class="lp-hero"><div class="lp-wrap lp-metrics-hero"><div>{copy}</div>'
-                f'<div><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures.</p></div></div></header>')
+                f'<div id="outcomes"><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures, based on the prototype\'s fictional data.</p></div></div></header>')
     if comp == 'map-led':
         return f'<header class="lp-hero"><div class="lp-wrap lp-split"><div>{copy}</div><div>{domain_map(p)}</div></div></header>'
     if comp == 'story':
@@ -326,7 +326,7 @@ def login(p):
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
 {body}
 </main>
-{'<script type="module">import { wireLogin } from "../../assets/js/core/demo-auth.js"; wireLogin(document.querySelector("[data-login]"));</script>' if is_complete(p) else '<script type="module" src="../../assets/js/landing.js"></script>'}
+<script type="module" src="../../assets/js/{'login' if is_complete(p) else 'landing'}.js"></script>
 </body>
 </html>
 '''

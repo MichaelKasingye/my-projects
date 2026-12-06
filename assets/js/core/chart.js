@@ -52,7 +52,7 @@ export function lineChart(o) {
 /** Vertical bar chart. values: [{label, value, cls?}] */
 export function barChart(o) {
   const W = o.width || 640; const H = o.height || 220; const P = { l: 40, r: 8, t: 12, b: 28 };
-  const max = o.max ?? Math.max(...o.values.map((v) => v.value), 0) * 1.1 || 1;
+  const max = o.max ?? (Math.max(...o.values.map((v) => v.value), 0) * 1.1 || 1);
   const y = scale(0, max, H - P.b, P.t);
   const bw = (W - P.l - P.r) / o.values.length;
   const yt = ticks(0, max, 4);
@@ -68,7 +68,7 @@ export function barChart(o) {
 /** Horizontal bars, good for ranked categories. */
 export function hBarChart(o) {
   const W = o.width || 520; const row = 26; const H = o.values.length * row + 8; const L = o.labelWidth || 140;
-  const max = o.max ?? Math.max(...o.values.map((v) => v.value), 0) || 1;
+  const max = o.max ?? (Math.max(...o.values.map((v) => v.value), 0) || 1);
   const x = scale(0, max, 0, W - L - 56);
   return html`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title}">
     ${o.values.map((v, i) => html`<text class="tick" x="${L - 8}" y="${i * row + 17}" text-anchor="end">${v.label}</text>

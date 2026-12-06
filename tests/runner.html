@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test runner · Proofroom</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  body { padding: 1.5rem; }
+  .runner-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; margin-top: 1rem; }
+  .runner-table td { border-bottom: 1px solid var(--brand-border); padding: 0.35rem 0.5rem; vertical-align: top; white-space: pre-wrap; }
+  .runner-table tr[data-ok="false"] td { color: #a3261b; }
+  .runner-frame { border: 1px solid var(--brand-border); height: 800px; width: 1440px; max-width: none; background: #fff; display: block; margin-top: 1rem; }
+</style>
+</head>
+<body data-site="portfolio">
+<main id="main">
+  <h1 class="h2">Browser tests</h1>
+  <p class="t-sm muted">Options: <code>?group=unit,portfolio,products,axe</code> <code>?only=halden-care</code> <code>?shard=1/4</code> <code>?axe=0</code></p>
+  <p aria-live="polite" data-summary>Loading tests&#8230;</p>
+  <table class="runner-table"><tbody data-out></tbody></table>
+  <iframe class="runner-frame" title="Page under test"></iframe>
+</main>
+<script>
+  // If runner.js cannot load (for example a syntax error in an imported module), report that instead of hanging.
+  window.__TEST_RESULTS__ = { done: false, passed: 0, failed: 0, results: [] };
+  window.addEventListener('error', function (e) {
+    if (window.__RUNNER_STARTED__) return;
+    window.__TEST_RESULTS__ = { done: true, passed: 0, failed: 1, results: [{ name: 'runner load', ok: false, error: String(e.message) + ' @ ' + e.filename }] };
+  });
+</script>
+<script type="module" src="runner.js"></script>
+</body>
+</html>

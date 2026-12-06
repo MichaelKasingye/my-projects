@@ -34,7 +34,7 @@ export function createTour({ product, store, events = {}, onInterest }) {
         <button class="btn btn-quiet btn-icon btn-sm" type="button" data-tour-close aria-label="Hide the tour">${icon('x', 'icon-sm')}</button>
       </div>
       <ol>${steps.map((s, i) => html`<li data-done="${done.has(i)}">
-        <a href="#/${s.viewKey}" data-tour-step="${i}"><span class="tick" aria-hidden="true">${done.has(i) ? '✓' : i + 1}</span>
+        <a href="#/${s.viewKey}" data-tour-step="${i}"><span class="tick" aria-hidden="true">${done.has(i) ? icon('check', 'icon-sm') : i + 1}</span>
         <span class="step-text">${s.step}</span><span class="sr-only">${done.has(i) ? '(done)' : ''}</span></a></li>`)}
       </ol>
       <div class="tour-outcome" data-tour-outcome>

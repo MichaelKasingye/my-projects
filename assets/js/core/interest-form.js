@@ -85,7 +85,7 @@ function renderReview(el, msg, rules, form) {
   review.hidden = false;
   setHTML(review, html`
     <h2 class="h3" tabindex="-1" data-review-title>Your message is ready</h2>
-    <p class="muted" style="margin:.4rem 0 1rem">Send it by email or WhatsApp and we'll get back to you. Nothing has been sent yet.</p>
+    <p class="muted" style="margin:.4rem 0 1rem">Send it by email or WhatsApp and we'll get back to you. Nothing leaves this page until you do.</p>
     <div class="panel" style="padding:1rem;white-space:pre-wrap;font-size:var(--fs-sm)" data-message-preview>${text}</div>
     ${mail.trimmed ? html`<p class="t-xs muted" style="margin-top:.5rem">The email link carries a shortened version. Use Copy message for the full text.</p>` : ''}
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">

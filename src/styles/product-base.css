@@ -185,7 +185,7 @@
   .tab[aria-selected="true"] { color: var(--brand-text); border-bottom-color: var(--brand-primary); }
   .tab:focus-visible { outline: 2px solid var(--brand-primary-ink); }
   .seg { display: inline-flex; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); overflow: hidden; }
-  .seg button { all: unset; cursor: pointer; padding: 0.35rem 0.7rem; font-size: var(--fs-xs); font-weight: 700; color: var(--brand-muted); }
+  .seg button { all: unset; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; padding: 0.35rem 0.7rem; font-size: var(--fs-xs); font-weight: 700; color: var(--brand-muted); }
   .seg button[aria-pressed="true"] { background: var(--brand-primary); color: var(--brand-on-primary); }
   .seg button:focus-visible { outline: 2px solid var(--brand-primary-ink); outline-offset: -2px; }
 
