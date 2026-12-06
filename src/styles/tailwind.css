@@ -1,0 +1,51 @@
+/* Single Tailwind entry. Compiled by scripts/build_css.py into assets/css/site.css. Never edit the output. */
+@import "tailwindcss" source(none);
+
+@source "../../*.html";
+@source "../../demos";
+@source "../../assets/js";
+@source "../../dev";
+@source "../../tests/runner.html";
+
+@theme {
+  /* The default palette is disabled: only semantic tokens exist. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-brand: var(--brand-primary);
+  --color-on-brand: var(--brand-on-primary);
+  --color-brand-ink: var(--brand-primary-ink);
+  --color-brand-2: var(--brand-secondary);
+  --color-accent: var(--brand-accent);
+  --color-canvas: var(--brand-bg);
+  --color-surface: var(--brand-surface);
+  --color-ink: var(--brand-text);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-border);
+  --color-tint: var(--brand-tint);
+  --color-ok: var(--status-ok);
+  --color-warn: var(--status-warn);
+  --color-danger: var(--status-danger);
+  --color-info: var(--status-info);
+
+  /* Arial only. Serif and mono families are reset so they cannot be used. */
+  --font-*: initial;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+
+  /* Radius follows the product's radius choice. */
+  --radius-*: initial;
+  --radius-ui: var(--brand-radius);
+  --radius-full: 9999px;
+
+  /* Restrained shadows only (no coloured glows). */
+  --shadow-*: initial;
+  --shadow-hair: 0 1px 0 rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.05);
+  --shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.18);
+
+  --blur-*: initial;
+}
+
+@import "./product-base.css";
+@import "./portfolio.css";
+@import "./landing.css";

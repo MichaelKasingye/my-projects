@@ -1,0 +1,2 @@
+# Dev-only tooling. Nothing installed here is ever served to the browser.
+playwright==1.65.3

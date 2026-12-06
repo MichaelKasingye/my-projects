@@ -1,0 +1,110 @@
+{
+ "required": [
+  "fullName",
+  "email",
+  "country",
+  "interestType",
+  "message"
+ ],
+ "maxLength": {
+  "fullName": 80,
+  "email": 120,
+  "phone": 30,
+  "organisation": 120,
+  "message": 1000
+ },
+ "emailPattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+ "phonePattern": "^[+0-9 ()-]{6,30}$",
+ "minMessageLength": 10,
+ "types": [
+  {
+   "value": "PROTOTYPE",
+   "label": "I'm interested in this prototype"
+  },
+  {
+   "value": "CUSTOMISED",
+   "label": "I'd like a customised version"
+  },
+  {
+   "value": "SIMILAR",
+   "label": "Develop a similar solution for us"
+  },
+  {
+   "value": "IDEA",
+   "label": "I have a related software idea"
+  },
+  {
+   "value": "PARTNERSHIP",
+   "label": "Partnership or collaboration"
+  }
+ ],
+ "countries": [
+  "Argentina",
+  "Australia",
+  "Austria",
+  "Bangladesh",
+  "Belgium",
+  "Botswana",
+  "Brazil",
+  "Cameroon",
+  "Canada",
+  "Chile",
+  "China",
+  "Colombia",
+  "Côte d'Ivoire",
+  "Czechia",
+  "Denmark",
+  "Egypt",
+  "Ethiopia",
+  "Finland",
+  "France",
+  "Germany",
+  "Ghana",
+  "Greece",
+  "India",
+  "Indonesia",
+  "Ireland",
+  "Israel",
+  "Italy",
+  "Japan",
+  "Jordan",
+  "Kenya",
+  "Malaysia",
+  "Mexico",
+  "Morocco",
+  "Mozambique",
+  "Netherlands",
+  "New Zealand",
+  "Nigeria",
+  "Norway",
+  "Pakistan",
+  "Peru",
+  "Philippines",
+  "Poland",
+  "Portugal",
+  "Qatar",
+  "Romania",
+  "Rwanda",
+  "Saudi Arabia",
+  "Senegal",
+  "Singapore",
+  "South Africa",
+  "South Korea",
+  "Spain",
+  "Sweden",
+  "Switzerland",
+  "Tanzania",
+  "Thailand",
+  "Türkiye",
+  "Uganda",
+  "Ukraine",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "Vietnam",
+  "Zambia",
+  "Zimbabwe",
+  "Other"
+ ],
+ "mailtoMaxLength": 1800
+}

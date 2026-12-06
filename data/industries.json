@@ -1,0 +1,210 @@
+[
+ {
+  "slug": "healthcare",
+  "name": "Healthcare & medical technology",
+  "description": "Patient portals, virtual care, clinical documentation and practice systems.",
+  "icon": "ind-healthcare",
+  "accent": "#1D5FA8",
+  "status": "live"
+ },
+ {
+  "slug": "mental-health-wellness",
+  "name": "Mental health & wellness",
+  "description": "Companions, meditation, sleep and therapy matching for everyday wellbeing.",
+  "icon": "ind-mental-health-wellness",
+  "accent": "#3F6E5A",
+  "status": "live"
+ },
+ {
+  "slug": "insurance",
+  "name": "Insurance",
+  "description": "Quoting, policy administration, claims, damage assessment and fraud detection.",
+  "icon": "ind-insurance",
+  "accent": "#1F3A5F",
+  "status": "live"
+ },
+ {
+  "slug": "agriculture",
+  "name": "Agriculture",
+  "description": "Field operations, crop monitoring, smallholder credit and parametric cover.",
+  "icon": "ind-agriculture",
+  "accent": "#2E5E2A",
+  "status": "live"
+ },
+ {
+  "slug": "construction",
+  "name": "Construction",
+  "description": "Project management, site massing, snagging, progress tracking and home building.",
+  "icon": "ind-construction",
+  "accent": "#BF4A0E",
+  "status": "live"
+ },
+ {
+  "slug": "real-estate",
+  "name": "Real estate",
+  "description": "Home search, property management, commercial analytics and virtual tours.",
+  "icon": "ind-real-estate",
+  "accent": "#1B4D89",
+  "status": "live"
+ },
+ {
+  "slug": "retail-ecommerce",
+  "name": "Retail & e-commerce",
+  "description": "Merchant admin, marketplace selling, wholesale, POS, marketing and support.",
+  "icon": "ind-retail-ecommerce",
+  "accent": "#0F6E5A",
+  "status": "live"
+ },
+ {
+  "slug": "restaurants-food",
+  "name": "Restaurants & food services",
+  "description": "Point of sale, reservations, guest CRM, delivery aggregation and inventory.",
+  "icon": "ind-restaurants-food",
+  "accent": "#A4161A",
+  "status": "live"
+ },
+ {
+  "slug": "logistics-supply-chain",
+  "name": "Logistics & supply chain",
+  "description": "Forwarding, visibility, telematics, last-mile dispatch, shipping and load boards.",
+  "icon": "ind-logistics-supply-chain",
+  "accent": "#0F3D5E",
+  "status": "live"
+ },
+ {
+  "slug": "transportation-mobility",
+  "name": "Transportation & mobility",
+  "description": "Ride-hailing, motorcycle taxis, transit planning, navigation and carpooling.",
+  "icon": "ind-transportation-mobility",
+  "accent": "#0057B8",
+  "status": "live"
+ },
+ {
+  "slug": "automotive",
+  "name": "Automotive",
+  "description": "Repair shops, dealerships, vehicle history, online car buying and repair data.",
+  "icon": "ind-automotive",
+  "accent": "#C1121F",
+  "status": "live"
+ },
+ {
+  "slug": "oil-gas",
+  "name": "Oil & gas",
+  "description": "Well planning, market intelligence, process HMI, industrial data and accounting.",
+  "icon": "ind-oil-gas",
+  "accent": "#6F4518",
+  "status": "live"
+ },
+ {
+  "slug": "mining",
+  "name": "Mining",
+  "description": "Geological modelling, mine planning and ore-sorting telemetry.",
+  "icon": "ind-mining",
+  "accent": "#8C4A1F",
+  "status": "live"
+ },
+ {
+  "slug": "space-technology",
+  "name": "Space technology",
+  "description": "Imagery, Earth observation, space situational awareness and ground segments.",
+  "icon": "ind-space-technology",
+  "accent": "#0E5A8A",
+  "status": "live"
+ },
+ {
+  "slug": "aviation",
+  "name": "Aviation",
+  "description": "Flight planning, tracking, analytics, maintenance and airport operations.",
+  "icon": "ind-aviation",
+  "accent": "#0B3954",
+  "status": "live"
+ },
+ {
+  "slug": "maritime",
+  "name": "Maritime",
+  "description": "Vessel tracking, risk, voyage optimisation, chartering, terminals and ship management.",
+  "icon": "ind-maritime",
+  "accent": "#0A4D8C",
+  "status": "live"
+ },
+ {
+  "slug": "beauty-personal-care",
+  "name": "Beauty & personal care",
+  "description": "Salon booking, salon management and virtual try-on.",
+  "icon": "ind-beauty-personal-care",
+  "accent": "#9E3D5C",
+  "status": "live"
+ },
+ {
+  "slug": "fitness-sports",
+  "name": "Fitness & sports",
+  "description": "Activity feeds, coaching, wearables, recovery, studios, teams and video analysis.",
+  "icon": "ind-fitness-sports",
+  "accent": "#1B6CA8",
+  "status": "live"
+ },
+ {
+  "slug": "hr-recruitment",
+  "name": "HR & recruitment",
+  "description": "HCM, global payroll, applicant tracking and candidate sourcing.",
+  "icon": "ind-hr-recruitment",
+  "accent": "#0B5394",
+  "status": "live"
+ },
+ {
+  "slug": "government",
+  "name": "Government & public sector",
+  "description": "Meetings and records, budgets, permits and citizen issue reporting.",
+  "icon": "ind-government",
+  "accent": "#24476B",
+  "status": "live"
+ },
+ {
+  "slug": "cybersecurity",
+  "name": "Cybersecurity",
+  "description": "Endpoint response, cloud posture, identity, edge security and password vaults.",
+  "icon": "ind-cybersecurity",
+  "accent": "#1A4D8F",
+  "status": "live"
+ },
+ {
+  "slug": "telecommunications",
+  "name": "Telecommunications",
+  "description": "Billing and care, network operations and telco CRM.",
+  "icon": "ind-telecommunications",
+  "accent": "#2C5F8A",
+  "status": "live"
+ },
+ {
+  "slug": "nonprofits",
+  "name": "Nonprofits & social impact",
+  "description": "Fundraising, donor retention and corporate giving.",
+  "icon": "ind-nonprofits",
+  "accent": "#2A7F62",
+  "status": "live"
+ },
+ {
+  "slug": "home-services",
+  "name": "Home services",
+  "description": "Scheduling, quoting and dispatch for trades and home-care businesses.",
+  "icon": "ind-home-services",
+  "accent": "#7A5C2E",
+  "status": "planned"
+ },
+ {
+  "slug": "veterinary",
+  "name": "Veterinary",
+  "description": "Practice management and pet-owner tools for veterinary clinics.",
+  "icon": "ind-veterinary",
+  "accent": "#4F6D7A",
+  "status": "planned"
+ },
+ {
+  "slug": "environmental-technology",
+  "name": "Environmental technology",
+  "description": "Emissions tracking, monitoring and reporting for climate and environment teams.",
+  "icon": "ind-environmental-technology",
+  "accent": "#3B6E4F",
+  "status": "planned"
+ }
+]
