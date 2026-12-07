@@ -17,3 +17,40 @@ body[data-product="parasol"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Parasol: a friendly consumer insurer. The quote chat sits beside a receipt-like price; policy lines read as plain sentences. */
+body[data-product="parasol"] .ps-quote { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+@media (min-width: 960px) { body[data-product="parasol"] .ps-quote { grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); } }
+body[data-product="parasol"] .ps-summary { border-top: 4px solid var(--brand-primary); }
+body[data-product="parasol"] .ps-summary .meter { margin-bottom: 1rem; }
+body[data-product="parasol"] .ps-price { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem; }
+body[data-product="parasol"] .ps-lines { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--brand-border); }
+body[data-product="parasol"] .ps-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="parasol"] .ps-policy { display: grid; gap: 1.75rem; align-items: start; }
+body[data-product="parasol"] .ps-side { display: grid; gap: 1.75rem; }
+@media (min-width: 1100px) { body[data-product="parasol"] .ps-policy { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } body[data-product="parasol"] .ps-card { grid-column: 1 / -1; } }
+body[data-product="parasol"] .ps-card { border-left: 4px solid var(--brand-primary); }
+body[data-product="parasol"] .ps-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 1rem 0 0; }
+body[data-product="parasol"] .ps-facts dt { font-size: var(--fs-xs); color: var(--brand-muted); }
+body[data-product="parasol"] .ps-facts dd { margin: 0.15rem 0 0; font-weight: 700; }
+body[data-product="parasol"] .ps-h { margin-bottom: 0.6rem; }
+body[data-product="parasol"] .ps-covers, body[data-product="parasol"] .ps-claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+body[data-product="parasol"] .ps-covers li { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
+body[data-product="parasol"] .ps-cover-top, body[data-product="parasol"] .ps-cover-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; }
+body[data-product="parasol"] .ps-explain { padding: 0.6rem 0.8rem; background: var(--brand-tint); border-radius: var(--brand-radius); }
+body[data-product="parasol"] .ps-claims li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="parasol"] .ps-claim-r { display: grid; justify-items: end; gap: 0.2rem; text-align: right; }
+body[data-product="parasol"] .ps-claimchat { max-width: 46rem; display: flex; flex-direction: column; }
+body[data-product="parasol"] .ps-claimchat .chat { max-height: 32rem; overflow: auto; }
+body[data-product="parasol"] .ps-cf-input { padding: var(--cell-x); border-top: 1px solid var(--brand-border); display: grid; gap: 0.5rem; justify-items: start; }
+body[data-product="parasol"] .ps-cf-form { display: flex; gap: 0.5rem; width: 100%; }
+body[data-product="parasol"] .ps-cf-form .input { flex: 1; min-width: 0; }
+body[data-product="parasol"] .ps-decision { border-left: 4px solid var(--brand-primary); max-width: 100%; }
+body[data-product="parasol"] .ps-decision[data-status="Paid"] { border-left-color: var(--status-ok); }
+body[data-product="parasol"] .ps-decision-head { font-size: var(--fs-lg); font-weight: 700; margin: 0.25rem 0 0.4rem; }
+body[data-product="parasol"] .ps-claimwrap { display: grid; gap: var(--gap); align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { body[data-product="parasol"] .ps-claimwrap { grid-template-columns: minmax(0, 46rem) minmax(16rem, 22rem); } }
+body[data-product="parasol"] .ps-claim-help { display: grid; gap: 0.75rem; padding: 1.25rem; background: var(--brand-tint); border-radius: var(--brand-radius); }
+body[data-product="parasol"] .ps-need { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.45rem; font-size: var(--fs-sm); }
+body[data-product="parasol"] .ps-need li { padding-left: 1.5rem; position: relative; }
+body[data-product="parasol"] .ps-need li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.85rem; height: 0.85rem; border: 2px solid var(--brand-muted); border-radius: 50%; }
+body[data-product="parasol"] .ps-need li[data-done="true"]::before { background: var(--brand-primary); border-color: var(--brand-primary); }

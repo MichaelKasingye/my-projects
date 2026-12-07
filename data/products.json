@@ -2460,7 +2460,9 @@
       "symbol": "parasol"
     },
     "preview": {
-      "alt": "Parasol interface: conversational quote builder"
+      "alt": "Parasol interface: conversational quote builder",
+      "view": "policy",
+      "image": "assets/img/product-previews/parasol.webp"
     },
     "featured": false,
     "features": [
@@ -2523,7 +2525,7 @@
           "label": "My policy",
           "icon": "shield-check",
           "module": "custom",
-          "description": "Coverage, limits and documents."
+          "description": "Coverage, what is left this year, and claims."
         },
         {
           "key": "claim",
@@ -2588,7 +2590,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 13,
@@ -2671,7 +2673,9 @@
       "text": "BC"
     },
     "preview": {
-      "alt": "Bulwark Core interface: insured accounts and their policies"
+      "alt": "Bulwark Core interface: insured accounts and their policies",
+      "view": "policy",
+      "image": "assets/img/product-previews/bulwark-core.webp"
     },
     "featured": false,
     "features": [
@@ -2742,14 +2746,14 @@
           "label": "Billing",
           "icon": "receipt",
           "module": "ledger",
-          "description": "Invoices, installments and delinquency."
+          "description": "Invoices, installments and delinquency. Billing clerks record payments."
         },
         {
           "key": "claims",
           "label": "Claims centre",
           "icon": "folder-open",
           "module": "records-workspace",
-          "description": "Claims with coverage checks."
+          "description": "Claims with a coverage check against the policy term and payment status."
         },
         {
           "key": "desk",
@@ -2809,7 +2813,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 14,

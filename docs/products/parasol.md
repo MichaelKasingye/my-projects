@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Parasol" + parasol |
 | Demo user | Zoe Achterberg, Policyholder (one-click) |
 | Personas | Policyholder |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Getting a home insurance quote takes a 40-field form and a phone call, and filing a claim means waiting days for an adjuster for a stolen bike.
@@ -38,7 +38,7 @@ Report a stolen bicycle in the claim chat, get an instant simulated decision, an
 | Key | Label | Module | Purpose |
 |---|---|---|---|
 | `quote` | Get a quote | assistant | Conversational quote builder. |
-| `policy` | My policy | custom | Coverage, limits and documents. |
+| `policy` | My policy | custom | Coverage, what is left this year, and claims. |
 | `claim` | Claim chat | custom | Report and settle a claim in a chat. |
 | `claims` | Claims | records-workspace | All claims and their status. |
 

@@ -43,7 +43,7 @@ export function mount(el, o) {
     const last = msgs[msgs.length - 1];
     setHTML($('[data-log]', el), html`${msgs.map((m) => html`<div class="bubble ${m.from === 'me' ? 'me' : ''}" data-msg="${m.from}">
       ${m.text.split('\n').map((line, i) => html`${i ? html`<br>` : ''}${line}`)}
-      <div class="t-xs" style="opacity:.7;margin-top:.25rem">${m.from === 'me' ? 'You' : (o.botName || 'Assistant')} · ${fmt.time(m.at)}</div></div>`)}
+      <div class="t-xs" style="opacity:${m.from === 'me' ? 1 : 0.7};margin-top:.25rem">${m.from === 'me' ? 'You' : (o.botName || 'Assistant')} · ${fmt.time(m.at)}</div></div>`)}
       ${busy ? html`<div class="bubble t-xs muted" data-typing>Composing a scripted reply…</div>` : ''}
       ${last && last.from === 'bot' && last.chips?.length && !busy ? html`<div class="chips-row" aria-label="Suggested replies">${last.chips.map((c) => html`<button type="button" class="btn btn-sm" data-chip="${c}">${c}</button>`)}</div>` : ''}`);
     const log = $('[data-log]', el);

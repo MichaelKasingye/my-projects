@@ -17,3 +17,30 @@ body[data-product="bulwark-core"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Bulwark Core: an enterprise core system. Dense tables, ruled term blocks and a re-rating panel that sits beside the form. */
+body[data-product="bulwark-core"] .bw-pol { display: grid; gap: var(--gap); }
+body[data-product="bulwark-core"] .bw-pick { display: grid; gap: 0.35rem; max-width: 34rem; }
+body[data-product="bulwark-core"] .bw-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0; margin: 0; }
+body[data-product="bulwark-core"] .bw-terms > div { padding: 0.25rem 1rem 0.25rem 0; }
+body[data-product="bulwark-core"] .bw-terms dt { font-size: var(--fs-xs); color: var(--brand-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+body[data-product="bulwark-core"] .bw-terms dd { margin: 0.2rem 0 0; font-weight: 700; }
+body[data-product="bulwark-core"] .bw-endorse { border-top: 3px solid var(--brand-primary); }
+body[data-product="bulwark-core"] .bw-endorse-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { body[data-product="bulwark-core"] .bw-endorse-grid { grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); } }
+body[data-product="bulwark-core"] .bw-fields { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+body[data-product="bulwark-core"] .bw-side { padding: 1rem; background: var(--brand-tint); border: 1px solid var(--brand-border); align-self: start; display: grid; gap: 0.6rem; }
+body[data-product="bulwark-core"] .bw-rerate { margin: 0; display: grid; gap: 0.45rem; }
+body[data-product="bulwark-core"] .bw-rerate > div { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--fs-sm); }
+body[data-product="bulwark-core"] .bw-rerate dd { margin: 0; font-weight: 700; }
+body[data-product="bulwark-core"] .bw-charge { border-top: 1px solid var(--brand-border); padding-top: 0.5rem; }
+body[data-product="bulwark-core"] .bw-charge dd { font-size: var(--fs-xl); color: var(--brand-primary-ink); }
+body[data-product="bulwark-core"] .bw-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; justify-content: flex-start; }
+body[data-product="bulwark-core"] .bw-hist, body[data-product="bulwark-core"] .bw-mini { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--brand-border); }
+body[data-product="bulwark-core"] .bw-hist li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.15rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="bulwark-core"] .bw-hist li .t-xs { grid-column: 2; }
+body[data-product="bulwark-core"] .bw-mini li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="bulwark-core"] .bw-mini.panel-body { border-top: 0; }
+body[data-product="bulwark-core"] .bw-cov { padding: 0.8rem 1rem; border-left: 4px solid var(--status-ok); background: var(--brand-tint); }
+body[data-product="bulwark-core"] .bw-cov[data-ok="false"] { border-left-color: var(--status-danger); }
+body[data-product="bulwark-core"] tfoot td { font-size: var(--fs-sm); color: var(--brand-muted); }
+@media (max-width: 560px) { body[data-product="bulwark-core"] .bw-hist li { grid-template-columns: minmax(0, 1fr); } body[data-product="bulwark-core"] .bw-hist li .t-xs { grid-column: 1; } }

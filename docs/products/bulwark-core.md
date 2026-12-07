@@ -12,7 +12,7 @@
 | Brand mark | monogram: "BC" |
 | Demo user | Marcus Feld, Underwriter (one-click) |
 | Personas | Underwriter, Claims adjuster, Billing clerk |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Carriers run policy, billing and claims on separate systems, so an adjuster cannot see that a policy lapsed for non-payment until after paying a claim.
@@ -39,8 +39,8 @@ Add a vehicle by endorsement, see the premium recalculate, and find the new inst
 |---|---|---|---|
 | `accounts` | Accounts | records-workspace | Insured accounts and their policies. |
 | `policy` | Policy admin | custom | Policy terms and endorsements with premium recalculation. |
-| `billing` | Billing | ledger | Invoices, installments and delinquency. |
-| `claims` | Claims centre | records-workspace | Claims with coverage checks. |
+| `billing` | Billing | ledger | Invoices, installments and delinquency. Billing clerks record payments. |
+| `claims` | Claims centre | records-workspace | Claims with a coverage check against the policy term and payment status. |
 | `desk` | Underwriting desk | analytics | Premium, loss ratio and open work. |
 
 ## Features
