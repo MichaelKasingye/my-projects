@@ -30,7 +30,12 @@ function stringify(value) {
  */
 export function html(strings, ...values) {
   let out = strings[0];
-  for (let i = 0; i < values.length; i += 1) out += stringify(values[i]) + strings[i + 1];
+  for (let i = 0; i < values.length; i += 1) {
+    const v = values[i];
+    // inside a quoted attribute value (aria-pressed="${x}"), booleans are written out: "false" must not become ""
+    const inAttr = typeof v === 'boolean' && /=\s*"[^"]*$/.test(strings[i]);
+    out += (inAttr ? String(v) : stringify(v)) + strings[i + 1];
+  }
   return new SafeHTML(out);
 }
 

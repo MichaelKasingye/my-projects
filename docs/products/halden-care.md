@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Halden" + cross |
 | Demo user | Amara Okafor, Patient (one-click) |
 | Personas | Patient, Care coordinator |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Patients phone the front desk to ask about results, refills and appointment times. Each call takes a clinic 6 to 9 minutes and refills wait days for a callback.
@@ -41,7 +41,7 @@ Request a prescription refill; the request appears in Medications, on the Overvi
 | `results` | Results | records-workspace | Lab results with reference ranges and trends. |
 | `medications` | Medications | custom | Active prescriptions with refill requests and their status. |
 | `messages` | Messages | inbox | Secure conversations with your care team. |
-| `appointments` | Appointments | scheduler | Upcoming and past visits; book a follow-up. |
+| `appointments` | Appointments | scheduler | Your next visits and free slots with your GP and nurse. |
 
 ## Features
 - **Results with context**: Each lab value is plotted against its reference range with the previous three readings.

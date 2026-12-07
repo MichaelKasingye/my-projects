@@ -51,6 +51,8 @@ export function mount(el, o) {
         placed.push({ ev, row, span, col: ci + 2 });
       });
     });
+    // slots covered by an event get no "book" button, so the tab order only holds free times
+    const busy = new Set(placed.flatMap((p) => Array.from({ length: p.span }, (_, k) => `${p.col}:${p.row + k}`)));
     const resSel = mode === 'week' ? html`<label class="label" for="sch-res">${o.resourceLabel || 'Resource'}</label>
       <select class="select" id="sch-res" data-res style="width:auto">${resources().map((r) => html`<option value="${r.id}" ${r.id === weekResource ? html`selected` : ''}>${r.name}</option>`)}</select>` : '';
     setHTML(el, html`
@@ -66,18 +68,25 @@ export function mount(el, o) {
         <span class="flex items-center gap-2" style="margin-left:auto">${resSel}</span>
       </div>
       <p class="t-xs muted" style="margin-bottom:.5rem">${o.hint || 'Select an empty slot to book it. Booked slots cannot be double-booked.'}</p>
-      <div class="cal" style="grid-template-columns:${colsTpl};grid-template-rows:${rowsTpl}" role="grid" aria-label="${o.ariaLabel || 'Calendar'}">
+      <div class="cal" style="grid-template-columns:${colsTpl};grid-template-rows:${rowsTpl}" role="group" aria-label="${o.ariaLabel || 'Calendar'}">
         <div style="grid-row:1;grid-column:1"></div>
-        ${cols.map((c, ci) => html`<div class="label" role="columnheader" style="grid-row:1;grid-column:${ci + 2};padding:.5rem;border-left:1px solid var(--brand-border)">${c.label}</div>`)}
+        ${cols.map((c, ci) => html`<div class="label" style="grid-row:1;grid-column:${ci + 2};padding:.5rem;border-left:1px solid var(--brand-border)">${c.label}</div>`)}
         ${Array.from({ length: slotsPerDay }, (_, si) => {
           const m = o.hours[0] * 60 + si * o.slotMinutes;
           const t = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
           return html`<div class="t-xs muted" style="grid-row:${si + 2};grid-column:1;padding:.2rem .4rem;border-top:1px solid var(--brand-border)">${si % 2 === 0 ? t : ''}</div>
             ${cols.map((c, ci) => html`<div class="cal-slot" style="grid-row:${si + 2};grid-column:${ci + 2}">
-              ${o.readOnly ? '' : html`<button class="free" type="button" data-slot="${ci}:${m}" aria-label="Book ${c.label} at ${t}"></button>`}</div>`)}`;
+              ${o.readOnly || busy.has(`${ci + 2}:${si + 2}`) ? '' : html`<button class="free" type="button" data-slot="${ci}:${m}" aria-label="Book ${c.label} at ${t}"></button>`}</div>`)}`;
         })}
-        ${placed.map((p) => html`<button type="button" class="cal-event" data-event="${p.ev.id}" style="grid-row:${p.row} / span ${p.span};grid-column:${p.col};margin:2px;text-align:left;cursor:pointer;border-top:0;border-right:0;border-bottom:0;color:var(--brand-text)">
-          <strong>${fmt.time(p.ev[o.startKey])}</strong> ${titleOf(p.ev)}${o.subtitle ? html`<br><span class="muted">${o.subtitle(p.ev)}</span>` : ''}</button>`)}
+        ${placed.map((p) => {
+          const inner = html`<strong>${fmt.time(p.ev[o.startKey])}</strong> ${titleOf(p.ev)}${o.subtitle && o.subtitle(p.ev) ? html`<br><span class="muted">${o.subtitle(p.ev)}</span>` : ''}`;
+          const pos = `grid-row:${p.row} / span ${p.span};grid-column:${p.col};margin:2px;text-align:left;border-top:0;border-right:0;border-bottom:0;color:var(--brand-text)`;
+          const tone = o.eventTone ? o.eventTone(p.ev) : '';
+          // o.canOpen(ev) false: the block is shown but has no details to open (e.g. someone else's booking)
+          return o.canOpen && !o.canOpen(p.ev)
+            ? html`<div class="cal-event" data-tone="${tone || 'muted'}" style="${pos}">${inner}</div>`
+            : html`<button type="button" class="cal-event" data-tone="${tone}" data-event="${p.ev.id}" style="${pos};cursor:pointer">${inner}</button>`;
+        })}
       </div>`);
   }
 

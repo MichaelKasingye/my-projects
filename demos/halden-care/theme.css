@@ -17,3 +17,34 @@ body[data-product="halden-care"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Halden Care: calm clinical layout. Big, plain dates; colour only for status and the primary action. */
+body[data-product="halden-care"] .hc-glance { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+@media (min-width: 1100px) { body[data-product="halden-care"] .hc-glance { grid-template-columns: 1.1fr 1fr 1fr; } }
+body[data-product="halden-care"] .hc-next { border-left: 4px solid var(--brand-primary); background: var(--brand-surface); padding: 1.1rem 1.25rem;
+  display: grid; gap: 0.45rem; align-content: start; border-radius: 0 var(--brand-radius) var(--brand-radius) 0; }
+body[data-product="halden-care"] .hc-next .btn { justify-self: start; margin-top: 0.4rem; }
+body[data-product="halden-care"] .hc-when { font-size: var(--fs-2xl); letter-spacing: -0.02em; line-height: 1.1; }
+body[data-product="halden-care"] .hc-when span { display: block; font-size: var(--fs-sm); letter-spacing: 0; color: var(--brand-primary-ink); font-weight: 700; }
+body[data-product="halden-care"] .hc-list { list-style: none; margin: 0; padding: 0; }
+body[data-product="halden-care"] .hc-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.6rem var(--cell-x); border-top: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="halden-care"] .hc-list li:first-child { border-top: 0; }
+body[data-product="halden-care"] .hc-list li a { flex: 1; }
+body[data-product="halden-care"] .hc-low { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: var(--gap);
+  padding: 0.75rem 1rem; border: 1px solid var(--status-danger); border-radius: var(--brand-radius); background: var(--brand-surface); font-size: var(--fs-sm); }
+body[data-product="halden-care"] .hc-low .btn { margin-left: auto; }
+body[data-product="halden-care"] .hc-timeline { list-style: none; margin: 0.75rem 0 0; padding: 0; position: relative; }
+body[data-product="halden-care"] .hc-timeline::before { content: ""; position: absolute; left: 0.85rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--brand-border); }
+body[data-product="halden-care"] .hc-timeline li { display: grid; grid-template-columns: 1.75rem 1fr auto; gap: 0.85rem; align-items: center; padding: 0.55rem 0; font-size: var(--fs-sm); }
+body[data-product="halden-care"] .hc-dot { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 9999px;
+  background: var(--brand-surface); border: 1px solid var(--brand-border); color: var(--brand-primary-ink); position: relative; }
+body[data-product="halden-care"] .hc-timeline li[data-kind="refill"] .hc-dot { border-color: var(--brand-secondary); color: var(--brand-secondary); }
+body[data-product="halden-care"] .hc-meds { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+body[data-product="halden-care"] .hc-med { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius);
+  padding: 1rem 1.1rem; display: grid; gap: 0.7rem; align-content: start; }
+body[data-product="halden-care"] .hc-med header { display: flex; justify-content: space-between; gap: 0.5rem; align-items: start; }
+body[data-product="halden-care"] .hc-med footer { border-top: 1px solid var(--brand-border); padding-top: 0.7rem; min-height: 2.6rem; display: flex; align-items: center; }
+body[data-product="halden-care"] .hc-supply { display: grid; gap: 0.3rem; }
+body[data-product="halden-care"] .hc-new { display: inline-block; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--brand-on-primary); background: var(--brand-primary); padding: 0.05rem 0.35rem; border-radius: 2px; vertical-align: 1px; }
+@media (max-width: 640px) { body[data-product="halden-care"] .hc-timeline li { grid-template-columns: 1.75rem 1fr; } body[data-product="halden-care"] .hc-timeline time { grid-column: 2; } }

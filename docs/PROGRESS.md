@@ -3,19 +3,21 @@
 | Stage | Status | Review |
 |---|---|---|
 | Stage 1: Foundation | complete (verify passed) | [reviews/stage-1.md](reviews/stage-1.md) |
-| Pilot (1, 70, 83) | not started | |
-| Batches 1-11 | not started | |
+| Pilot (1, 70, 83) | complete (verify passed, independent review done, foundation refactored) | [reviews/pilot.md](reviews/pilot.md) |
+| Batch 1 (2–11) | in progress: Ondra Visit (2) and Medrow (3) complete | |
+| Batches 2–11 | not started | |
 | Final QA | not started | |
 | Static hosting prep | not started | |
 
-Products complete: 0 / 111.
+Products complete: 5 / 111 (halden-care, perigee, velvet-chair, ondra-visit, medrow).
 
 ## Needs human input
-- **Contact email**: `assets/js/config.js` `contactEmail` is `hello@example.com`. Then run `python3 scripts/build_portfolio.py` (the static pages print it).
+- **Contact email**: `assets/js/config.js` `contactEmail` is `hello@example.com`. After changing it, run `python3 scripts/build_portfolio.py` (the static pages print it).
 - **WhatsApp number**: `assets/js/config.js` `whatsappNumber` is empty, so the WhatsApp option is hidden.
-- **Site URL** for canonical links and the sitemap: `data/site.json` `siteUrl` is `https://www.example.com`. Then run `python3 scripts/scaffold.py`, `python3 scripts/build_portfolio.py` and `python3 scripts/sitemap.py`.
+- **Site URL** for canonical links and the sitemap: `data/site.json` `siteUrl` is `https://www.example.com`. After changing it, run `python3 scripts/scaffold.py`, `python3 scripts/build_portfolio.py` and `python3 scripts/sitemap.py`.
 - **Portfolio name**: "Proofroom" is a placeholder (`config.js` `studioName`, `data/site.json` `siteName`).
 - **Social links** in the footer are labels ("coming soon") until real profiles exist.
+- **Design taste call**: the landings share one section vocabulary in eight compositions (see the open items in reviews/pilot.md).
 
-## Open items
-- None.
+## Open items (to revisit in Final QA)
+- Pilot review findings 3 (per-product scheduler/records styling), 7 (Perigee map labels), 14 (login styling), 15, 17, 18 and 19 (Perigee 375 cards). See [reviews/pilot.md](reviews/pilot.md).

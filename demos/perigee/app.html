@@ -18,12 +18,22 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="perigee" data-type="tabular-data" data-radius="none" data-density="compact" data-mode="dark" data-shell="console-dark">
-<div class="demo-banner" role="note">Demo environment · simulated data</div>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Perigee home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="#4FD1C5" stroke-width="1.8" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="3.2" fill="#4FD1C5"/><circle cx="20" cy="8.3" r="1.7" fill="#F6AD55"/></svg><span class="brand-text">PERIGEE</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Perigee is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=perigee&amp;type=PROTOTYPE" data-interest data-interest-product="perigee" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Perigee</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+<div class="shell shell-console-dark">
+  <aside class="side" aria-label="Main"><a class="brand" href="app.html" aria-label="Perigee home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="#4FD1C5" stroke-width="1.8" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="3.2" fill="#4FD1C5"/><circle cx="20" cy="8.3" r="1.7" fill="#F6AD55"/></svg><span class="brand-text">PERIGEE</span></a>
+    <p class="label" style="margin-top:.5rem">Operations</p>
+    <nav aria-label="Perigee sections" style="display:grid;gap:.1rem"><a class="nav-link" href="#/tracks" data-nav="tracks"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-globe"></use></svg><span class="nav-text">Ground tracks</span></a><a class="nav-link" href="#/passes" data-nav="passes"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-clock"></use></svg><span class="nav-text">Passes</span></a><a class="nav-link" href="#/sky" data-nav="sky"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-radar"></use></svg><span class="nav-text">Sky view</span></a><a class="nav-link" href="#/schedule" data-nav="schedule"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-calendar-check"></use></svg><span class="nav-text">Schedule</span></a><a class="nav-link" href="#/satellites" data-nav="satellites"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-satellite"></use></svg><span class="nav-text">Satellites</span></a></nav>
+    <div style="margin-top:auto"><div class="persona"><span class="avatar" aria-hidden="true">MS</span>
+  <span class="side-extra" style="display:grid"><strong>Mikael Strand</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Ground station operator</option></select></span></span></div></div></aside>
+  <div class="shell-main"><div class="mobile-bar"><button type="button" class="btn btn-quiet btn-icon menu-toggle" data-action="menu" aria-expanded="false" aria-label="Open navigation"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-menu"></use></svg></button><span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="#4FD1C5" stroke-width="1.8" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="3.2" fill="#4FD1C5"/><circle cx="20" cy="8.3" r="1.7" fill="#F6AD55"/></svg><span class="brand-text">PERIGEE</span></span></div><main id="main" class="shell-main" data-view-root tabindex="-1"></main></div>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

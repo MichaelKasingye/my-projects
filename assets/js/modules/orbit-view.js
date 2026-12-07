@@ -74,6 +74,8 @@ export function mount(el, o) {
   const store = ctx.store;
   const W = 720; const H = 360;
   const epoch = o.epoch || Math.floor(Date.now() / 1000);
+  // satellite time is measured from the elements' epoch; the map clock starts at wall time and runs at x60
+  const elementsEpoch = o.elementsEpoch ?? epoch;
   let t = 0;
   let selected = ctx.params?.[0] || o.initialSelection || (store.state[o.collection] || [])[0]?.id;
   const sats = () => store.state[o.collection] || [];
@@ -105,7 +107,7 @@ export function mount(el, o) {
       let seg = [];
       let prevX = null;
       for (let k = -per * 0.5; k <= per * 1.2; k += 60) {
-        const p = subPoint(s, now - epoch + k + (s.epochOffset || 0));
+        const p = subPoint(s, now - elementsEpoch + k + (s.epochOffset || 0));
         const [x, y] = project(p.lat, p.lon, W, H);
         if (prevX !== null && Math.abs(x - prevX) > W / 2) { tracks.push(seg); seg = []; }
         seg.push([x, y]); prevX = x;
@@ -115,7 +117,7 @@ export function mount(el, o) {
     setHTML($('[data-tracks]', el), html`${tracks.map((sg) => html`<polyline fill="none" stroke="var(--brand-primary)" stroke-width="1.5" opacity=".8" points="${sg.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>`)}`);
     const focusSat = document.activeElement?.closest?.('[data-sat]')?.dataset.sat;
     setHTML($('[data-sats]', el), html`${sats().map((s) => {
-      const p = subPoint(s, now - epoch + (s.epochOffset || 0));
+      const p = subPoint(s, now - elementsEpoch + (s.epochOffset || 0));
       const [x, y] = project(p.lat, p.lon, W, H);
       return html`<g class="map-asset" data-sat="${s.id}" tabindex="0" role="button" aria-pressed="${s.id === selected}" aria-label="${s.name}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
         <circle r="${s.id === selected ? 6 : 4}" fill="${s.id === selected ? 'var(--brand-primary)' : 'var(--brand-secondary)'}" stroke="var(--brand-bg)" stroke-width="1.5"/>
@@ -138,7 +140,7 @@ export function mount(el, o) {
     const s = sats().find((x) => x.id === selected);
     if (!s) return;
     const now = epoch + t * 60;
-    const p = subPoint(s, now - epoch + (s.epochOffset || 0));
+    const p = subPoint(s, now - elementsEpoch + (s.epochOffset || 0));
     setHTML($('[data-detail]', el), html`<div class="panel-head"><strong>${s.name}</strong><span class="t-xs muted">${s.norad || ''}</span></div>
       <div class="panel-body"><dl class="kv num">
         <dt>Latitude</dt><dd>${fmt.num(p.lat, 2)}°</dd><dt>Longitude</dt><dd>${fmt.num(p.lon, 2)}°</dd>

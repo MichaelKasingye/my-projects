@@ -34,9 +34,9 @@
   <url><loc>https://www.example.com/industries.html?i=home-services</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.example.com/industries.html?i=veterinary</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.example.com/industries.html?i=environmental-technology</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.example.com/demos/halden-care/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/ondra-visit/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/medrow/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.example.com/demos/halden-care/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/ondra-visit/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/medrow/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/clarion-notes/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/sorrel/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/rounds/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
@@ -103,7 +103,7 @@
   <url><loc>https://www.example.com/demos/swathe/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/daybreak-atlas/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/conjunct/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/perigee/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.example.com/demos/perigee/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/groundloop/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/crosswind-efb/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/squawk/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
@@ -116,7 +116,7 @@
   <url><loc>https://www.example.com/demos/laytime/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/quayside-terminal/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/hullwise/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/velvet-chair/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.example.com/demos/velvet-chair/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/fringe-and-co/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/swatchbook/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/splitline/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>

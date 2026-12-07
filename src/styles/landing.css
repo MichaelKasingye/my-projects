@@ -16,7 +16,8 @@
   .lp-ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
   .lp-section { padding-block: var(--section-y); border-top: 1px solid var(--brand-border); }
   .lp-kicker { font-size: var(--label-size); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-primary-ink); margin-bottom: 0.9rem; }
-  .lp-section h2 { font-size: var(--fs-3xl); letter-spacing: var(--track-display); max-width: 22ch; }
+  .lp-section h2:not(.lp-kicker) { font-size: var(--fs-3xl); letter-spacing: var(--track-display); max-width: 22ch; }
+  h2.lp-kicker { line-height: 1.4; }
   .lp-statement { font-size: var(--fs-2xl); line-height: 1.3; letter-spacing: var(--track-head); max-width: 34ch; font-weight: 400; }
   .lp-two { display: grid; gap: 2.5rem; }
   @media (min-width: 900px) { .lp-two { grid-template-columns: 1fr 1fr; gap: 4rem; } }
@@ -54,7 +55,9 @@
   .lp-frame[data-shell="workspace-tabs"] .lp-frame-body, .lp-frame[data-shell="split-map"] .lp-frame-body { grid-template-columns: 1fr; }
   .lp-frame[data-shell="topnav"] .lp-frame-nav, .lp-frame[data-shell="consumer-web"] .lp-frame-nav,
   .lp-frame[data-shell="workspace-tabs"] .lp-frame-nav, .lp-frame[data-shell="split-map"] .lp-frame-nav {
-    border-right: 0; border-bottom: 1px solid var(--brand-border); grid-auto-flow: column; justify-content: start; overflow-x: auto; }
+    border-right: 0; border-bottom: 1px solid var(--brand-border); grid-auto-flow: column; justify-content: start; overflow: hidden; }
+  .lp-frame[data-shell="topnav"] .lp-frame-nav span, .lp-frame[data-shell="consumer-web"] .lp-frame-nav span,
+  .lp-frame[data-shell="workspace-tabs"] .lp-frame-nav span, .lp-frame[data-shell="split-map"] .lp-frame-nav span { white-space: nowrap; }
   .lp-frame[data-shell="icon-rail"] .lp-frame-body { grid-template-columns: 3.5rem 1fr; }
   .lp-frame[data-shell="icon-rail"] .lp-frame-nav { background: var(--brand-primary); }
   .lp-frame[data-shell="icon-rail"] .lp-frame-nav span { justify-content: center; color: var(--brand-on-primary); }
@@ -103,12 +106,68 @@
   body[data-comp="enterprise"] .lp-feature .icon { margin: 0; }
   @media (max-width: 700px) { body[data-comp="enterprise"] .lp-feature { grid-template-columns: 2rem 1fr; } body[data-comp="enterprise"] .lp-feature p { grid-column: 2; } }
   /* consumer-app */
-  body[data-comp="consumer-app"] .lp-hero { text-align: left; }
-  .lp-app-hero { display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 1000px) { .lp-app-hero { grid-template-columns: 1.1fr 0.9fr; } }
+  /* consumer-app: centred promise, the product on a tinted stage underneath, centred nav */
+  body[data-comp="consumer-app"] .lp-hero { padding-bottom: 0; }
+  .lp-app-hero { text-align: center; display: grid; justify-items: center; }
+  .lp-app-hero h1 { max-width: 18ch; margin-inline: auto; }
+  .lp-app-hero .lp-lede { margin-inline: auto; }
+  .lp-app-hero .lp-ctas { justify-content: center; }
+  .lp-stage { margin-top: 3.5rem; padding: 3rem 0 0; background: var(--brand-tint); border-top: 1px solid var(--brand-border); }
+  .lp-stage .lp-frame { max-width: 60rem; margin: 0 auto; border-bottom: 0; }
+  @media (min-width: 761px) { body[data-comp="consumer-app"] .lp-nav nav { margin-left: auto; margin-right: auto; } }
+  /* enterprise: a dark nav band */
+  body[data-comp="enterprise"] .lp-nav { background: var(--brand-text); border-bottom: 0; }
+  body[data-comp="enterprise"] .lp-nav nav a, body[data-comp="enterprise"] .lp-nav .brand { color: var(--brand-bg); }
   body[data-comp="consumer-app"] .lp-feature { background: transparent; }
   .lp-band { background: var(--brand-primary); color: var(--brand-on-primary); }
   .lp-band h2, .lp-band p, .lp-band .lp-kicker { color: var(--brand-on-primary); }
   .lp-band .btn { border-color: var(--brand-on-primary); }
   .lp-band .btn-primary { background: var(--brand-on-primary); color: var(--brand-primary); }
 }
+
+/* Real screenshots of complete products (no window chrome) */
+.lp-real { box-shadow: none; }
+.lp-real img { display: block; width: 100%; height: auto; }
+
+/* Closing section without a colour band: a rule and a plain call to action */
+.lp-closing h2 { font-size: var(--fs-2xl); max-width: 30ch; }
+body[data-comp="editorial"] .lp-closing, body[data-comp="story"] .lp-closing { border-top: 3px solid var(--brand-text); }
+
+/* Features differ by composition, not only the hero */
+/* editorial: a numbered two-column list, no icons, no boxes */
+body[data-comp="editorial"] .lp-features { counter-reset: feat; border: 0; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 3rem; }
+body[data-comp="editorial"] .lp-feature { counter-increment: feat; background: transparent; border: 0; border-top: 1px solid var(--brand-border); padding: 1.1rem 0 1.4rem; display: grid; grid-template-columns: 2.5rem 1fr; }
+body[data-comp="editorial"] .lp-feature::before { content: counter(feat, decimal-leading-zero); grid-row: span 2; font-variant-numeric: tabular-nums; color: var(--brand-primary-ink); font-weight: 700; }
+body[data-comp="editorial"] .lp-feature .icon { display: none; }
+/* story: prose, one feature per paragraph with a run-in heading */
+body[data-comp="story"] .lp-features { display: block; border: 0; max-width: 62ch; }
+body[data-comp="story"] .lp-feature { background: transparent; border: 0; padding: 0 0 1.1rem; }
+body[data-comp="story"] .lp-feature .icon { display: none; }
+body[data-comp="story"] .lp-feature h3 { display: inline; font-size: var(--fs-lg); }
+body[data-comp="story"] .lp-feature h3::after { content: " — "; font-weight: 400; }
+body[data-comp="story"] .lp-feature p { display: inline; font-size: var(--fs-lg); color: var(--brand-text); }
+/* metrics-led: a dense specification table, thick rule on top */
+body[data-comp="metrics-led"] .lp-features { border: 0; border-top: 3px solid var(--brand-text); grid-template-columns: 1fr; }
+body[data-comp="metrics-led"] .lp-feature { background: transparent; border: 0; border-bottom: 1px solid var(--brand-border); padding: 0.9rem 0; display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 1.5rem; align-items: baseline; }
+body[data-comp="metrics-led"] .lp-feature .icon { display: none; }
+body[data-comp="metrics-led"] .lp-feature h3 { font-size: var(--fs-base); margin: 0; }
+body[data-comp="metrics-led"] .lp-feature p { font-size: var(--fs-base); }
+/* map-led: icon column on the left, two columns */
+body[data-comp="map-led"] .lp-features { border: 0; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+body[data-comp="map-led"] .lp-feature { background: transparent; border: 0; padding: 0; display: grid; grid-template-columns: 2.75rem 1fr; }
+body[data-comp="map-led"] .lp-feature .icon { grid-row: span 2; width: 2rem; height: 2rem; padding: 0.4rem; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+/* product-shot: four slim columns hanging from a rule */
+body[data-comp="product-shot"] .lp-features { border: 0; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+body[data-comp="product-shot"] .lp-feature { background: transparent; border: 0; border-top: 2px solid var(--brand-primary); padding: 1rem 0 0; }
+/* consumer-app: tinted tiles, two by two */
+body[data-comp="consumer-app"] .lp-features { border: 0; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+body[data-comp="consumer-app"] .lp-feature { border: 0; background: var(--brand-tint); border-radius: var(--brand-radius); padding: 1.75rem; }
+body[data-comp="consumer-app"] .lp-feature h3 { font-size: var(--fs-xl); }
+
+/* Steps: story continues its chapter numbering; product-shot runs them across */
+body[data-comp="story"] .lp-steps li::before { content: "0" counter(step, decimal) " /"; font-size: var(--fs-base); color: var(--brand-muted); }
+@media (min-width: 900px) {
+  body[data-comp="product-shot"] .lp-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  body[data-comp="product-shot"] .lp-steps li { grid-template-columns: 1fr; border-bottom: 0; border-top: 1px solid var(--brand-border); }
+}
+body[data-comp="editorial"] .lp-section.lp-closing > .lp-wrap, body[data-comp="editorial"] .lp-section.lp-band > .lp-wrap { display: block; }

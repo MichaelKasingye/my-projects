@@ -16,16 +16,17 @@ def steps(fast):
     s = [
         ('build CSS', ['scripts/build_css.py']),
         ('portfolio pages', ['scripts/build_portfolio.py']),
+        ('module gallery', ['scripts/build_gallery.py']),
         ('sitemap', ['scripts/sitemap.py']),
         ('lint', ['scripts/lint.py']),
         ('registry', ['scripts/check_registry.py']),
         ('pages', ['scripts/check_pages.py']),
         ('browser tests', ['scripts/test_browser.py', '--shards', '6'] + (['--no-axe'] if fast else [])),
-        ('links', ['scripts/check_links.py']),
     ]
+    # previews first: a newly completed product's landing already points at its screenshot
     if not fast:
         s.append(('previews', ['scripts/previews.py']))
-        s.append(('links after previews', ['scripts/check_links.py']))
+    s.append(('links', ['scripts/check_links.py']))
     return s
 
 

@@ -51,7 +51,7 @@ async function showIndustry() {
         <div style="display:flex;gap:.5rem"><button class="btn btn-sm btn-primary" type="submit" data-apply>Apply</button><button class="btn btn-sm" type="reset" data-clear>Clear filters</button></div>
       </form>
       <div>
-        <div class="result-bar"><p aria-live="polite" data-count></p>
+        <h2 class="sr-only">Prototypes</h2><div class="result-bar"><p aria-live="polite" data-count></p>
           <div class="seg" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true">${icon('layout-grid', 'icon-sm')} Grid</button><button type="button" data-view="list" aria-pressed="false">${icon('list', 'icon-sm')} List</button></div></div>
         <div class="cards-grid" data-results></div>
         <nav class="pager" aria-label="Pages" data-pager hidden></nav>

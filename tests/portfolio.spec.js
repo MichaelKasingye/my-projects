@@ -187,4 +187,13 @@ export default function register(test, { products, industries }) {
       await t.expectCount('.site-footer', 1);
     }
   });
+
+  test('dev: module gallery lists every module and opens a real view live', async (t) => {
+    await t.visit('dev/modules.html');
+    await t.expectCount('.gallery-mod', (n) => n >= 14);
+    await t.click('#m-scheduler [data-live]');
+    await t.waitFor(() => t.$('#m-scheduler [data-frame] iframe')?.contentDocument?.body?.dataset.ready === 'true', { timeout: 8000 });
+    const inner = t.$('#m-scheduler [data-frame] iframe').contentDocument;
+    t.expect(inner.querySelector('.cal'), 'scheduler rendered inside the gallery');
+  }, { group: 'portfolio' });
 }

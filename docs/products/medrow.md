@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Medrow" + pin |
 | Demo user | Priya Raman, Patient (one-click) |
 | Personas | Patient |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Finding a specialist who takes your insurance and has a free slot means calling five offices. Half the slots listed online are already gone.

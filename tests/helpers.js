@@ -45,7 +45,12 @@ export function createHarness(frame) {
   }
 
   async function waitReady() {
-    await waitFor(() => doc.body && doc.body.dataset.ready === 'true', { timeout: 8000, message: `page ready (${doc.location.pathname})` });
+    await waitFor(() => {
+      // follow client-side redirects (for example app.html -> login.html without a session)
+      const d = frame.contentDocument;
+      if (d && d !== doc && d.readyState === 'complete' && d.location.href !== 'about:blank') hook();
+      return doc.body && doc.body.dataset.ready === 'true';
+    }, { timeout: 8000, message: `page ready (${doc.location?.pathname || "navigating"})` });
     await sleep(20);
   }
 
@@ -83,7 +88,15 @@ export function createHarness(frame) {
     async visit(path, { width } = {}) {
       if (width) frame.style.width = `${width}px`;
       const old = frame.contentDocument;
-      frame.src = new URL(path, SITE_ROOT).href;
+      const target = new URL(path, SITE_ROOT);
+      const cur = old && old.location.href !== 'about:blank' ? new URL(old.location.href) : null;
+      if (cur && cur.origin + cur.pathname + cur.search === target.origin + target.pathname + target.search) {
+        // same document with a different hash would not reload: force a fresh load
+        frame.contentWindow.location.hash = target.hash;
+        frame.contentWindow.location.reload();
+      } else {
+        frame.src = target.href;
+      }
       await waitLoaded(old);
       return t;
     },

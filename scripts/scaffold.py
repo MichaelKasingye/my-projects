@@ -115,7 +115,11 @@ def status_col(p):
     return len(cols) - 1
 
 
-def preview_frame(p, title_suffix=''):
+def preview_frame(p, title_suffix='', lazy=False):
+    if is_complete(p):
+        # the real thing: a screenshot of the product's main working view (scripts/previews.py)
+        return (f'<figure class="lp-frame lp-real"><img src="../../assets/img/product-previews/{p["slug"]}.webp" width="1280" height="800" '
+                f'alt="{e(p["preview"]["alt"])}"{" loading=\"lazy\"" if lazy else ""}></figure>')
     s = p['sample']
     sc = status_col(p)
     nav = ''.join(f'<span>{icon(v["icon"], "icon-sm")}<span class="t">{e(v["label"])}</span></span>' for v in p['app']['views'][:6])
@@ -130,7 +134,6 @@ def preview_frame(p, title_suffix=''):
                 cells += f'<td data-label="{e(s["columns"][i])}">{e(c)}</td>'
         rows += f'<tr>{cells}</tr>'
     return f'''<figure class="lp-frame" data-shell="{p['app']['shell']}" aria-label="Interface preview with demo data">
-  <div class="lp-frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{e(p['name'])} · {e(p['app']['views'][0]['label'])}</span></div>
   <div class="lp-frame-body">
     <div class="lp-frame-nav" aria-hidden="true">{nav}</div>
     <div class="lp-frame-main">
@@ -176,7 +179,7 @@ def section(p, key):
     st = p['story']
     if key == 'problem':
         return f'''<section class="lp-section" id="problem" aria-labelledby="problem-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="problem-h">The problem</p>
+  <h2 class="lp-kicker" id="problem-h">The problem</h2>
   <div><p class="lp-statement">{e(st['problem'])}</p>
   <p class="muted t-sm" style="margin-top:1rem">Who feels it: {e(', '.join(p['targetCustomers']).lower())}.</p></div></div></section>'''
     if key == 'solution':
@@ -185,35 +188,37 @@ def section(p, key):
             ai = ('<div class="panel" style="margin-top:1.5rem;padding:1rem 1.25rem"><p class="label" style="margin-bottom:.5rem">AI in this prototype '
                   '(simulated, scripted outputs)</p><ul class="lp-list t-sm">' + ''.join(f'<li>{e(a)}</li>' for a in p['aiFeatures']) + '</ul></div>')
         return f'''<section class="lp-section" id="solution" aria-labelledby="solution-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="solution-h">How we solve it</p>
+  <h2 class="lp-kicker" id="solution-h">How we solve it</h2>
   <div><p class="lp-statement">{e(st['solution'])}</p>{ai}</div></div></section>'''
     if key == 'outcomes':
         items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in st['outcomes'])
         return f'''<section class="lp-section" id="outcomes" aria-labelledby="outcomes-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="outcomes-h">What changes</p>
+  <h2 class="lp-kicker" id="outcomes-h">What changes</h2>
   <div><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures, based on the prototype's fictional data.</p></div></div></section>'''
     if key == 'preview':
         return f'''<section class="lp-section" id="preview" aria-labelledby="preview-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="preview-h">Inside the product</p>
-  <div>{preview_frame(p)}</div></div></section>'''
+  <h2 class="lp-kicker" id="preview-h">Inside the product</h2>
+  <div>{preview_frame(p, lazy=True)}</div></div></section>'''
     if key == 'features':
         items = ''.join(f'<div class="lp-feature">{icon(f["icon"], "icon-lg")}<h3>{e(f["title"])}</h3><p>{e(f["description"])}</p></div>' for f in p['features'])
         return f'''<section class="lp-section" id="features" aria-labelledby="features-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="features-h">Features</p><div class="lp-features">{items}</div></div></section>'''
+  <h2 class="lp-kicker" id="features-h">Features</h2><div class="lp-features">{items}</div></div></section>'''
     if key == 'how-it-works':
         steps = ''.join(f'<li><span>{e(s["step"])}</span></li>' for s in p['demoTour'])
         return f'''<section class="lp-section" id="how" aria-labelledby="how-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="how-h">How it works in the demo</p>
+  <h2 class="lp-kicker" id="how-h">How it works in the demo</h2>
   <div><ol class="lp-steps">{steps}</ol><p class="muted t-sm" style="margin-top:1rem">{e(p['app']['heroWorkflow'])}</p></div></div></section>'''
     if key == 'benefits':
         return f'''<section class="lp-section" id="benefits" aria-labelledby="benefits-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="benefits-h">Benefits</p><ul class="lp-list lp-statement" style="font-size:var(--fs-xl)">{''.join(f"<li>{e(b)}</li>" for b in p['benefits'])}</ul></div></section>'''
+  <h2 class="lp-kicker" id="benefits-h">Benefits</h2><ul class="lp-list lp-statement" style="font-size:var(--fs-xl)">{''.join(f"<li>{e(b)}</li>" for b in p['benefits'])}</ul></div></section>'''
     if key == 'customers':
         return f'''<section class="lp-section" id="customers" aria-labelledby="customers-h"><div class="lp-wrap">
-  <p class="lp-kicker" id="customers-h">Built for</p><ul class="lp-list">{''.join(f"<li>{e(c)}</li>" for c in p['targetCustomers'])}</ul></div></section>'''
+  <h2 class="lp-kicker" id="customers-h">Built for</h2><ul class="lp-list">{''.join(f"<li>{e(c)}</li>" for c in p['targetCustomers'])}</ul></div></section>'''
     if key == 'cta':
-        return f'''<section class="lp-section lp-band" id="cta" aria-labelledby="cta-h"><div class="lp-wrap">
-  <h2 id="cta-h">{'See it working in two minutes.' if is_complete(p) else 'This prototype is being built.'}</h2>
+        band = p['landing']['composition'] in ('split-hero', 'consumer-app', 'product-shot', 'metrics-led')
+        task = p['demoTour'][1]['step'] if len(p['demoTour']) > 1 else p['demoTour'][0]['step']
+        return f'''<section class="lp-section {'lp-band' if band else 'lp-closing'}" id="cta" aria-labelledby="cta-h"><div class="lp-wrap">
+  <h2 id="cta-h">{f'Try it yourself: {e(task[0].lower() + task[1:])}.' if is_complete(p) else 'This prototype is being built.'}</h2>
   <p style="margin-top:.75rem;max-width:50ch">{'One click opens the demo with fictional data. Nothing you do there is real or stored after you close the tab.' if is_complete(p) else 'Register your interest and we will tell you when the clickable demo is ready.'}</p>
   <div class="lp-ctas">{ctas(p)}</div></div></section>'''
     return ''
@@ -222,7 +227,7 @@ def section(p, key):
 def hero(p):
     comp = p['landing']['composition']
     ind = INDUSTRIES[p['industry']]['name']
-    eyebrow = f'<p class="eyebrow">{e(ind)} · {e(AI[p["aiClassification"]])}</p>'
+    eyebrow = f'<p class="eyebrow">{e(ind)}</p>'
     h1 = (f'<h1 data-brand="{e(p["name"])}"><span class="label" style="display:block;font-size:var(--fs-sm);letter-spacing:.02em;'
           f'text-transform:none;margin-bottom:.9rem;color:var(--brand-muted)">{e(p["name"])}</span>{e(p["tagline"])}</h1>')
     lede = f'<p class="lp-lede">{e(p["description"])}</p>'
@@ -245,10 +250,10 @@ def hero(p):
         facts = (f'<div class="lp-facts"><div><span class="label">Industry</span><br>{e(ind)}</div>'
                  f'<div><span class="label">Built for</span><br>{e(p["targetCustomers"][0])}</div>'
                  f'<div><span class="label">Modules</span><br>{len(p["app"]["views"])} working views</div>'
-                 f'<div><span class="label">AI</span><br>{e(AI[p["aiClassification"]])}</div></div>')
+                 f'<div><span class="label">Demo</span><br>{len(p["demoTour"])}-step guided tour</div></div>')
         return f'<header class="lp-hero"><div class="lp-wrap">{copy}{facts}</div></header>'
     if comp == 'consumer-app':
-        return f'<header class="lp-hero"><div class="lp-wrap lp-app-hero"><div>{copy}</div><div>{preview_frame(p)}</div></div></header>'
+        return f'<header class="lp-hero"><div class="lp-wrap lp-app-hero">{copy}</div><div class="lp-stage"><div class="lp-wrap">{preview_frame(p)}</div></div></header>'
     return f'<header class="lp-hero"><div class="lp-wrap">{copy}</div></header>'  # editorial
 
 
@@ -318,7 +323,7 @@ def login(p):
         <span class="field-error" id="login-passcode-err"></span></div>
       <button class="btn" type="submit">Sign in</button>
     </form>
-    <p class="t-xs muted">Signed in as {e(u['role'])}. <a href="./">Back to {e(p['name'])}</a></p>
+    <p class="t-xs muted">You will enter as {e(u['name'])}, {e(u['role'].lower())}. <a href="./">Back to {e(p['name'])}</a></p>
   </div></div>'''
     return f'''{head(p, title, f"Demo access for {p['name']}: {p['tagline']}", 'login.html', robots=False)}
 <body {body_attrs(p)}>

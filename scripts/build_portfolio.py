@@ -229,6 +229,7 @@ def directory(prefix, heading_id, locked_industry=None, static_items=None, page_
     </div>
   </form>
   <div>
+    <h2 class="sr-only">Results</h2>
     <div class="result-bar">
       <p aria-live="polite" data-count><strong>{len(items)}</strong> prototypes</p>
       <div class="seg" role="group" aria-label="Layout">

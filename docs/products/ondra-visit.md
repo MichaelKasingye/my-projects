@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "ondra" |
 | Demo user | Lucas Ferreira, Patient (one-click) |
 | Personas | Patient, Clinician |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 People with minor illnesses wait days for an in-person slot or sit in urgent care for hours, and clinics lose track of who is waiting for a remote call.

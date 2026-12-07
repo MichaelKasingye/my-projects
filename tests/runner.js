@@ -37,8 +37,8 @@ async function runAxe(t, label) {
     s.textContent = axeSource;
     t.doc.head.append(s);
   }
-  const res = await t.win.axe.run(t.doc, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
-  const bad = res.violations.filter((v) => ['serious', 'critical'].includes(v.impact) || v.id === 'color-contrast');
+  const res = await t.win.axe.run(t.doc, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }, resultTypes: ['violations'] });
+  const bad = res.violations.filter((v) => ['serious', 'critical'].includes(v.impact) || ['color-contrast', 'heading-order'].includes(v.id));
   if (bad.length) {
     throw new TestError(`axe (${label}): ${bad.map((v) => `${v.id} [${v.impact}] ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`).join('; ')}`);
   }
@@ -76,7 +76,7 @@ async function main() {
     });
   }
 
-  let selected = tests.filter((x) => (!only || x.name.includes(only)) && (!groups.length || groups.includes(x.group)));
+  let selected = tests.filter((x) => (!only || only.split(',').some((o) => x.name.includes(o))) && (!groups.length || groups.includes(x.group)));
   selected = selected.filter((_, i) => i % shardOf === shardNo - 1);
   const R = window.__TEST_RESULTS__;
   R.total = selected.length;

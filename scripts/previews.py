@@ -51,7 +51,10 @@ def main(slugs):
                 page.goto(f'{base}/demos/{p["slug"]}/login.html')
                 page.evaluate(f"""() => {{ sessionStorage.clear(); sessionStorage.setItem('demo:{p['slug']}:session', '1');
                   sessionStorage.setItem('demo:{p['slug']}:tour', JSON.stringify({{done: [], dismissed: true}})); }}""")
-                page.goto(f'{base}/demos/{p["slug"]}/app.html#/{p["app"]["views"][0]["key"]}')
+                # the signature screen: preview.view if set, else the first custom view, else the first view
+                views = p['app']['views']
+                view = p['preview'].get('view') or next((v['key'] for v in views if v['module'] == 'custom'), views[0]['key'])
+                page.goto(f'{base}/demos/{p["slug"]}/app.html#/{view}')
                 page.wait_for_function('document.body.dataset.ready === "true"', timeout=15000)
                 page.wait_for_timeout(400)
                 page.evaluate('document.activeElement && document.activeElement.blur()')

@@ -17,3 +17,45 @@ body[data-product="velvet-chair"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Velvet Chair: editorial salon booking. Square edges, large display names, the salon's own tone as the only strong colour. */
+body[data-product="velvet-chair"] .vc-tile { position: relative; overflow: hidden; background: var(--salon); color: #FFFFFF; aspect-ratio: 16 / 8; display: flex; flex-direction: column; justify-content: space-between; padding: 0.85rem 1rem 0; }
+body[data-product="velvet-chair"] .vc-tile[data-v="1"] { flex-direction: column-reverse; padding: 0 1rem 0.85rem; }
+body[data-product="velvet-chair"] .vc-t-meta { font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+body[data-product="velvet-chair"] .vc-t-name { font-size: 3.1rem; font-weight: 700; letter-spacing: -0.05em; line-height: 0.82; white-space: nowrap; margin-left: -0.15rem; transform: translateY(0.14em); }
+body[data-product="velvet-chair"] .vc-tile[data-v="1"] .vc-t-name { transform: translateY(-0.14em); border-bottom: 1px solid rgb(255 255 255 / 0.55); padding-bottom: 0.4rem; }
+body[data-product="velvet-chair"] .vc-tile-lg { aspect-ratio: 16 / 5; }
+body[data-product="velvet-chair"] .vc-tile-lg .vc-t-name { font-size: 4.6rem; }
+body[data-product="velvet-chair"] .vc-salon { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  border-left: 6px solid var(--salon); padding: 0.25rem 0 0.25rem 1.1rem; margin-bottom: 1.5rem; }
+body[data-product="velvet-chair"] .vc-salon-name { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 0.2rem 0; }
+body[data-product="velvet-chair"] .vc-done { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; margin-bottom: 1.5rem;
+  border: 1px solid var(--status-ok); background: var(--brand-surface); }
+body[data-product="velvet-chair"] .vc-done > div { flex: 1 1 16rem; }
+body[data-product="velvet-chair"] .vc-done > .icon { color: var(--status-ok); }
+body[data-product="velvet-chair"] .vc-book, body[data-product="velvet-chair"] .vc-checkout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  body[data-product="velvet-chair"] .vc-book, body[data-product="velvet-chair"] .vc-checkout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  body[data-product="velvet-chair"] .vc-summary { position: sticky; top: 1rem; }
+}
+body[data-product="velvet-chair"] .vc-steps { display: grid; gap: 2rem; }
+body[data-product="velvet-chair"] .vc-step { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-lg); font-weight: 700; margin-bottom: 0.75rem; }
+body[data-product="velvet-chair"] .vc-step span { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; background: var(--brand-text); color: var(--brand-surface); font-size: var(--fs-sm); }
+body[data-product="velvet-chair"] .vc-cat { margin: 0.9rem 0 0.4rem; }
+body[data-product="velvet-chair"] .vc-options { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); }
+body[data-product="velvet-chair"] .vc-opt { display: flex; align-items: center; gap: 0.6rem; justify-content: space-between; text-align: left; min-height: 3rem;
+  padding: 0.6rem 0.8rem; background: var(--brand-surface); border: 1px solid var(--brand-border); color: var(--brand-text); cursor: pointer; font: inherit; }
+body[data-product="velvet-chair"] .vc-opt-name { font-weight: 700; flex: 1; }
+body[data-product="velvet-chair"] .vc-stylist { justify-content: flex-start; }
+body[data-product="velvet-chair"] .vc-stylist > span:nth-child(2) { flex: 1; }
+body[data-product="velvet-chair"] .vc-opt:hover { border-color: var(--brand-text); }
+body[data-product="velvet-chair"] .vc-opt[aria-checked="true"] { border: 2px solid var(--brand-primary); padding: calc(0.6rem - 1px) calc(0.8rem - 1px); background: var(--brand-tint); }
+body[data-product="velvet-chair"] .vc-days { display: grid; grid-template-columns: repeat(7, minmax(2.75rem, 1fr)); gap: 0.35rem; max-width: 30rem; }
+body[data-product="velvet-chair"] .vc-day { display: grid; gap: 0.1rem; justify-items: center; padding: 0.5rem 0.2rem; background: var(--brand-surface);
+  border: 1px solid var(--brand-border); color: var(--brand-text); cursor: pointer; font: inherit; font-size: var(--fs-xs); }
+body[data-product="velvet-chair"] .vc-day strong { font-size: var(--fs-lg); }
+body[data-product="velvet-chair"] .vc-day[aria-checked="true"], body[data-product="velvet-chair"] .vc-slot[aria-checked="true"] { background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary); }
+body[data-product="velvet-chair"] .vc-slots { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+body[data-product="velvet-chair"] .vc-slot { min-width: 4.5rem; min-height: 2.6rem; padding: 0 0.7rem; background: var(--brand-surface); border: 1px solid var(--brand-border);
+  color: var(--brand-text); cursor: pointer; font: inherit; font-variant-numeric: tabular-nums; font-weight: 700; }
+body[data-product="velvet-chair"] .vc-summary { background: var(--brand-surface); border: 1px solid var(--brand-border); padding: 1.25rem; }
+body[data-product="velvet-chair"] .vc-receipt { max-width: 34rem; background: var(--brand-surface); border: 1px solid var(--brand-border); padding: 1.5rem; }

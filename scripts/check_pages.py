@@ -34,7 +34,7 @@ def block(text, tag_rx):
     return m.group(0) if m else None
 
 
-def common_head(r, where, text, canonical):
+def common_head(r, where, text, canonical, h1=1):
     if not grab(r'<title>(.*?)</title>', text):
         r.error(where, 'no <title>')
     if not grab(r'<meta name="description" content="([^"]+)"', text):
@@ -45,8 +45,9 @@ def common_head(r, where, text, canonical):
     for og in ('og:title', 'og:description', 'og:url'):
         if f'property="{og}"' not in text:
             r.error(where, f'missing {og}')
-    if len(re.findall(r'<h1[\s>]', text)) != 1:
-        r.error(where, 'needs exactly one <h1>')
+    n = len(re.findall(r'<h1[\s>]', text))
+    if n != h1:
+        r.error(where, 'needs exactly one <h1>' if h1 else 'static <h1> found; the app shell renders the view <h1> at runtime')
 
 
 def main():
@@ -85,7 +86,9 @@ def main():
             r.error(w, 'body lacks data-product')
         for page in ('login.html', 'app.html'):
             t = (d / page).read_text()
-            common_head(r, f'demos/{p["slug"]}/{page}', t, base + page)
+            # a built app renders its one <h1> (the view title) at runtime; the browser tests assert it
+            live_app = page == 'app.html' and p['buildStatus'] == 'complete'
+            common_head(r, f'demos/{p["slug"]}/{page}', t, base + page, h1=0 if live_app else 1)
             if p['name'] not in (grab(r'<title>(.*?)</title>', t) or ''):
                 r.error(f'demos/{p["slug"]}/{page}', 'title does not name the product')
         app = (d / 'app.html').read_text()

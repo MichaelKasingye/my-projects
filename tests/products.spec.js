@@ -74,11 +74,22 @@ export default function register(test, { products, axe }) {
       for (const v of p.app.views) {
         await t.go(`#/${v.key}`);
         await t.expectText('[data-view-title]', v.label);
+        t.expect(t.$$('h1').length === 1, `${v.key} has exactly one h1`);
         await t.expectNoText('[data-view-body]', 'could not load');
         const leak = referenceLeak(t.doc, references);
         t.expect(!leak, `reference text rendered in ${v.key}: ${leak}`);
       }
       t.assertNoErrors();
+    }, { group: 'products', slug: p.slug });
+
+    test(`${p.slug}: every view fits 375 px without sideways scroll`, async (t) => {
+      await t.visit(`${base}login.html`);
+      await t.click('[data-one-click]');
+      for (const v of p.app.views) {
+        await t.visit(`${base}app.html#/${v.key}`, { width: 375 });
+        const over = t.doc.documentElement.scrollWidth - t.doc.documentElement.clientWidth;
+        t.expect(over <= 1, `${v.key} is ${over}px wider than a 375px screen`);
+      }
     }, { group: 'products', slug: p.slug });
 
     test(`${p.slug}: hero workflow, tour and reset`, async (t) => {
@@ -101,13 +112,16 @@ export default function register(test, { products, axe }) {
     }, { group: 'products', slug: p.slug });
 
     if (axe) {
-      test(`${p.slug}: axe app view at 375 and 1440`, async (t) => {
-        await t.visit(`${base}login.html`);
+      test(`${p.slug}: axe login and every app view (1440, first view also 375)`, async (t) => {
+        await t.visit(`${base}login.html`, { width: 1440 });
+        await axe(t, `${p.slug} login`);
         await t.click('[data-one-click]');
-        for (const width of [375, 1440]) {
-          await t.visit(`${base}app.html#/${p.app.views[0].key}`, { width });
-          await axe(t, `${p.slug} app @${width}`);
+        for (const v of p.app.views) {
+          await t.visit(`${base}app.html#/${v.key}`, { width: 1440 });
+          await axe(t, `${p.slug} app #/${v.key} @1440`);
         }
+        await t.visit(`${base}app.html#/${p.app.views[0].key}`, { width: 375 });
+        await axe(t, `${p.slug} app @375`);
       }, { group: 'axe', slug: p.slug });
     }
   }

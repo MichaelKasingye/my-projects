@@ -17,3 +17,68 @@ body[data-product="ondra-visit"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Ondra Visit: calm, roomy, one task per screen. Teal for the next step, amber only for the waiting estimate. */
+body[data-product="ondra-visit"] .ov-book { display: grid; gap: 1.75rem; max-width: 46rem; }
+body[data-product="ondra-visit"] .ov-q { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+body[data-product="ondra-visit"] .ov-q legend, body[data-product="ondra-visit"] .ov-legend { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-lg); font-weight: 700; color: var(--brand-text); text-transform: none; letter-spacing: 0; margin-bottom: 0.6rem; padding: 0; }
+body[data-product="ondra-visit"] .ov-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid var(--brand-primary); color: var(--brand-primary-ink); font-size: var(--fs-sm); flex: none; }
+body[data-product="ondra-visit"] .ov-reasons { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+body[data-product="ondra-visit"] .ov-reason { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.75rem 0.85rem; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); background: var(--brand-surface); cursor: pointer; }
+body[data-product="ondra-visit"] .ov-reason > span { display: grid; gap: 0.15rem; }
+body[data-product="ondra-visit"] .ov-reason input { accent-color: var(--brand-primary); margin-top: 0.2rem; }
+body[data-product="ondra-visit"] .ov-reason:has(input:checked) { border-color: var(--brand-primary); box-shadow: inset 0 0 0 1px var(--brand-primary); background: var(--brand-tint); }
+body[data-product="ondra-visit"] .ov-reason:has(input:focus-visible), body[data-product="ondra-visit"] .ov-seg:has(input:focus-visible) { outline: 2px solid var(--brand-primary-ink); outline-offset: 2px; }
+body[data-product="ondra-visit"] .ov-seg { position: relative; }
+body[data-product="ondra-visit"] .ov-seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+body[data-product="ondra-visit"] .ov-seg span { display: block; padding: 0.5rem 0.8rem; font-size: var(--fs-sm); font-weight: 700; }
+body[data-product="ondra-visit"] .ov-seg:has(input:checked) span { background: var(--brand-primary); color: var(--brand-on-primary); }
+body[data-product="ondra-visit"] .seg { flex-wrap: wrap; }
+body[data-product="ondra-visit"] .ov-urgent { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.9rem 1rem; border-left: 4px solid var(--status-danger); background: var(--brand-surface); color: var(--brand-text); }
+body[data-product="ondra-visit"] .ov-urgent .icon { color: var(--status-danger); flex: none; }
+body[data-product="ondra-visit"] .ov-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--brand-border); }
+body[data-product="ondra-visit"] .ov-card { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); padding: 1.25rem; display: grid; gap: 0.6rem; align-content: start; }
+body[data-product="ondra-visit"] .ov-current { max-width: 34rem; justify-items: start; }
+body[data-product="ondra-visit"] .ov-wait { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { body[data-product="ondra-visit"] .ov-wait { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+body[data-product="ondra-visit"] .ov-place { padding: 1.5rem 0; }
+body[data-product="ondra-visit"] .ov-big { font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; margin: 0.6rem 0 0.75rem; }
+body[data-product="ondra-visit"] .ov-big .num { color: var(--brand-primary-ink); }
+body[data-product="ondra-visit"] .ov-eta { font-size: var(--fs-lg); margin-bottom: 1rem; }
+body[data-product="ondra-visit"] .ov-eta strong { border-bottom: 3px solid var(--brand-secondary); }
+body[data-product="ondra-visit"] .ov-place .meter { height: 0.6rem; max-width: 30rem; }
+body[data-product="ondra-visit"] .ov-checks { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
+body[data-product="ondra-visit"] .ov-check { display: flex; gap: 0.55rem; align-items: center; width: 100%; text-align: left; padding: 0.5rem 0.25rem; background: none; border: 0; color: var(--brand-text); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+body[data-product="ondra-visit"] .ov-check[aria-pressed="true"] .icon { color: var(--status-ok); }
+body[data-product="ondra-visit"] .ov-ready { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1.5rem; max-width: 46rem; border: 2px solid var(--brand-primary); border-radius: var(--brand-radius); background: var(--brand-surface); }
+body[data-product="ondra-visit"] .ov-ready > div { flex: 1 1 16rem; }
+body[data-product="ondra-visit"] .ov-ready > .icon { color: var(--brand-primary-ink); }
+body[data-product="ondra-visit"] .ov-room { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { body[data-product="ondra-visit"] .ov-room { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
+body[data-product="ondra-visit"] .ov-stage { position: relative; background: #142020; border-radius: var(--brand-radius); overflow: hidden; display: grid; }
+body[data-product="ondra-visit"] .ov-tile-main { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #E6F0EF; }
+body[data-product="ondra-visit"] .ov-face { display: grid; place-items: center; width: 7rem; height: 7rem; border-radius: 50%; background: #2A3D3C; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+body[data-product="ondra-visit"] .ov-name { position: absolute; left: 0.9rem; bottom: 4rem; font-size: var(--fs-sm); font-weight: 700; color: #E6F0EF; }
+body[data-product="ondra-visit"] .ov-sim { position: absolute; right: 0.9rem; top: 0.8rem; font-size: var(--fs-xs); color: #B8CCCA; border: 1px solid #3E5554; padding: 0.15rem 0.45rem; border-radius: var(--brand-radius); }
+body[data-product="ondra-visit"] .ov-tile-self { position: absolute; right: 0.9rem; bottom: 4rem; width: 9rem; aspect-ratio: 4 / 3; background: #223333; border: 1px solid #3E5554; border-radius: var(--brand-radius); display: grid; place-items: center; color: #E6F0EF; }
+body[data-product="ondra-visit"] .ov-tile-self .ov-face { width: 3rem; height: 3rem; font-size: var(--fs-base); }
+body[data-product="ondra-visit"] .ov-tile-self .ov-name { position: absolute; left: 0.5rem; bottom: 0.35rem; font-size: var(--fs-xs); }
+body[data-product="ondra-visit"] .ov-tile-self[data-cam="false"] .ov-face { visibility: hidden; }
+body[data-product="ondra-visit"] .ov-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 0.9rem; background: #0E1818; }
+body[data-product="ondra-visit"] .ov-timer { color: #E6F0EF; font-weight: 700; margin-right: auto; }
+body[data-product="ondra-visit"] .ov-side { display: grid; gap: 0.75rem; align-content: start; }
+body[data-product="ondra-visit"] .ov-chat { list-style: none; padding: 0; display: grid; gap: 0.5rem; max-height: 18rem; overflow-y: auto; margin: 0.5rem 0; }
+body[data-product="ondra-visit"] .ov-msg { padding: 0.55rem 0.7rem; border-radius: var(--brand-radius); background: var(--brand-surface); border: 1px solid var(--brand-border); max-width: 92%; }
+body[data-product="ondra-visit"] .ov-msg[data-from="patient"] { justify-self: end; background: var(--brand-tint); }
+body[data-product="ondra-visit"] .ov-msg p { font-size: var(--fs-sm); margin-top: 0.15rem; }
+body[data-product="ondra-visit"] .ov-compose { display: flex; gap: 0.5rem; }
+body[data-product="ondra-visit"] .ov-new { border-color: var(--brand-primary); color: var(--brand-primary-ink); }
+@media (max-width: 600px) {
+  body[data-product="ondra-visit"] .ov-tile-self { width: 6rem; bottom: 6.5rem; }
+  body[data-product="ondra-visit"] .ov-name { bottom: 6.5rem; }
+  body[data-product="ondra-visit"] .ov-face { width: 4.5rem; height: 4.5rem; font-size: 1.6rem; }
+}
+body[data-product="ondra-visit"] .ov-bookwrap { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { body[data-product="ondra-visit"] .ov-bookwrap { grid-template-columns: minmax(0, 46rem) 20rem; justify-content: space-between; align-items: start; } body[data-product="ondra-visit"] .ov-next { position: sticky; top: 1rem; } }
+body[data-product="ondra-visit"] .ov-q .seg { justify-self: start; }
+body[data-product="ondra-visit"] input[type="range"] { accent-color: var(--brand-primary); }
+body[data-product="ondra-visit"] .ov-steps { list-style: decimal; padding-left: 1.1rem; display: grid; gap: 0.6rem; font-size: var(--fs-sm); }

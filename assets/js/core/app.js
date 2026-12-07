@@ -26,7 +26,8 @@ const MODULES = {
 };
 
 /**
- * @typedef {{module?: string, options?: (ctx: object) => object, load?: () => Promise<{render: Function}>}} ViewDef
+ * @typedef {{module?: string, options?: (ctx: object) => object, load?: () => Promise<{render: Function}>,
+ *   note?: (ctx: object) => import('./utils.js').SafeHTML}} ViewDef   note: shown above the view (disclaimers, simulation labels)
  * @param {{slug: string, store: object, views: Record<string, ViewDef>, tourEvents?: Record<number, string|string[]>,
  *          personas?: string[], onPersona?: (p: string) => void}} config
  */
@@ -121,6 +122,7 @@ export async function bootApp(config) {
         <div><h1 tabindex="-1" data-view-title>${meta.label}</h1><p>${meta.description}</p></div>
         <div class="flex flex-wrap gap-2" data-view-actions></div>
       </header>
+      ${def.note ? html`<div class="view-note" data-view-note>${def.note(ctx)}</div>` : ''}
       <div class="view-body" data-view-body><div class="skeleton" style="height:12rem"></div></div>`);
     main.dataset.view = route.view;
     const body = $('[data-view-body]', main);

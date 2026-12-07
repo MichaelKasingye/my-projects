@@ -84,7 +84,8 @@
       "symbol": "cross"
     },
     "preview": {
-      "alt": "Halden Care interface: your week of care at a glance: next visit, new results, open requests"
+      "alt": "Halden Care interface: your week of care at a glance: next visit, new results, open requests",
+      "image": "assets/img/product-previews/halden-care.webp"
     },
     "featured": true,
     "features": [
@@ -169,7 +170,7 @@
           "label": "Appointments",
           "icon": "calendar-check",
           "module": "scheduler",
-          "description": "Upcoming and past visits; book a follow-up."
+          "description": "Your next visits and free slots with your GP and nurse."
         }
       ],
       "heroWorkflow": "Request a prescription refill; the request appears in Medications, on the Overview timeline and as a pharmacy message.",
@@ -221,7 +222,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 2,
@@ -305,7 +306,8 @@
       "text": "ondra"
     },
     "preview": {
-      "alt": "Ondra Visit interface: choose a reason, answer five intake questions and join the queue"
+      "alt": "Ondra Visit interface: choose a reason, answer five intake questions and join the queue",
+      "image": "assets/img/product-previews/ondra-visit.webp"
     },
     "featured": false,
     "features": [
@@ -434,7 +436,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 3,
@@ -516,7 +518,8 @@
       "symbol": "pin"
     },
     "preview": {
-      "alt": "Medrow interface: map and list of doctors with live slots"
+      "alt": "Medrow interface: map and list of doctors with live slots",
+      "image": "assets/img/product-previews/medrow.webp"
     },
     "featured": false,
     "features": [
@@ -645,7 +648,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 4,
@@ -14729,8 +14732,8 @@
           "value": "5 min vs 1 h"
         },
         {
-          "label": "Satellites tracked",
-          "value": "12"
+          "label": "Antenna conflicts reaching operations",
+          "value": "0 vs 3 per month"
         }
       ]
     },
@@ -14793,35 +14796,37 @@
       "symbol": "orbit"
     },
     "preview": {
-      "alt": "Perigee interface: live positions and ground tracks"
+      "alt": "Perigee interface: live positions and ground tracks",
+      "image": "assets/img/product-previews/perigee.webp",
+      "view": "sky"
     },
     "featured": true,
     "features": [
       {
         "title": "Ground tracks",
-        "description": "Live sub-satellite points on a world map.",
+        "description": "Every satellite’s path over the next orbit, drawn from its elements, with the station’s visibility circle.",
         "icon": "globe"
       },
       {
         "title": "Pass predictions",
-        "description": "Rise, peak elevation and set.",
+        "description": "AOS, LOS and peak elevation for 24 hours, filtered by your antenna’s elevation mask.",
         "icon": "clock"
       },
       {
-        "title": "Polar plot",
-        "description": "Azimuth and elevation of the pass.",
+        "title": "Sky view",
+        "description": "The pass on a polar plot, so you can see whether the hill to the north-east blocks the rise.",
         "icon": "radar"
       },
       {
-        "title": "Schedule",
-        "description": "Book passes for the station.",
+        "title": "Antenna schedule",
+        "description": "Book a pass on an antenna; overlapping passes on the same dish are refused.",
         "icon": "calendar-check"
       }
     ],
     "benefits": [
-      "No missed passes",
-      "Faster planning",
-      "Clear view of the sky"
+      "Every contact window is booked before it starts",
+      "One antenna never gets two passes",
+      "Operators plan a day in minutes"
     ],
     "targetCustomers": [
       "University ground stations",
@@ -14896,7 +14901,7 @@
       }
     },
     "sample": {
-      "title": "Next passes, Tromsø station",
+      "title": "Next passes, Skarvik station",
       "columns": [
         "Satellite",
         "AOS",
@@ -14930,7 +14935,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 71,
@@ -17555,28 +17560,29 @@
       "text": "Velvet Chair"
     },
     "preview": {
-      "alt": "Velvet Chair interface: salons and treatments"
+      "alt": "Velvet Chair interface: salons and treatments",
+      "image": "assets/img/product-previews/velvet-chair.webp"
     },
     "featured": true,
     "features": [
       {
         "title": "Salon pages",
-        "description": "Services, prices and stylists.",
+        "description": "Every service with its length and price, and the stylists who do it.",
         "icon": "store"
       },
       {
         "title": "Real availability",
-        "description": "Only open slots are offered.",
+        "description": "Only times where your stylist is free for the whole treatment are offered.",
         "icon": "calendar-clock"
       },
       {
         "title": "Stylist calendar",
-        "description": "Day view with conflict checks.",
+        "description": "The salon’s diary, shared with online booking, refuses overlapping appointments.",
         "icon": "calendar-days"
       },
       {
-        "title": "Checkout",
-        "description": "Services, products and tip (simulated).",
+        "title": "Checkout on the day",
+        "description": "Services, take-home products and a tip, settled after the visit (simulated).",
         "icon": "receipt"
       }
     ],
@@ -17657,7 +17663,7 @@
       }
     },
     "sample": {
-      "title": "Atelier Nouveau, Thursday",
+      "title": "Atelier Nouveau, tomorrow",
       "columns": [
         "Time",
         "Stylist",
@@ -17666,32 +17672,32 @@
       ],
       "rows": [
         [
-          "10:00",
+          "09:30",
           "Noor",
-          "Cut & finish",
+          "Cut and finish",
           "R. Patel"
         ],
         [
-          "11:30",
+          "10:00",
           "Elodie",
-          "Colour refresh",
+          "Balayage",
+          "A. Kim"
+        ],
+        [
+          "11:00",
+          "Noor",
+          "Root colour",
           "M. Garcia"
         ],
         [
           "13:00",
-          "Noor",
-          "Blow-dry",
-          "A. Kim"
-        ],
-        [
-          "14:00",
           "Sami",
-          "Beard sculpt",
-          "J. Byrne"
+          "Blow-dry",
+          "L. Osei"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 84,

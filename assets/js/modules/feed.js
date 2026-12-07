@@ -22,7 +22,7 @@ export function mount(el, o) {
             <span class="avatar" aria-hidden="true">${initials(p.author)}</span>
             <div style="flex:1;min-width:0">
               <p class="t-sm"><strong>${p.author}</strong> <span class="muted">· ${fmt.ago(p.at)}</span> ${p.tag ? html`<span class="tag">${p.tag}</span>` : ''}</p>
-              ${p.title ? html`<h3 class="h4" style="margin-top:.35rem">${p.title}</h3>` : ''}
+              ${p.title ? html`<h2 class="h4" style="margin-top:.35rem">${p.title}</h2>` : ''}
               <p style="margin-top:.3rem">${p.text}</p>
               ${o.extra ? o.extra(p, ctx) : ''}
               <div class="flex gap-2" style="margin-top:.6rem">

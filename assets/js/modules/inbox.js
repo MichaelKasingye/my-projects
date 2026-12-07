@@ -3,7 +3,7 @@ import { html, setHTML, $, on, icon, fmt, initials } from '../core/utils.js';
 
 /**
  * o.collection: [{id, subject, from, status, assignee?, unread?, at, messages: [{from, text, at, me?}], tag?}]
- * o.macros: [{label, text: string|(t, ctx) => string}]; o.statuses: ['Open','Pending','Closed']; o.assignees: string[]
+ * o.macros: [{label, text: string|(t, ctx) => string}]; o.statuses: ['Open','Pending','Closed']; o.statusReadOnly: bool (e.g. patients cannot close threads); o.assignees: string[]
  * o.side?: (t, ctx) => SafeHTML context panel (e.g. order history)
  */
 export function mount(el, o) {
@@ -52,7 +52,7 @@ export function mount(el, o) {
       <div class="flex gap-2 items-center">
         ${o.assignees ? html`<label class="sr-only" for="ib-assign">Assign to</label><select class="select" id="ib-assign" data-assign style="width:auto;min-height:2rem">
           <option value="">Unassigned</option>${o.assignees.map((a) => html`<option ${a === t.assignee ? html`selected` : ''}>${a}</option>`)}</select>` : ''}
-        <label class="sr-only" for="ib-status">Status</label><select class="select" id="ib-status" data-status style="width:auto;min-height:2rem">${statuses.map((s) => html`<option ${s === t.status ? html`selected` : ''}>${s}</option>`)}</select>
+        ${o.statusReadOnly ? html`<span class="tag">${t.status}</span>` : html`<label class="sr-only" for="ib-status">Status</label><select class="select" id="ib-status" data-status style="width:auto;min-height:2rem">${statuses.map((s) => html`<option ${s === t.status ? html`selected` : ''}>${s}</option>`)}</select>`}
       </div></div>
       <div class="chat panel-body" style="max-height:24rem;overflow:auto">${t.messages.map((m) => html`<div class="bubble ${m.me ? 'me' : ''}">${m.text}
         <div class="t-xs" style="opacity:.7;margin-top:.25rem">${m.from} · ${fmt.dateTime(m.at)}</div></div>`)}</div>

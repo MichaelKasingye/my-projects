@@ -170,3 +170,10 @@
   .prose h2 { font-size: 1.35rem; margin-top: 1rem; letter-spacing: -0.02em; }
   .prose ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
 }
+
+/* Internal module gallery (dev/modules.html) */
+.gallery { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem) 4rem; display: grid; gap: 1.25rem; }
+.gallery-toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; padding: 0; font-size: var(--fs-sm); }
+.gallery-mod { padding: 1.25rem; display: grid; gap: 0.6rem; }
+.gallery-uses { display: grid; gap: 0.35rem; padding-left: 1.1rem; font-size: var(--fs-sm); }
+.gallery-live iframe { width: 100%; height: 640px; border: 1px solid var(--brand-border); background: #fff; }

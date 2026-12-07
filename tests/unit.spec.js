@@ -13,6 +13,11 @@ export default function register(test) {
   test('escape: special characters are escaped', ({ eq }) => {
     eq(escapeHTML('<a href="x">&\'</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;&lt;/a&gt;');
   });
+  test('escape: booleans are written out inside attribute values, dropped in content', ({ eq }) => {
+    eq(html`<button aria-pressed="${false}">${false}</button>`.value, '<button aria-pressed="false"></button>');
+    eq(html`<i data-on="${true}"></i>`.value, '<i data-on="true"></i>');
+  });
+
   test('escape: html`` escapes values, keeps SafeHTML and joins arrays', ({ eq, ok }) => {
     const out = html`<p>${'<b>'}</p>${raw('<i>x</i>')}${['a', html`<u>b</u>`]}`;
     ok(out instanceof SafeHTML, 'returns SafeHTML');

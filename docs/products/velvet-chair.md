@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "Velvet Chair" |
 | Demo user | Leonie Brandt, Client (one-click) |
 | Personas | Client, Salon |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Clients DM salons to book and wait hours for a reply, while salons double-book stylists from three channels and lose 12% of slots to no-shows.
@@ -44,10 +44,10 @@ Book a balayage with Noor at 14:00; the slot is blocked in the salon calendar, a
 | `appointments` | My appointments | records-workspace | Your bookings. |
 
 ## Features
-- **Salon pages**: Services, prices and stylists.
-- **Real availability**: Only open slots are offered.
-- **Stylist calendar**: Day view with conflict checks.
-- **Checkout**: Services, products and tip (simulated).
+- **Salon pages**: Every service with its length and price, and the stylists who do it.
+- **Real availability**: Only times where your stylist is free for the whole treatment are offered.
+- **Stylist calendar**: The salon’s diary, shared with online booking, refuses overlapping appointments.
+- **Checkout on the day**: Services, take-home products and a tip, settled after the visit (simulated).
 
 ## Built for
 Hair salons, Barbers, Nail and brow studios

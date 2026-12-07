@@ -36,7 +36,7 @@ export function mount(el, o) {
     setHTML($('[data-grid]', el), list.length ? html`${list.map((r) => html`<article class="panel" style="display:flex;flex-direction:column" data-item="${r[idField]}">
       ${o.image ? html`<div style="border-bottom:1px solid var(--brand-border)">${o.image(r, ctx)}</div>` : ''}
       <div style="padding:.85rem var(--cell-x);display:grid;gap:.3rem;flex:1">
-        <h3 class="h4" style="font-size:var(--fs-base)"><button type="button" class="link-btn" style="text-decoration:none;color:var(--brand-text);font-weight:700;text-align:left" data-detail="${r[idField]}">${o.title(r)}</button></h3>
+        <h2 class="h4" style="font-size:var(--fs-base)"><button type="button" class="link-btn" style="text-decoration:none;color:var(--brand-text);font-weight:700;text-align:left" data-detail="${r[idField]}">${o.title(r)}</button></h2>
         ${o.subtitle ? html`<p class="t-sm muted">${o.subtitle(r, ctx)}</p>` : ''}
         ${o.meta ? html`<div class="t-xs muted">${o.meta(r, ctx)}</div>` : ''}
       </div>
