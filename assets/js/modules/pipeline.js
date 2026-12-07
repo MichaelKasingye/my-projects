@@ -15,7 +15,7 @@ export function mount(el, o) {
     const err = o.guard ? o.guard(r, to, ctx) : null;
     if (err) { ctx.toast(err, { tone: 'danger' }); return; }
     const from = r[stageKey];
-    if (o.onMove) o.onMove(r, from, to, ctx);
+    if (o.onMove) { if (o.onMove(r, from, to, ctx) === false) return; } // false: onMove finishes the move itself (for example after a dialog)
     else store.dispatch('record:update', {
       collection: o.collection, id, idField, patch: { [stageKey]: to, ...(o.patchOnMove ? o.patchOnMove(r, to) : {}) },
       label: o.label || 'card', event: o.event ? o.event(to) : undefined,

@@ -5275,7 +5275,9 @@
       "symbol": "plumb"
     },
     "preview": {
-      "alt": "Plumbline interface: completion heatmap by floor and element"
+      "alt": "Plumbline interface: completion heatmap by floor and element",
+      "view": "floors",
+      "image": "assets/img/product-previews/plumbline.webp"
     },
     "featured": false,
     "features": [
@@ -5404,7 +5406,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 26,

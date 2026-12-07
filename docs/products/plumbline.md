@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "PLUMBLINE" + plumb |
 | Demo user | Carmen Ibarra, Project director (one-click) |
 | Personas | Project director |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Progress reports come from a superintendent's walk and a gut feel. Delays on one floor surface only when the next trade cannot start.
