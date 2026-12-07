@@ -141,12 +141,23 @@ export function mount(el, o) {
       body: html`<dl class="kv"><dt>When</dt><dd>${fmt.dateTime(ev[o.startKey])} · ${ev[o.durationKey]} min</dd>
         <dt>${o.resourceLabel || 'Resource'}</dt><dd>${resName}</dd><dt>Status</dt><dd>${ev.status}</dd>
         ${(o.eventFields || []).map((f) => html`<dt>${f.label}</dt><dd>${ev[f.key] ?? '—'}</dd>`)}</dl>`,
-      actions: o.readOnly ? null : html`<button class="btn btn-danger" type="button" data-cancel>Cancel booking</button>`,
-      onMount: (dlg) => dlg.querySelector('[data-cancel]')?.addEventListener('click', () => {
-        store.dispatch('record:update', { collection: o.collection, id: ev.id, patch: { status: 'Cancelled' }, label: 'booking', log: `Cancelled ${titleOf(ev)} (${fmt.dateTime(ev[o.startKey])})` });
-        dlg.close();
-        ctx.toast('Booking cancelled');
-      }),
+      // o.eventActions(ev, ctx) -> [{label, primary?, run(ev, ctx)}]: product actions shown before Cancel
+      actions: (() => {
+        const extra = o.eventActions ? o.eventActions(ev, ctx) : [];
+        const cancel = !o.readOnly && (!o.canCancel || o.canCancel(ev, ctx));
+        if (!extra.length && !cancel) return null;
+        return html`${extra.map((a, i) => html`<button class="btn ${a.primary ? 'btn-primary' : ''}" type="button" data-ev-action="${i}">${a.label}</button>`)}
+          ${cancel ? html`<button class="btn btn-danger" type="button" data-cancel>Cancel booking</button>` : ''}`;
+      })(),
+      onMount: (dlg) => {
+        const extra = o.eventActions ? o.eventActions(ev, ctx) : [];
+        dlg.querySelectorAll('[data-ev-action]').forEach((b) => b.addEventListener('click', () => { dlg.close(); extra[Number(b.dataset.evAction)].run(ev, ctx); }));
+        dlg.querySelector('[data-cancel]')?.addEventListener('click', () => {
+          store.dispatch('record:update', { collection: o.collection, id: ev.id, patch: { status: 'Cancelled' }, label: 'booking', log: `Cancelled ${titleOf(ev)} (${fmt.dateTime(ev[o.startKey])})` });
+          dlg.close();
+          ctx.toast('Booking cancelled');
+        });
+      },
     });
   }
 

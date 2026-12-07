@@ -18,12 +18,19 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="corbel-ehr" data-type="tabular-data" data-radius="sm" data-density="compact" data-mode="light" data-shell="icon-rail">
-<div class="demo-banner" role="note">Demo environment · simulated data</div>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Corbel EHR home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18v5H11a3 3 0 0 0-3 3v8H3z" fill="#2C5282"/><rect x="11" y="12" width="10" height="2.5" fill="#C05621"/></svg><span class="brand-text">Corbel</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Corbel EHR is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=corbel-ehr&amp;type=PROTOTYPE" data-interest data-interest-product="corbel-ehr" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Corbel EHR</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+<div class="shell shell-icon-rail">
+  <nav class="rail" aria-label="Corbel EHR sections"><a class="nav-link" href="#/day" data-nav="day"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-calendar-days"></use></svg><span class="nav-text">Day sheet</span></a><a class="nav-link" href="#/chart" data-nav="chart"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-clipboard-pen"></use></svg><span class="nav-text">Chart</span></a><a class="nav-link" href="#/billing" data-nav="billing"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-receipt"></use></svg><span class="nav-text">Billing</span></a><a class="nav-link" href="#/intake" data-nav="intake"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-tablet-smartphone"></use></svg><span class="nav-text">Intake</span></a><a class="nav-link" href="#/practice" data-nav="practice"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-chart-column"></use></svg><span class="nav-text">Practice</span></a></nav>
+  <div class="shell-main"><div class="mobile-bar" style="display:flex"><button type="button" class="btn btn-quiet btn-icon menu-toggle" data-action="menu" aria-expanded="false" aria-label="Open navigation"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-menu"></use></svg></button><a class="brand" href="app.html" aria-label="Corbel EHR home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18v5H11a3 3 0 0 0-3 3v8H3z" fill="#2C5282"/><rect x="11" y="12" width="10" height="2.5" fill="#C05621"/></svg><span class="brand-text">Corbel</span></a><div style="margin-left:auto"><div class="persona"><span class="avatar" aria-hidden="true">SH</span>
+  <span class="side-extra" style="display:grid"><strong>Dr. Samira Haddad</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Physician</option></select></span></span></div></div></div><main id="main" class="shell-main" data-view-root tabindex="-1"></main></div>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

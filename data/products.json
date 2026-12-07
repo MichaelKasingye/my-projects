@@ -1376,7 +1376,8 @@
       "symbol": "corbel"
     },
     "preview": {
-      "alt": "Corbel EHR interface: today's appointments and status"
+      "alt": "Corbel EHR interface: today's appointments and status",
+      "image": "assets/img/product-previews/corbel-ehr.webp"
     },
     "featured": false,
     "features": [
@@ -1513,7 +1514,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 8,
