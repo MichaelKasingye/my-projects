@@ -3319,7 +3319,7 @@
       "text": "#EDE9E8",
       "mutedText": "#BAAEAB",
       "onPrimary": "#000000",
-      "primaryInk": "#E4572E",
+      "primaryInk": "#E76843",
       "mode": "dark",
       "typeStyle": "uppercase-labels",
       "radius": "none",
@@ -3331,7 +3331,9 @@
       "symbol": "beak"
     },
     "preview": {
-      "alt": "Corvid Risk interface: scored claims with reasons"
+      "alt": "Corvid Risk interface: scored claims with reasons",
+      "view": "graph/ph1",
+      "image": "assets/img/product-previews/corvid-risk.webp"
     },
     "featured": false,
     "features": [
@@ -3460,7 +3462,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 17,
@@ -4596,7 +4598,7 @@
       "text": "#281F1A",
       "mutedText": "#675C56",
       "onPrimary": "#FFFFFF",
-      "primaryInk": "#BF4A0E",
+      "primaryInk": "#BB490E",
       "mode": "light",
       "typeStyle": "tabular-data",
       "radius": "none",
@@ -22041,7 +22043,7 @@
       "text": "#28201A",
       "mutedText": "#675D56",
       "onPrimary": "#000000",
-      "primaryInk": "#B3550D",
+      "primaryInk": "#AF530D",
       "mode": "light",
       "typeStyle": "large-numerals",
       "radius": "sm",

@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Ridgeway" + ridge |
 | Demo user | Leila Nasser, Producer (one-click) |
 | Personas | Producer, Account manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Independent agencies track renewals in spreadsheets and lose clients when a renewal slips past its date. Commission reconciliation eats two days a month.
@@ -38,7 +38,7 @@ Move a renewal from Quoting to Bound; the client's policy updates and expected c
 | Key | Label | Module | Purpose |
 |---|---|---|---|
 | `dashboard` | Dashboard | analytics | Book of business and renewal health. |
-| `clients` | Clients | records-workspace | Clients and their policies. |
+| `clients` | Clients | records-workspace | Clients, their policies and activity. Account managers see households. |
 | `renewals` | Renewals | pipeline | Renewals by stage. |
 | `commissions` | Commissions | custom | Expected vs received commission by carrier. |
 

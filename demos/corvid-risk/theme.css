@@ -2,7 +2,7 @@
 body[data-product="corvid-risk"] {
   --brand-primary: #E4572E;
   --brand-on-primary: #000000;
-  --brand-primary-ink: #E4572E;
+  --brand-primary-ink: #E76843;
   --brand-secondary: #7FB7BE;
   --brand-accent: #7FB7BE;
   --brand-bg: #16100E;
@@ -17,3 +17,37 @@ body[data-product="corvid-risk"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Corvid Risk: a dark investigation console. The network is drawn in hairlines; risk is the only warm colour. */
+body[data-product="corvid-risk"] .cr-graph { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) { body[data-product="corvid-risk"] .cr-graph { grid-template-columns: minmax(0, 1fr) 21rem; } }
+body[data-product="corvid-risk"] .cr-canvas { margin: 0; background: var(--brand-surface); border: 1px solid var(--brand-border); padding: 0.5rem; }
+body[data-product="corvid-risk"] .cr-canvas svg { display: block; width: 100%; height: auto; max-height: 40rem; }
+body[data-product="corvid-risk"] .cr-edge { stroke: var(--brand-border); stroke-width: 1.5; }
+body[data-product="corvid-risk"] .cr-edge[data-hot="true"] { stroke: var(--brand-secondary); stroke-width: 2; }
+body[data-product="corvid-risk"] .cr-node { cursor: pointer; }
+body[data-product="corvid-risk"] .cr-node circle { fill: var(--brand-bg); stroke: var(--brand-muted); stroke-width: 2; }
+body[data-product="corvid-risk"] .cr-node[data-score="high"] circle { stroke: var(--brand-primary); fill: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-bg)); }
+body[data-product="corvid-risk"] .cr-node[data-score="mid"] circle { stroke: #E0A458; }
+body[data-product="corvid-risk"] .cr-node[data-status="In case"] circle { stroke-dasharray: 4 3; }
+body[data-product="corvid-risk"] .cr-node polygon { fill: var(--brand-bg); stroke: var(--brand-secondary); stroke-width: 2; }
+body[data-product="corvid-risk"] .cr-node[data-focus="true"] polygon, body[data-product="corvid-risk"] .cr-node[data-focus="true"] circle { stroke-width: 3.5; }
+body[data-product="corvid-risk"] .cr-node[data-focus="true"] polygon { fill: color-mix(in srgb, var(--brand-secondary) 30%, var(--brand-bg)); }
+body[data-product="corvid-risk"] .cr-score { font: 700 13px Arial, sans-serif; fill: var(--brand-text); }
+body[data-product="corvid-risk"] .cr-label { font: 12px Arial, sans-serif; fill: var(--brand-text); paint-order: stroke; stroke: var(--brand-surface); stroke-width: 4px; }
+body[data-product="corvid-risk"] .cr-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.5rem; font-size: var(--fs-xs); color: var(--brand-muted); }
+body[data-product="corvid-risk"] .cr-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+body[data-product="corvid-risk"] .cr-k { display: inline-block; width: 0.8rem; height: 0.8rem; border: 2px solid var(--brand-secondary); }
+body[data-product="corvid-risk"] .cr-k[data-kind="claim"] { border-radius: 50%; border-color: var(--brand-primary); }
+body[data-product="corvid-risk"] .cr-k[data-kind="address"] { transform: rotate(45deg) scale(0.85); }
+body[data-product="corvid-risk"] .cr-k[data-kind="repairer"] { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--brand-secondary); }
+body[data-product="corvid-risk"] .cr-k[data-kind="bank"] { width: 1.1rem; height: 0.7rem; }
+body[data-product="corvid-risk"] .cr-side { display: grid; gap: 0.5rem; align-content: start; padding: 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); }
+body[data-product="corvid-risk"] .cr-case { display: grid; gap: 0.75rem; padding: 0.9rem; border: 1px solid var(--brand-primary); margin-top: 0.5rem; }
+body[data-product="corvid-risk"] .cr-case fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+body[data-product="corvid-risk"] .cr-links, body[data-product="corvid-risk"] .cr-reasons, body[data-product="corvid-risk"] .cr-notes { list-style: none; margin: 0; padding: 0; }
+body[data-product="corvid-risk"] .cr-links li, body[data-product="corvid-risk"] .cr-reasons li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="corvid-risk"] .cr-links .link-btn[aria-current="true"] { color: var(--brand-primary); }
+body[data-product="corvid-risk"] .cr-scorebar { display: inline-grid; grid-template-columns: 2rem 4rem; align-items: center; gap: 0.4rem; }
+body[data-product="corvid-risk"] .cr-scorebar[data-band="mid"] .meter > span { background: #E0A458; }
+body[data-product="corvid-risk"] .cr-scorebar[data-band="low"] .meter > span { background: var(--brand-muted); }
+body[data-product="corvid-risk"] .cr-notes li { padding: 0.35rem 0; border-bottom: 1px solid var(--brand-border); }

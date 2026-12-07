@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Panelwise" + panel |
 | Demo user | Ruth Abebe, Motor adjuster (one-click) |
 | Personas | Adjuster |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Motor claims wait three to five days for an appraiser to inspect a car with a dented door. Customers are without a car and the insurer pays for rentals.

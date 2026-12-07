@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "CORVID" + beak |
 | Demo user | Viktor Halloran, SIU investigator (one-click) |
 | Personas | Investigator |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Organised fraud is spread across claims that each look normal. Investigators review alerts one by one and miss the shared phone numbers and addresses.

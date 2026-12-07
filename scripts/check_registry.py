@@ -41,6 +41,13 @@ def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
+def mix_hex(a, b, wa):
+    """colour-mix(in srgb, a wa, b): straight sRGB mix, as the tint token does."""
+    ca = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    cb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{round(x * wa + y * (1 - wa)):02X}' for x, y in zip(ca, cb))
+
+
 def luminance(h):
     r, g, b = (srgb_to_lin(c) for c in rgb(h))
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -151,6 +158,12 @@ def check_product(r, p, inds):
             c = contrast(t[fg], t[bg])
             if c < minimum:
                 r.error(w, f'contrast {fg}/{bg} {c:.2f} < {minimum}')
+        # selected nav items and avatars put primaryInk and text on the tint (primary over surface: 12% dark, 8% light)
+        tint = mix_hex(t['primary'], t['surface'], 0.12 if t.get('mode') == 'dark' else 0.08)
+        for fg in ('primaryInk', 'text'):
+            c = contrast(t[fg], tint)
+            if c < 4.5:
+                r.error(w, f'contrast {fg}/tint {c:.2f} < 4.5')
     bm = p.get('brandMark', {})
     if bm.get('kind') not in ('wordmark', 'monogram', 'symbol+wordmark') or not bm.get('text'):
         r.error(w, 'bad brandMark')
