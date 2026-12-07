@@ -35,6 +35,7 @@ export const store = createStore({
       const c = claimOf(s, id);
       c.status = 'Assessed';
       c.assessedAt = new Date().toISOString();
+      c.assessedAt = new Date().toISOString();
       return { log: `Assessed ${id}: ${detections(id).length} damaged panels found (simulated)`, event: 'assess:run' };
     },
     'estimate:action': (s, { id, panel, action }) => {
@@ -50,7 +51,8 @@ export const store = createStore({
       c.status = 'Approved';
       c.total = e.gross;
       c.approvedAt = new Date().toISOString();
-      c.minutes = Math.max(1, Math.round((Date.now() - new Date(c.reported).getTime()) / 60000));
+      // photo to estimate: from the assessment run (photos are in by then) to approval, plus the 4-minute photo upload
+      c.minutes = 4 + Math.max(1, Math.round((Date.now() - new Date(c.assessedAt || c.reported).getTime()) / 60000));
       c.changed = Object.keys(c.decisions).length > 0;
       return { log: `Approved ${id}: $${e.gross.toLocaleString('en-US')} gross, $${e.payable.toLocaleString('en-US')} payable (simulated)`, event: 'estimate:approve' };
     },

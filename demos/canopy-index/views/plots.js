@@ -20,10 +20,10 @@ export function render(el, ctx) {
     const flagged = plots.filter((p) => health(p) !== 'Healthy').sort((a, b) => deviation(a) - deviation(b));
     const p = plotOf(s, sel);
     setHTML(el, html`<div class="ci-plots">
-      <div class="ci-regions" role="tablist" aria-label="Region">${REGIONS.map((x) => html`<button type="button" role="tab" aria-selected="${x.id === reg}" data-region="${x.id}">${x.name}<span class="t-xs">${x.crop}</span></button>`)}</div>
+      <div class="ci-regions" role="group" aria-label="Region">${REGIONS.map((x) => html`<button type="button" aria-pressed="${x.id === reg}" data-region="${x.id}">${x.name}<span class="t-xs">${x.crop}</span></button>`)}</div>
       <div class="ci-body">
         <figure class="ci-gridwrap">
-          <div class="ci-grid" style="grid-template-columns:repeat(${g.cols}, 1fr)" data-grid aria-label="${g.name} plots, ${plots.length}; use arrow keys to move">
+          <div class="ci-grid" style="grid-template-columns:repeat(${g.cols}, 1fr)" data-grid role="group" aria-label="${g.name} plots, ${plots.length}; use arrow keys to move">
             ${plots.map((x, i) => html`<button type="button" class="ci-cell" data-plot="${x.id}" data-shade="${shade(deviation(x))}" aria-pressed="${x.id === sel}" tabindex="${(sel ? x.id === sel : i === 0) ? 0 : -1}"
               aria-label="${x.id}, index ${latest(x).toFixed(2)}, ${deviation(x) >= 0 ? '+' : ''}${deviation(x).toFixed(2)} against the curve, ${health(x)}${x.finding ? `, scouted: ${x.finding.name}` : ''}">${x.finding ? icon('check', 'icon-sm') : ''}</button>`)}
           </div>

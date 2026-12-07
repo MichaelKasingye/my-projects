@@ -4,8 +4,8 @@ import { rng, day } from '../../assets/js/core/seed.js';
 
 export const READINGS = 12; // every 5 days: day 10 .. day 65 after sowing
 export const CROPS = {
-  Maize: { yield: 4.2, curve: (d) => 0.18 + 0.62 / (1 + Math.exp(-(d - 38) / 7)) },
-  Soy: { yield: 2.6, curve: (d) => 0.2 + 0.55 / (1 + Math.exp(-(d - 34) / 6)) },
+  Maize: { yield: 2.8, curve: (d) => 0.18 + 0.62 / (1 + Math.exp(-(d - 38) / 7)) },
+  Soy: { yield: 1.6, curve: (d) => 0.2 + 0.55 / (1 + Math.exp(-(d - 34) / 6)) },
 };
 export const REGIONS = [
   { id: 'NK', name: 'Northridge', crop: 'Maize', cols: 10, rows: 6 },

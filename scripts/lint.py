@@ -201,6 +201,9 @@ def lint_css(r):
     return len(files)
 
 
+SENSITIVE = re.compile(r'national id|id number|passport number|card number|\bcvv\b|cvc|bank account|account number|iban|routing number|sort code|social security|\bssn\b', re.I)
+
+
 def lint_js(r):
     n = 0
     for p in walk('.js'):
@@ -245,6 +248,18 @@ def lint_js(r):
                 r.error(where, f'import target missing: {spec}')
         if FRAMEWORKS.search(code):
             r.error(where, 'framework import')
+        # content rule: no national ID, card or bank inputs anywhere (Batch 2 review)
+        for m in re.finditer(r'<label[^>]*>([^<]*)', code):
+            if SENSITIVE.search(m.group(1)):
+                r.error(where, f'sensitive input label "{m.group(1).strip()}" (no national ID, card or bank numbers)')
+        for m in re.finditer(r"label:\s*'([^']*)'", code):
+            if SENSITIVE.search(m.group(1)):
+                r.error(where, f'sensitive field label "{m.group(1)}" (no national ID, card or bank numbers)')
+        # ARIA widget roles need their keyboard pattern (Batch 2 review)
+        if 'role="radio"' in code and 'radioKeys' not in code:
+            r.error(where, 'role="radio" without radioKeys (core/radios.js); use aria-pressed buttons or the radio pattern')
+        if 'role="tab"' in code and 'aria-controls' not in code and not where.startswith('tests/'):
+            r.error(where, 'role="tab" without aria-controls and a tabpanel; use aria-pressed buttons instead')
     return n
 
 

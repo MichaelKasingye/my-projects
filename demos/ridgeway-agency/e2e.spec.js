@@ -18,6 +18,12 @@ export default async function heroWorkflow(t) {
   await t.click('[data-card="R-1"] [data-move][data-to="Bound"]');
   await t.waitFor(() => t.$('[data-lane="Bound"] [data-card="R-1"]'), { message: 'Castellan moved to Bound' });
   await t.expectText('[data-lane="Bound"] [data-card="R-1"]', '$4,180');
+  // a bound renewal is finished: moving it back would book the policy and the commission twice
+  await t.click('[data-open="R-1"]');
+  await t.select('dialog[open] #pl-stage', 'Quoting');
+  await t.click('dialog[open] [data-apply]');
+  await t.expectText('.toast-region', 'is bound');
+  t.expect(t.$('[data-lane="Bound"] [data-card="R-1"]'), 'bound renewal stays in Bound');
 
   await t.go('#/commissions');
   const line = () => t.$$('[data-lines] tr[data-line]').find((r) => r.textContent.includes('BOP-55120'));

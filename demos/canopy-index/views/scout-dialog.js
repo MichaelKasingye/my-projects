@@ -1,12 +1,12 @@
 // Shared dialogs: raise a scouting task for a plot, and record a task's finding.
-import { html } from '../../../assets/js/core/utils.js';
+import { isoDay, html } from '../../../assets/js/core/utils.js';
 import { OFFICERS, FINDINGS, deviation, plotOf, health } from '../store.js';
 
 export function raiseTask(ctx, plotId, after) {
   const p = plotOf(ctx.store.state, plotId);
   const open = ctx.store.state.tasks.find((t) => t.plot === plotId && t.status === 'Open');
   if (open) { ctx.toast(`${plotId} already has an open task, ${open.id}`); return; }
-  const due = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
+  const due = isoDay(Date.now() + 2 * 864e5);
   ctx.openDialog({
     title: `Scouting task for ${plotId}`,
     label: 'raise',
@@ -14,7 +14,7 @@ export function raiseTask(ctx, plotId, after) {
       <p class="t-sm muted">${p.crop} · ${p.ha} ha · ${p.farmer} · ${health(p)}, ${deviation(p).toFixed(2)} against the curve</p>
       <div class="field"><label class="label" for="ci-reason">What to check</label><input class="input" id="ci-reason" maxlength="80" value="Index ${Math.abs(deviation(p)).toFixed(2)} below the ${p.crop.toLowerCase()} curve, falling"></div>
       <div class="field"><label class="label" for="ci-officer">Field officer</label><select class="select" id="ci-officer">${OFFICERS.map((o) => html`<option>${o}</option>`)}</select></div>
-      <div class="field"><label class="label" for="ci-due">Visit by</label><input class="input" id="ci-due" type="date" value="${due}" min="${new Date().toISOString().slice(0, 10)}" aria-describedby="ci-due-err"><span class="field-error" id="ci-due-err"></span></div>
+      <div class="field"><label class="label" for="ci-due">Visit by</label><input class="input" id="ci-due" type="date" value="${due}" min="${isoDay()}" aria-describedby="ci-due-err"><span class="field-error" id="ci-due-err"></span></div>
     </form>`,
     actions: html`<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="ci-raise">Send to officer</button>`,
     onMount: (dlg) => {
@@ -22,7 +22,7 @@ export function raiseTask(ctx, plotId, after) {
       f.addEventListener('submit', (e) => {
         e.preventDefault();
         const d = f.querySelector('#ci-due').value;
-        if (!d || d < new Date().toISOString().slice(0, 10)) { dlg.querySelector('#ci-due-err').textContent = 'Choose today or a later date.'; return; }
+        if (!d || d < isoDay()) { dlg.querySelector('#ci-due-err').textContent = 'Choose today or a later date.'; return; }
         ctx.store.dispatch('scout:raise', { plot: plotId, reason: f.querySelector('#ci-reason').value.trim() || 'Check crop health', officer: f.querySelector('#ci-officer').value, due: new Date(`${d}T12:00`).toISOString() });
         dlg.close();
         ctx.toast(`Task sent to ${f.querySelector('#ci-officer').value}`);

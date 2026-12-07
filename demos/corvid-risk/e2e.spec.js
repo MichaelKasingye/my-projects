@@ -38,4 +38,10 @@ export default async function heroWorkflow(t) {
   await t.expectText('[data-rows] tr[data-id="CL-55088"]', 'Confirmed fraud');
   await t.go('#/impact');
   await t.expectText('[data-view-body]', '$1.78 M');
+
+  // the reasons shown add up to the score
+  await t.go('#/alerts/CL-55120');
+  await t.waitFor(() => t.$('dialog[open] [data-reasons]'), { message: 'alert detail' });
+  const sum = t.$$('dialog[open] [data-reasons] li .num').reduce((a, n) => a + Number(n.textContent.replace(/[^\d]/g, '')), 0);
+  t.expect(t.text('dialog[open]').includes(`Why it scored ${sum}`), `reason weights sum to the score (${sum})`);
 }

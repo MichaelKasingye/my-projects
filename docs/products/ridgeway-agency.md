@@ -23,7 +23,7 @@ A renewal pipeline that surfaces every policy 90 days out, with commissions calc
 ## Outcome signals (illustrative demo figures)
 - **0 vs 7 per quarter**: Renewals missed
 - **2 h vs 2 days**: Commission reconciliation
-- **94% vs 87%**: Retention
+- **85% vs 78%**: Retention
 
 ## Hero workflow
 Move a renewal from Quoting to Bound; the client's policy updates and expected commission appears in Commissions.

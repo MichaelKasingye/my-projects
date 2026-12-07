@@ -59,4 +59,9 @@ export default async function heroWorkflow(t) {
   await t.expectText('dialog[open] [data-coverage]', 'Covered');
   await t.click('dialog[open] [data-detail-action="0"]');
   await t.expectText('[data-rows] tr[data-id="CLM-70311"]', '$11,200');
+
+  // only the lapsed Okonkwo claim lacks cover in the seed
+  await t.go('#/desk');
+  await t.expectText('[data-kpi="Open claims without coverage"]', 'CLM-70342');
+  t.expect(!t.text('[data-kpi="Open claims without coverage"]').includes('CLM-70201'), 'Tanaka claim is covered');
 }

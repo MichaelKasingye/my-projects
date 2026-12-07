@@ -59,7 +59,7 @@ export function seed() {
       { id: 'INV-88140', account: 'ACC-1001', policy: 'CP-31188', kind: 'Installment 3 of 4', due: day(39), amount: 5350, status: 'Due' },
       { id: 'INV-88141', account: 'ACC-1001', policy: 'GL-40912', kind: 'Installment 3 of 4', due: day(39), amount: 2450, status: 'Due' },
       { id: 'INV-88210', account: 'ACC-1002', policy: 'BOP-11820', kind: 'Annual premium', due: day(-40), amount: 6950, status: 'Paid' },
-      { id: 'INV-88305', account: 'ACC-1003', policy: 'CA-20388', kind: 'Installment 2 of 4', due: day(-51), amount: 1415, status: 'Past due', notices: 2 },
+      { id: 'INV-88305', account: 'ACC-1003', policy: 'CA-20388', kind: 'Installment 2 of 4', due: day(-51), amount: 1375, status: 'Past due', notices: 2 },
       { id: 'INV-88306', account: 'ACC-1003', policy: 'FM-50214', kind: 'Annual premium', due: day(-200), amount: 14100, status: 'Paid' },
       { id: 'INV-88402', account: 'ACC-1004', policy: 'MAR-7741', kind: 'Installment 4 of 4', due: day(-6), amount: 11950, status: 'Past due', notices: 1 },
       { id: 'INV-88510', account: 'ACC-1005', policy: 'BOP-11904', kind: 'Installment 1 of 4', due: day(18), amount: 2075, status: 'Due' },

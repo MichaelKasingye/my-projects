@@ -70,7 +70,7 @@ def main():
         for sid in ('problem', 'solution', 'outcomes', 'features'):
             if f'id="{sid}"' not in land:
                 r.error(w, f'landing lacks #{sid}')
-        if 'Illustrative demo figures' not in land:
+        if 'Illustrative figures for a fictional customer' not in land:
             r.error(w, 'outcomes not labelled as illustrative')
         if f'data-interest-product="{p["slug"]}"' not in land:
             r.error(w, 'no interest action prefilled with the product')

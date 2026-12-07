@@ -23,7 +23,7 @@ export function coverageCheck(claim, policy) {
   if (loss < new Date(policy.effective)) return { ok: false, reason: `Loss on ${short(claim.lossDate)} is before the policy started on ${short(policy.effective)}.` };
   if (loss > new Date(policy.expires)) return { ok: false, reason: `Loss is after the policy expired on ${short(policy.expires)}.` };
   if (policy.lapsedOn && loss >= new Date(policy.lapsedOn)) return { ok: false, reason: `Policy lapsed for non-payment on ${short(policy.lapsedOn)}, ${daysBetween(policy.lapsedOn, claim.lossDate)} days before the loss.` };
-  return { ok: true, reason: `${policy.line} ${policy.id} was in force on ${short(claim.lossDate)} and premium is paid.` };
+  return { ok: true, reason: `${policy.line} ${policy.id} was in force on ${short(claim.lossDate)} and had not lapsed.` };
 }
 const short = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 

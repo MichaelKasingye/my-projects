@@ -18,7 +18,7 @@ export default async function heroWorkflow(t) {
   await t.fill('#ci-due', '2020-01-01');
   await t.submit('#ci-raise');
   await t.expectText('#ci-due-err', 'today or a later date');
-  await t.fill('#ci-due', new Date(Date.now() + 864e5).toISOString().slice(0, 10));
+  await t.fill('#ci-due', ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date(Date.now() + 864e5)));
   await t.select('#ci-officer', 'Joseph Kamau');
   await t.submit('#ci-raise');
   await t.expectText('[data-plot-tasks]', 'Joseph Kamau');

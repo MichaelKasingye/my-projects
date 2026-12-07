@@ -24,7 +24,7 @@ body[data-product="canopy-index"] { --ci-s0: #4F7A1C; --ci-s1: #93AE5C; --ci-s2:
 body[data-product="canopy-index"] .ci-regions { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--brand-border); margin-bottom: var(--gap); }
 body[data-product="canopy-index"] .ci-regions button { display: grid; text-align: left; padding: .55rem .9rem .6rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--brand-text); font-weight: 700; cursor: pointer; min-height: 44px; }
 body[data-product="canopy-index"] .ci-regions button span { font-weight: 400; color: var(--brand-muted); }
-body[data-product="canopy-index"] .ci-regions button[aria-selected="true"] { border-bottom-color: var(--brand-primary); color: var(--brand-primary-ink); }
+body[data-product="canopy-index"] .ci-regions button[aria-pressed="true"] { border-bottom-color: var(--brand-primary); color: var(--brand-primary-ink); }
 body[data-product="canopy-index"] .ci-body,
 body[data-product="canopy-index"] .ci-trend-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) {

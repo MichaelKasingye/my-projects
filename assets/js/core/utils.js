@@ -77,6 +77,9 @@ export function debounce(fn, ms = 150) {
   return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
 }
 
+/** Local calendar date as YYYY-MM-DD (for date inputs; toISOString would give the UTC date). */
+export function isoDay(d = new Date()) { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }
+
 export function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
 
 export function uid(prefix = 'id') {

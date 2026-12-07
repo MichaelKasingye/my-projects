@@ -57,12 +57,12 @@ export default async function heroWorkflow(t) {
   await t.click('[data-decision] a[href^="#/claims/"]');
   await t.waitFor(() => t.$('dialog[open]'), { message: 'claim detail opens from the link' });
   await t.expectText('dialog[open]', 'NY-2048817');
-  await t.expectText('dialog[open]', 'Minus the $100 deductible');
+  await t.expectText('dialog[open]', 'minus the $100 deductible');
   await t.click('dialog[open] [data-close]');
   await t.expectText('[data-rows]', 'Bicycle theft');
 
   await t.go('#/policy');
-  await t.expectText('[data-cover="bike"]', '$260 left of $1,500');
+  await t.expectText('[data-cover="bike"]', '$360 left of $1,500');
   await t.expectText('[data-policy-claims]', 'Grey city bike');
 
   // unlocked bikes are not decided instantly

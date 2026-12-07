@@ -1,5 +1,5 @@
 // Claim chat (custom): one question at a time, answers checked as you go, then an instant decision against the policy wording.
-import { html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
+import { isoDay, html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
 import { simLabel } from '../../../assets/js/core/notices.js';
 import { decide, coverage, ACCOUNT } from '../store.js';
 
@@ -28,7 +28,7 @@ export function render(el, ctx) {
     if (st.key === 'where') return html`<div class="chips-row">${WHERE.map((o) => html`<button type="button" class="btn" data-pick="${o}">${o}</button>`)}</div>`;
     const field = {
       bike: html`<label class="sr-only" for="ps-cf">Bike description</label><input class="input" id="ps-cf" maxlength="60" placeholder="e.g. Grey city bike, 8 gears" aria-describedby="ps-cf-err">`,
-      when: html`<label class="sr-only" for="ps-cf">Date stolen</label><input class="input" id="ps-cf" type="date" max="${new Date().toISOString().slice(0, 10)}" aria-describedby="ps-cf-err">`,
+      when: html`<label class="sr-only" for="ps-cf">Date stolen</label><input class="input" id="ps-cf" type="date" max="${isoDay()}" aria-describedby="ps-cf-err">`,
       police: html`<label class="sr-only" for="ps-cf">Police report number</label><input class="input" id="ps-cf" maxlength="12" placeholder="NY-2048817" aria-describedby="ps-cf-err">`,
       value: html`<label class="sr-only" for="ps-cf">Replacement cost in dollars</label><input class="input" id="ps-cf" inputmode="numeric" maxlength="6" placeholder="Amount in $" aria-describedby="ps-cf-err">`,
     }[st.key];

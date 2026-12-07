@@ -39,7 +39,7 @@ export function render(el, ctx) {
               return html`<tr data-line="${l.panel}">
                 <td data-label="Panel"><div><strong>${l.label}</strong><br><span class="t-xs muted">${l.damage}</span></div></td>
                 <td data-label="Action"><div>${editable && d.panel !== 'l-mirror' && d.panel !== 'r-mirror'
-                  ? html`<div class="seg" role="radiogroup" aria-label="${l.label}: repair or replace">${['Repair', 'Replace'].map((a) => html`<button type="button" role="radio" aria-checked="${l.action === a}" data-act="${a}" data-panel="${l.panel}">${a}</button>`)}</div>`
+                  ? html`<div class="seg" role="group" aria-label="${l.label}: repair or replace">${['Repair', 'Replace'].map((a) => html`<button type="button" aria-pressed="${l.action === a}" data-act="${a}" data-panel="${l.panel}">${a}</button>`)}</div>`
                   : html`<span>${l.action}</span>`}
                   <div class="t-xs ${changed ? '' : 'muted'}">${changed ? `Changed from suggested ${d.suggest}` : 'As suggested'}</div></div></td>
                 <td data-label="Parts" class="r num">${l.parts ? money(l.parts) : '—'}</td>

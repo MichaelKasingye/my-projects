@@ -22,8 +22,8 @@ Every claim is scored with reasons, and linked entities are drawn as a network s
 
 ## Outcome signals (illustrative demo figures)
 - **41% vs 9%**: Alert precision
-- **6 this month**: Ring cases opened
-- **$1.9 M quarter**: Leakage prevented
+- **4 this month**: Ring cases opened
+- **$1.7 M quarter**: Leakage prevented
 
 ## Hero workflow
 Open the shared-phone ring in the link graph, create a case from it, and see the alerts marked In case and the case in the pipeline.
