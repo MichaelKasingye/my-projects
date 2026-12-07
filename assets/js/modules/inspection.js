@@ -6,15 +6,22 @@ import { renderFields, validate, readForm, showErrors } from '../core/form-valid
  * o.collection pins: {id, x, y, level, title, status, ...}; o.plan(level, ctx) -> SafeHTML drawn inside viewBox W x H
  * o.levels: string[]; o.fields: FieldDef[] for a new pin; o.tones: status -> tone; o.statuses: string[]
  * o.checklist?: {collection, title}; o.signoff?: {label, when(state), run(ctx)}
+ * o.filterFn?(pin, ctx) -> boolean; o.build?(pin, ctx) -> pin (derive fields from the position before saving)
+ * o.statusesFor?(pin, ctx) -> statuses this user may set; o.actions?: [{label, primary?, when?(pin, ctx), run(pin, ctx)}]
+ * o.detailFields?: [{key, label, render?(pin)}]; o.pinLabel?(pin, i) -> accessible name; o.setStatus?(pin, status, ctx) replaces the generic update
  */
 export function mount(el, o) {
   const { ctx } = o;
   const store = ctx.store;
   const W = o.width || 800; const H = o.height || 500;
-  let level = o.levels?.[0] || '';
+  let level = ctx.query?.get('level') || o.levels?.[0] || '';
   let selected = ctx.params?.[0] || null;
   let placing = false;
-  const pins = () => (store.state[o.collection] || []).filter((p) => !o.levels || p.level === level);
+  const all = () => (store.state[o.collection] || []).filter((p) => !o.filterFn || o.filterFn(p, ctx));
+  const pins = () => all().filter((p) => !o.levels || p.level === level);
+  const start = selected && all().find((p) => p.id === selected);
+  if (start && o.levels) level = start.level;
+  else if (selected && !start) selected = null;
 
   function draw() {
     const list = pins();
@@ -26,11 +33,11 @@ export function mount(el, o) {
         <button type="button" class="btn ${placing ? 'btn-primary' : ''}" data-place aria-pressed="${placing}">${icon('map-pin', 'icon-sm')} ${placing ? 'Click the plan to place the pin' : (o.addLabel || 'Add pin')}</button>
         <span class="t-sm muted">${list.length} on this ${o.levels ? (o.levelLabel || 'level').toLowerCase() : 'plan'}</span>
       </div>
-      <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start">
-        <div class="panel" style="grid-column:span 2;min-width:0;overflow:hidden">
+      <div class="ins-grid">
+        <div class="panel" style="min-width:0;overflow:hidden">
           <svg class="map-svg" viewBox="0 0 ${W} ${H}" data-plan role="group" aria-label="${o.ariaLabel || 'Plan'}" style="cursor:${placing ? 'crosshair' : 'default'};background:var(--brand-surface)">
             ${o.plan(level, ctx)}
-            ${list.map((p, i) => html`<g class="map-asset" data-pin="${p.id}" tabindex="0" role="button" aria-label="${p.title}, ${p.status}" aria-pressed="${p.id === selected}" transform="translate(${p.x},${p.y})">
+            ${list.map((p, i) => html`<g class="map-asset" data-pin="${p.id}" tabindex="0" role="button" aria-label="${o.pinLabel ? o.pinLabel(p, i) : `${p.title}, ${p.status}`}" aria-pressed="${p.id === selected}" transform="translate(${p.x},${p.y})">
               <path d="M0,0 C-9,-12 -9,-22 0,-24 C9,-22 9,-12 0,0 Z" fill="${`var(--status-${(o.tones || {})[p.status] || 'info'})`}" stroke="var(--brand-surface)" stroke-width="2"/>
               <text y="-12" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#fff">${i + 1}</text></g>`)}
           </svg>
@@ -53,12 +60,15 @@ export function mount(el, o) {
 
   function drawDetail() {
     const box = $('[data-pin-detail]', el);
-    const p = (store.state[o.collection] || []).find((x) => x.id === selected);
+    const p = all().find((x) => x.id === selected);
     if (!p) { setHTML(box, html`<div class="panel-body t-sm muted">Select a pin to see details, or add one.</div>`); return; }
     const statuses = o.statuses || ['Open', 'Fixed', 'Verified'];
+    const allowed = o.statusesFor ? o.statusesFor(p, ctx) : statuses;
+    const acts = (o.actions || []).filter((a) => !a.when || a.when(p, ctx));
     setHTML(box, html`<div class="panel-head"><strong>${p.title}</strong><span class="t-xs muted">${p.id}</span></div>
-      <div class="panel-body"><dl class="kv">${(o.detailFields || o.fields).map((f) => html`<dt>${f.label}</dt><dd>${p[f.key] ?? '—'}</dd>`)}</dl>
-      <div class="flex flex-wrap gap-2" style="margin-top:1rem">${statuses.map((s) => html`<button type="button" class="btn btn-sm ${s === p.status ? 'btn-primary' : ''}" data-status="${s}" aria-pressed="${s === p.status}">${s}</button>`)}</div></div>`);
+      <div class="panel-body"><dl class="kv">${(o.detailFields || o.fields).map((f) => html`<dt>${f.label}</dt><dd>${f.render ? f.render(p, ctx) : (p[f.key] || '—')}</dd>`)}</dl>
+      <div class="flex flex-wrap gap-2" style="margin-top:1rem" role="group" aria-label="Status">${statuses.map((s) => html`<button type="button" class="btn btn-sm ${s === p.status ? 'btn-primary' : ''}" data-status="${s}" aria-pressed="${s === p.status}" ${s !== p.status && !allowed.includes(s) ? html`disabled` : ''}>${s}</button>`)}</div>
+      ${acts.length ? html`<div class="flex flex-wrap gap-2" style="margin-top:.75rem">${acts.map((a, i) => html`<button type="button" class="btn btn-sm ${a.primary ? 'btn-primary' : ''}" data-pin-action="${i}">${a.label}</button>`)}</div>` : ''}</div>`);
   }
 
   function addAt(x, y) {
@@ -76,7 +86,8 @@ export function mount(el, o) {
           e.preventDefault();
           const vals = readForm(form, o.fields);
           if (!showErrors(form, validate(o.fields, vals), fid)) return;
-          const rec = { ...vals, x: Math.round(x), y: Math.round(y), level, status: (o.statuses || ['Open'])[0], at: new Date().toISOString() };
+          const base = { ...vals, x: Math.round(x), y: Math.round(y), level, status: (o.statuses || ['Open'])[0], at: new Date().toISOString() };
+          const rec = o.build ? o.build(base, ctx) : base;
           const res = store.dispatch('record:create', { collection: o.collection, record: rec, prefix: o.prefix || 'PIN', label: o.label || 'pin', log: o.log ? o.log(rec) : `Pinned "${rec.title}" on ${level || 'the plan'}` });
           selected = store.state[o.collection][0].id;
           placing = false;
@@ -105,7 +116,14 @@ export function mount(el, o) {
     on(el, 'click', '[data-pin]', (e, g) => { if (!placing) { selected = g.dataset.pin; draw(); } }),
     on(el, 'keydown', '[data-pin]', (e, g) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = g.dataset.pin; draw(); } }),
     on(el, 'click', '[data-pick]', (e, b) => { selected = b.dataset.pick; draw(); }),
+    on(el, 'click', '[data-pin-action]', (e, b) => {
+      const p = all().find((x) => x.id === selected);
+      const acts = (o.actions || []).filter((a) => !a.when || a.when(p, ctx));
+      acts[Number(b.dataset.pinAction)]?.run(p, ctx);
+    }),
     on(el, 'click', '[data-status]', (e, b) => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      if (o.setStatus) { o.setStatus(all().find((x) => x.id === selected), b.dataset.status, ctx); return; }
       store.dispatch('record:update', { collection: o.collection, id: selected, patch: { status: b.dataset.status }, label: o.label || 'pin', event: `pin:${b.dataset.status.toLowerCase()}` });
       ctx.toast(`Marked ${b.dataset.status}`);
     }),

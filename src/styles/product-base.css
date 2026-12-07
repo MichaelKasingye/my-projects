@@ -443,6 +443,9 @@
   .map-asset { cursor: pointer; }
   .map-asset:focus-visible { outline: none; }
   .map-asset:focus-visible circle, .map-asset[aria-pressed="true"] circle { stroke: var(--brand-text); stroke-width: 3; }
+  .map-asset:focus-visible path, .map-asset[aria-pressed="true"] path { stroke: var(--brand-text); stroke-width: 3; }
+  .ins-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); align-items: start; }
+  @media (max-width: 900px) { .ins-grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* Calendar grid */
   .cal { display: grid; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); background: var(--brand-surface); overflow: auto; }

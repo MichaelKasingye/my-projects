@@ -5058,7 +5058,9 @@
       "symbol": "pin-square"
     },
     "preview": {
-      "alt": "Snaglist interface: floor plan with pinned defects"
+      "alt": "Snaglist interface: floor plan with pinned defects",
+      "view": "plan",
+      "image": "assets/img/product-previews/snaglist.webp"
     },
     "featured": false,
     "features": [
@@ -5164,31 +5166,31 @@
       "rows": [
         [
           "S-2041",
-          "Apt 2.04 bedroom door",
+          "Apt 2.04, wardrobe",
           "Joinery",
           "Open"
         ],
         [
           "S-2038",
-          "Corridor ceiling",
+          "Level 2 corridor, by the lift",
           "Drylining",
           "Fixed"
         ],
         [
           "S-2035",
-          "Apt 2.01 socket",
+          "Apt 2.01, bed wall",
           "Electrical",
           "Open"
         ],
         [
           "S-2029",
-          "Stair core paint",
+          "Stair core, landing 2",
           "Decorating",
           "Verified"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 25,

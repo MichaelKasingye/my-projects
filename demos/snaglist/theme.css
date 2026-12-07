@@ -17,3 +17,45 @@ body[data-product="snaglist"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="snaglist"] .sn-floor { fill: #FFFFFF; }
+body[data-product="snaglist"] .sn-corridor { fill: #F1ECEB; }
+body[data-product="snaglist"] .sn-wall { fill: none; stroke: #281B1A; stroke-width: 3; }
+body[data-product="snaglist"] .sn-outline { fill: none; stroke: #281B1A; stroke-width: 6; }
+body[data-product="snaglist"] .sn-part { stroke: #8A7B7A; stroke-width: 1.5; }
+body[data-product="snaglist"] .sn-bath { fill: #F4F7F8; stroke: #8A7B7A; stroke-width: 1.5; }
+body[data-product="snaglist"] .sn-door { fill: #FFFFFF; }
+body[data-product="snaglist"] .sn-label { font-family: Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #281B1A; }
+body[data-product="snaglist"] .sn-small { font-size: 12px; font-weight: 400; }
+body[data-product="snaglist"] .sn-muted { fill: #675756; }
+body[data-product="snaglist"] .sn-unassigned { color: var(--status-warn); font-weight: 700; }
+body[data-product="snaglist"] .sn-pri[data-p="High"] { color: var(--status-danger); font-weight: 700; }
+body[data-product="snaglist"] .sn-late { color: var(--status-danger); font-weight: 700; }
+body[data-product="snaglist"] .sn-countdown { margin: 0 0 var(--gap); }
+body[data-product="snaglist"] .sn-trade-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); align-items: start; }
+body[data-product="snaglist"] tr[data-open="true"] > * { background: #FBEFEE; }
+body[data-product="snaglist"] [data-trades] th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+body[data-product="snaglist"] .sn-bar { display: inline-flex; width: 7rem; height: .6rem; background: #EFE7E6; vertical-align: middle; }
+body[data-product="snaglist"] .sn-bar .v { background: var(--status-ok); }
+body[data-product="snaglist"] .sn-bar .f { background: #D4A14A; }
+body[data-product="snaglist"] .sn-open { list-style: none; margin: 0; padding: 0; }
+body[data-product="snaglist"] .sn-open li { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .65rem var(--cell-x); border-top: 1px solid var(--brand-border); }
+body[data-product="snaglist"] .sn-send { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; border-top: 1px solid var(--brand-border); }
+body[data-product="snaglist"] .sn-report-bar { margin-bottom: var(--gap); }
+body[data-product="snaglist"] .sn-doc { padding: 1.5rem; max-width: 60rem; }
+body[data-product="snaglist"] .sn-doc-head { border-bottom: 3px solid var(--brand-primary); padding-bottom: 1rem; margin-bottom: 1rem; }
+body[data-product="snaglist"] .sn-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .75rem; margin: 0 0 1.25rem; }
+body[data-product="snaglist"] .sn-sum dt { font-size: .75rem; color: var(--brand-muted); }
+body[data-product="snaglist"] .sn-sum dd { margin: 0; font-size: 1.4rem; font-weight: 700; }
+body[data-product="snaglist"] .sn-report-plan { width: 100%; max-width: 40rem; height: auto; display: block; margin: 0 auto 1.25rem; }
+body[data-product="snaglist"] .sn-dot { stroke: #FFFFFF; stroke-width: 2; fill: var(--status-info); }
+body[data-product="snaglist"] .sn-dot[data-tone="danger"] { fill: var(--status-danger); }
+body[data-product="snaglist"] .sn-dot[data-tone="warn"] { fill: var(--status-warn); }
+body[data-product="snaglist"] .sn-dot[data-tone="ok"] { fill: var(--status-ok); }
+body[data-product="snaglist"] .sn-area { margin-top: 1.25rem; }
+body[data-product="snaglist"] .sn-area h3 { display: flex; gap: .6rem; align-items: center; margin-bottom: .5rem; }
+body[data-product="snaglist"] .sn-foot { margin-top: 1.25rem; }
+@media (max-width: 960px) { body[data-product="snaglist"] .sn-trade-grid { grid-template-columns: 1fr; } }
+@media print {
+  body[data-product="snaglist"] .app-shell > :not(.shell-main), body[data-product="snaglist"] .demo-banner, body[data-product="snaglist"] .view-head, body[data-product="snaglist"] .sn-report-bar, body[data-product="snaglist"] .mobile-bar, body[data-product="snaglist"] nav { display: none !important; }
+  body[data-product="snaglist"] .sn-doc { border: 0; max-width: none; padding: 0; }
+}

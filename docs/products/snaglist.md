@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Snaglist" + pin-square |
 | Demo user | Olusegun Bello, Site manager (one-click) |
 | Personas | Site manager, Subcontractor |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Snag lists live in spreadsheets with photos on someone's phone. Trades fix the wrong door, and handover slips by weeks.
