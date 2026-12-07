@@ -8,11 +8,11 @@
 | AI | AI-enhanced: Stress detection from index trend (simulated); Yield forecast model (simulated) |
 | Shell / composition | icon-rail / product-shot |
 | Type style / radius / density | large-numerals / none / comfortable |
-| Palette | primary `#557A1F`, secondary `#7A4E2D`, background `#F6F7F5`, text `#22281A` (light) |
+| Palette | primary `#456419`, secondary `#7A4E2D`, background `#F6F7F5`, text `#22281A` (light) |
 | Brand mark | symbol+wordmark: "Canopy Index" + canopy |
 | Demo user | Ananya Kulkarni, Agronomist (one-click) |
 | Personas | Agronomist, Field officer |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Agribusinesses sourcing from thousands of plots learn about crop stress when the harvest comes in short. Field officers can only visit a fraction of plots.

@@ -3742,7 +3742,7 @@
     ],
     "reference": "Cropin",
     "theme": {
-      "primary": "#557A1F",
+      "primary": "#456419",
       "secondary": "#7A4E2D",
       "accent": "#7A4E2D",
       "background": "#F6F7F5",
@@ -3751,7 +3751,7 @@
       "text": "#22281A",
       "mutedText": "#606756",
       "onPrimary": "#FFFFFF",
-      "primaryInk": "#557A1F",
+      "primaryInk": "#456419",
       "mode": "light",
       "typeStyle": "large-numerals",
       "radius": "none",
@@ -3763,7 +3763,9 @@
       "symbol": "canopy"
     },
     "preview": {
-      "alt": "Canopy Index interface: vegetation index per plot"
+      "alt": "Canopy Index interface: vegetation index per plot",
+      "view": "plots",
+      "image": "assets/img/product-previews/canopy-index.webp"
     },
     "featured": false,
     "features": [
@@ -3893,7 +3895,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 19,
