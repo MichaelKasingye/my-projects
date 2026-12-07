@@ -47,12 +47,11 @@ export function nextOpening(sessions, t, now = new Date()) {
   for (let d = 1; d <= 7; d += 1) {
     const base = new Date(now); base.setDate(base.getDate() + d);
     if ([0, 6].includes(base.getDay())) continue;
-    for (const band of t.times) {
-      for (const h of hours[band]) {
-        const s = new Date(base); s.setHours(h, 0, 0, 0);
-        const busy = sessions.some((x) => x.resource === t.id && x.status !== 'Cancelled' && Math.abs(new Date(x.start) - s) < 50 * 60e3);
-        if (!busy) return s;
-      }
+    // earliest hour first, whatever order the therapist's bands are listed in
+    for (const h of t.times.flatMap((band) => hours[band]).sort((x, y) => x - y)) {
+      const s = new Date(base); s.setHours(h, 0, 0, 0);
+      const busy = sessions.some((x) => x.resource === t.id && x.status !== 'Cancelled' && Math.abs(new Date(x.start) - s) < 50 * 60e3);
+      if (!busy) return s;
     }
   }
   return null;

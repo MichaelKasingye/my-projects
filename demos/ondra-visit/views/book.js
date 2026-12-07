@@ -1,6 +1,6 @@
 // Book a visit (custom): reason, five intake questions, emergency red flags, then join the queue.
 import { html, setHTML, icon, on, $ } from '../../../assets/js/core/utils.js';
-import { healthNote } from '../../../assets/js/core/notices.js';
+import { healthNote, simLabel } from '../../../assets/js/core/notices.js';
 import { REASONS, MINUTES_PER_PATIENT } from '../seed.js';
 import { reasonOf } from '../store.js';
 
@@ -63,6 +63,7 @@ export function render(el, ctx) {
 
       <div class="ov-submit">
         <button class="btn btn-primary btn-lg" type="submit" ${flagged ? html`disabled` : ''}>Join the queue</button>
+        ${simLabel()}
         <span class="t-sm muted">${ahead} ${ahead === 1 ? 'person' : 'people'} waiting now · about ${Math.max(4, (ahead + 1) * MINUTES_PER_PATIENT)} minutes</span>
       </div>
       ${healthNote()}
@@ -73,7 +74,7 @@ export function render(el, ctx) {
         <li><strong>A clinician reads your answers</strong> before calling, so you do not repeat yourself.</li>
         <li><strong>Video consult</strong>, usually 6–10 minutes.</li>
         <li><strong>Written summary</strong> in My visits, with advice and when to come back.</li></ol>
-      <p class="t-sm"><strong class="num">${ahead}</strong> waiting now · <strong class="num">${s.served + 3}</strong> seen this morning</p>
+      <p class="t-sm"><strong class="num">${ahead}</strong> waiting now · <strong class="num">${s.served + 3}</strong> seen today</p>
       <p class="t-xs muted">Video visits suit minor illnesses for adults. Children under 2 and pregnancy concerns need an in-person appointment.</p>
     </aside></div>`);
   }

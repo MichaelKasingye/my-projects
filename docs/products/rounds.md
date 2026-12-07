@@ -8,11 +8,11 @@
 | AI | Traditional |
 | Shell / composition | topnav / editorial |
 | Type style / radius / density | uppercase-labels / none / comfortable |
-| Palette | primary `#164E63`, secondary `#B45309`, background `#F5F7F7`, text `#1A2428` (light) |
+| Palette | primary `#3A4250`, secondary `#D9A441`, background `#F5F5F4`, text `#1C1E22` (light) |
 | Brand mark | monogram: "Rd" |
 | Demo user | Dr. Kwame Asante, Internal medicine (one-click) |
 | Personas | Clinician |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Clinicians who need a second opinion or a referral contact rely on personal phone books and pagers, and patient details end up in consumer chat apps.

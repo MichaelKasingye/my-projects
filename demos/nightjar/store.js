@@ -11,14 +11,16 @@ export const mixName = (levels) => {
   return s[0].toUpperCase() + s.slice(1);
 };
 
-const today = () => new Date().toDateString();
+/** An "evening" runs from 04:00 to 03:59 the next day, so a 1 a.m. check-in belongs to the evening before. */
+export const eveningOf = (d) => new Date(new Date(d).getTime() - 4 * 3600e3).toDateString();
+const today = () => eveningOf(new Date());
 
 export const store = createStore({
   key: 'demo:nightjar',
   seed,
   actions: {
     'checkin:log': (s, { mood }, api) => {
-      const existing = s.checkins.find((c) => new Date(c.at).toDateString() === today());
+      const existing = s.checkins.find((c) => eveningOf(c.at) === today());
       if (existing) existing.mood = mood;
       else s.checkins.push({ id: api.nextId('CI'), at: new Date().toISOString(), mood, minutes: 0 });
       return { log: `Checked in: ${MOODS.find((m) => m.id === mood).label}` };
@@ -51,7 +53,7 @@ export const store = createStore({
       const n = s.nowPlaying;
       if (!n) return { log: false };
       const mins = Math.max(1, Math.round((Date.now() - new Date(n.startedAt).getTime()) / 60e3));
-      const c = s.checkins.find((x) => new Date(x.at).toDateString() === today());
+      const c = s.checkins.find((x) => eveningOf(x.at) === today());
       if (c) c.minutes += mins;
       s.nowPlaying = null;
       return { log: `Stopped ${n.title}` };

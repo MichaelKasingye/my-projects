@@ -19,15 +19,15 @@
 </head>
 <body data-product="sorrel" data-type="large-numerals" data-radius="md" data-density="comfortable" data-mode="light" data-shell="mobile-frame">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
   <button type="button" class="link-btn" data-action="tour">Try this</button>
   <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
   <button type="button" class="link-btn" data-action="interest">Express interest</button>
-  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
 <div class="shell shell-mobile-frame">
   <div class="device">
     <div class="device-status" aria-hidden="true"><span>9:41</span><span>Sorrel</span><span>100%</span></div>
-    <div class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Sorrel home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">sorrel</span></a><span class="avatar" aria-hidden="true">H</span></div>
+    <header class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Sorrel home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">sorrel</span></a><span class="avatar" aria-hidden="true">H</span></header>
     <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
     <nav class="device-tabs" aria-label="Sorrel sections"><a class="nav-link" href="#/assess" data-nav="assess"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-message-circle"></use></svg><span class="nav-text">Assess</span></a><a class="nav-link" href="#/result" data-nav="result"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-signpost"></use></svg><span class="nav-text">Result</span></a><a class="nav-link" href="#/history" data-nav="history"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-history"></use></svg><span class="nav-text">History</span></a><a class="nav-link" href="#/profile" data-nav="profile"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-user"></use></svg><span class="nav-text">Profile</span></a></nav>
   </div>
@@ -37,6 +37,7 @@
     <div class="persona"><span class="avatar" aria-hidden="true">HK</span>
   <span class="side-extra" style="display:grid"><strong>Hana Kowalski</strong>
   <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Member</option></select></span></span></div>
+    <div class="device-aside-slot" data-aside-slot></div>
   </aside>
 </div>
 <noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>

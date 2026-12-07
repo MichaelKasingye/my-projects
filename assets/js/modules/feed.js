@@ -27,7 +27,7 @@ export function mount(el, o) {
               ${o.extra ? o.extra(p, ctx) : ''}
               <div class="flex gap-2" style="margin-top:.6rem">
                 <button type="button" class="btn btn-sm ${p.reacted ? 'btn-primary' : ''}" data-react="${p.id}" aria-pressed="${Boolean(p.reacted)}">${icon(o.reactionIcon || 'thumbs-up', 'icon-sm')} ${o.reactionLabel || 'Like'} · ${p.reactions || 0}</button>
-                <button type="button" class="btn btn-sm btn-quiet" data-toggle-c="${p.id}" aria-expanded="false">${icon('message-square', 'icon-sm')} ${(p.comments || []).length} comments</button>
+                <button type="button" class="btn btn-sm btn-quiet" data-toggle-c="${p.id}" aria-expanded="false">${icon('message-square', 'icon-sm')} ${(p.comments || []).length} ${(p.comments || []).length === 1 ? 'comment' : 'comments'}</button>
               </div>
               <div data-comments="${p.id}" hidden style="margin-top:.6rem;display:grid;gap:.4rem">
                 ${(p.comments || []).map((c) => html`<p class="t-sm" style="padding:.4rem .6rem;background:var(--brand-tint);border-radius:var(--brand-radius)"><strong>${c.author}</strong> ${c.text}</p>`)}

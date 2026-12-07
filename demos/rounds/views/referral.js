@@ -1,4 +1,5 @@
 // Referral desk (custom): a structured referral on the left, the referrals you have sent and their replies on the right.
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
 import { tidyRadios, radioKeys } from '../../../assets/js/core/radios.js';
 import { URGENCY, INVESTIGATIONS, referralText } from '../store.js';
@@ -45,6 +46,7 @@ export function render(el, ctx) {
           <div class="rd-attach">${INVESTIGATIONS.map((i) => html`<label class="check"><input type="checkbox" value="${i}" data-attach ${form.attached.includes(i) ? html`checked` : ''}> ${i}</label>`)}</div></fieldset>
         <label class="check"><input type="checkbox" data-consent ${form.consent ? html`checked` : ''} aria-describedby="rf-consent-err"> The patient agreed to this referral</label>${field('consent')}
         <button class="btn btn-primary btn-lg" type="submit">${icon('send', 'icon-sm')} Send referral</button>
+        ${simLabel()}
       </form>
       <aside class="rd-side">
         <section aria-labelledby="rd-prev-h" data-preview-wrap ${preview ? '' : html`hidden`}><h2 class="rd-h" id="rd-prev-h">What the specialist will see</h2><pre class="rd-preview" data-preview>${preview}</pre></section>

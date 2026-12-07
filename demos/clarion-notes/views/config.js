@@ -50,19 +50,19 @@ export const insights = (ctx) => ({
     const avg = done.length ? done.reduce((a, x) => a + x.docMinutes, 0) / done.length : 0;
     const open = s.encounters.filter((x) => ['Draft', 'Transcribed'].includes(x.status)).length;
     return [
-      { label: 'Avg documentation today', value: `${fmt.num(avg, 1)} min`, delta: 'vs 9 min before Clarion', deltaDir: 'down' },
+      { label: 'Avg documentation today', value: `${fmt.num(avg, 1)} min`, delta: 'vs 9 min before Clarion', deltaDir: 'down', good: true },
       { label: 'Notes signed today', value: `${done.length} of ${s.encounters.filter((x) => !['Scheduled', 'Recording'].includes(x.status)).length}`, note: 'consults already finished' },
       { label: 'Waiting for review', value: String(open), tone: open ? 'warn' : 'ok' },
-      { label: 'After-hours charting', value: `${s.afterHours[7]} h/wk`, delta: `−${fmt.num(s.afterHours[0] - s.afterHours[7], 1)} h since week 1`, deltaDir: 'down' },
+      { label: 'After-hours charting', value: `${s.afterHours[7]} h/wk`, delta: `−${fmt.num(s.afterHours[0] - s.afterHours[7], 1)} h since week 1`, deltaDir: 'down', good: true },
     ];
   },
   charts: (s) => [
-    { title: 'Documentation minutes per visit, weekly', note: 'Clarion on from W-4', wide: true,
-      svg: lineChart({ series: [{ values: s.weekly }, { values: s.afterHours }], labels: WEEKS, min: 0, title: 'Weekly documentation minutes per visit and after-hours hours',
-        markers: [{ index: 3, label: 'Clarion on' }] }) },
+    { title: 'Documentation minutes per visit, weekly', note: 'Clarion on from W-4',
+      svg: lineChart({ series: [{ values: s.weekly }], labels: WEEKS, min: 0, title: `Documentation minutes per visit by week: ${s.weekly.join(', ')}`, markers: [{ index: 3, label: 'Clarion on' }] }) },
+    { title: 'After-hours charting, hours per week', note: 'Clarion on from W-4',
+      svg: lineChart({ series: [{ values: s.afterHours }], labels: WEEKS, min: 0, title: `After-hours charting hours by week: ${s.afterHours.join(', ')}`, markers: [{ index: 3, label: 'Clarion on' }] }) },
     { title: 'Today: minutes per signed note',
       svg: barChart({ values: s.encounters.filter((x) => x.docMinutes).map((x) => ({ label: fmt.time(x.start), value: x.docMinutes })), title: 'Documentation minutes per signed note today' }) },
   ],
-  below: () => html`<p class="t-sm"><span class="legend-swatch" data-series="1"></span> minutes per visit · <span class="legend-swatch" data-series="2"></span> after-hours hours per week</p>`,
   ctx,
 });

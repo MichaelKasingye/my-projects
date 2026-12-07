@@ -45,7 +45,7 @@ export function render(el, ctx) {
           <div class="mm-feel">${FEELINGS.map((f) => html`<label class="mm-pill"><input type="checkbox" value="${f}" data-feel ${form.feelings.includes(f) ? html`checked` : ''}><span>${f}</span></label>`)}</div></fieldset>
         ${tr ? html`<div class="field"><label class="label" for="mm-belief">How much do you believe “${tr.thought}” now? (0–100, optional)</label>
           <input class="input" id="mm-belief" type="number" inputmode="numeric" min="0" max="100" value="${form.beliefAfter}" data-belief style="max-width:7rem">
-          <span class="t-xs muted">It was ${tr.belief} earlier tonight.</span></div>` : ''}
+          <span class="t-xs muted">It was ${tr.belief} when you wrote it.</span></div>` : ''}
         <div class="field"><label class="label" for="mm-note">Note (optional)</label>
           <input class="input" id="mm-note" maxlength="120" value="${form.note}" data-note placeholder="One line about today"></div>
         <button class="btn btn-primary btn-lg" type="submit">Save check-in</button>

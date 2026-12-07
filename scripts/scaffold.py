@@ -161,7 +161,7 @@ def domain_map(p):
     labels = [row[0] for row in p['sample']['rows']]
     for (x, y), lab in zip(route, labels):
         parts.append(f'<circle cx="{x}" cy="{y}" r="7" fill="var(--brand-primary)" stroke="var(--brand-surface)" stroke-width="2"/>'
-                     f'<text x="{x + 11}" y="{y + 4}" style="font-size:12px;font-weight:700;fill:var(--brand-text);paint-order:stroke;stroke:var(--brand-surface);stroke-width:3px">{e(lab)}</text>')
+                     f'<text x="{x + 11 if x < W - 170 else x - 11}" y="{y + 4}" text-anchor="{'start' if x < W - 170 else 'end'}" style="font-size:12px;font-weight:700;fill:var(--brand-text);paint-order:stroke;stroke:var(--brand-surface);stroke-width:3px">{e(lab)}</text>')
     return f'<div class="lp-map"><svg viewBox="0 0 {W} {Hh}" role="img" aria-label="Schematic map illustration for {e(p["name"])}">{"".join(parts)}</svg></div>'
 
 
@@ -191,7 +191,8 @@ def section(p, key):
   <h2 class="lp-kicker" id="solution-h">How we solve it</h2>
   <div><p class="lp-statement">{e(st['solution'])}</p>{ai}</div></div></section>'''
     if key == 'outcomes':
-        items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in st['outcomes'])
+        shown = st['outcomes'][1:] if p['landing']['composition'] == 'editorial' else st['outcomes']  # editorial hero already shows the first
+        items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in shown)
         return f'''<section class="lp-section" id="outcomes" aria-labelledby="outcomes-h"><div class="lp-wrap">
   <h2 class="lp-kicker" id="outcomes-h">What changes</h2>
   <div><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures, based on the prototype's fictional data.</p></div></div></section>'''
@@ -224,6 +225,14 @@ def section(p, key):
     return ''
 
 
+def lead_outcome(p):
+    """Editorial hero side: the headline outcome set large, with the problem it answers."""
+    o = p['story']['outcomes'][0]
+    rest = ''.join(f'<li><b>{e(x["value"])}</b> {e(x["label"])}</li>' for x in p['story']['outcomes'][1:3])
+    return (f'<figure class="lp-lead"><p class="lp-lead-value">{e(o["value"])}</p><figcaption><p class="lp-lead-label">{e(o["label"])}</p>'
+            f'<ul class="lp-lead-more">{rest}</ul><p class="lp-note">Illustrative demo figures, based on the prototype\'s fictional data.</p></figcaption></figure>')
+
+
 def hero(p):
     comp = p['landing']['composition']
     ind = INDUSTRIES[p['industry']]['name']
@@ -244,8 +253,9 @@ def hero(p):
     if comp == 'map-led':
         return f'<header class="lp-hero"><div class="lp-wrap lp-split"><div>{copy}</div><div>{domain_map(p)}</div></div></header>'
     if comp == 'story':
-        return (f'<header class="lp-hero"><div class="lp-wrap"><span class="lp-chapter-no" aria-hidden="true">01</span>{eyebrow}'
-                f'<div style="margin-top:1.25rem">{h1}</div><p class="lp-lede" style="max-width:56ch">{e(p["story"]["problem"])}</p>{actions}</div></header>')
+        story_copy = (f'{eyebrow}<div style="margin-top:1.25rem">{h1}</div><p class="lp-lede" style="max-width:56ch">{e(p["description"])}</p>{actions}')
+        side = preview_frame(p) if is_complete(p) else lead_outcome(p)
+        return f'<header class="lp-hero"><div class="lp-wrap lp-split lp-story-hero"><div>{story_copy}</div><div>{side}</div></div></header>'
     if comp == 'enterprise':
         facts = (f'<div class="lp-facts"><div><span class="label">Industry</span><br>{e(ind)}</div>'
                  f'<div><span class="label">Built for</span><br>{e(p["targetCustomers"][0])}</div>'
@@ -254,7 +264,7 @@ def hero(p):
         return f'<header class="lp-hero"><div class="lp-wrap">{copy}{facts}</div></header>'
     if comp == 'consumer-app':
         return f'<header class="lp-hero"><div class="lp-wrap lp-app-hero">{copy}</div><div class="lp-stage"><div class="lp-wrap">{preview_frame(p)}</div></div></header>'
-    return f'<header class="lp-hero"><div class="lp-wrap">{copy}</div></header>'  # editorial
+    return f'<header class="lp-hero"><div class="lp-wrap lp-split lp-editorial-hero"><div>{copy}</div><div>{lead_outcome(p)}</div></div></header>'  # editorial
 
 
 def landing(p):
@@ -266,6 +276,8 @@ def landing(p):
         sections = [s for s in sections if s != 'preview']
     if comp == 'metrics-led':
         sections = [s for s in sections if s != 'outcomes']
+    if comp == 'story' and is_complete(p):
+        sections = [s for s in sections if s != 'preview']  # the story hero already shows the screenshot
     nav_links = '<a href="#problem">The problem</a><a href="#solution">How we solve it</a>' + ('<a href="#features">Features</a>' if 'features' in sections else '')
     login = (f'<a class="btn btn-sm" href="login.html">Log in</a><a class="btn btn-sm btn-primary" href="login.html">Launch demo</a>' if is_complete(p)
              else f'<a class="btn btn-sm btn-primary" href="../../interest.html?product={p["slug"]}&amp;type=PROTOTYPE" data-interest data-interest-product="{p["slug"]}" data-interest-type="PROTOTYPE">Register interest</a>')
@@ -275,7 +287,7 @@ def landing(p):
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="lp-nav"><div class="lp-wrap">
   {brand_mark(p, link='./')}
-  <nav aria-label="{e(p['name'])}">{nav_links}<a href="../../industries.html?i={ind['slug']}">{e(ind['name'])}</a></nav>
+  <nav aria-label="{e(p['name'])}">{nav_links}</nav>
   <div class="actions">{login}</div>
 </div></div>
 <main id="main">
@@ -284,7 +296,7 @@ def landing(p):
 </main>
 <footer class="lp-foot"><div class="lp-wrap">
   <span>{e(p['name'])} is a clickable prototype with fictional data. No real transactions, accounts or integrations.</span>
-  <span>Part of the <a href="../../index.html">{e(SITE['siteName'])} collection</a> · <a href="../../prototypes.html">All prototypes</a> · <a href="../../privacy.html">Privacy</a></span>
+  <span>Part of the <a href="../../index.html">{e(SITE['siteName'])} collection</a> · <a href="../../prototypes.html">All prototypes</a> · <a href="../../industries.html?i={ind['slug']}">More in {e(ind['name'])}</a> · <a href="../../privacy.html">Privacy</a></span>
 </div></footer>
 <script type="module" src="../../assets/js/landing.js"></script>
 </body>
@@ -327,7 +339,7 @@ def login(p):
   </div></div>'''
     return f'''{head(p, title, f"Demo access for {p['name']}: {p['tagline']}", 'login.html', robots=False)}
 <body {body_attrs(p)}>
-<div class="demo-banner" role="note">Demo environment · simulated data</div>
+<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
 {body}
 </main>
@@ -351,11 +363,11 @@ def persona_block(p):
 
 
 def banner():
-    return f'''<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+    return f'''<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
   <button type="button" class="link-btn" data-action="tour">Try this</button>
   <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
   <button type="button" class="link-btn" data-action="interest">Express interest</button>
-  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>'''
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>'''
 
 
 def app_shell(p):
@@ -370,7 +382,7 @@ def app_shell(p):
     <nav aria-label="{e(p['name'])} sections" style="display:grid;gap:.15rem">{nav_links(p)}</nav>
     <div style="margin-top:auto">{persona_block(p)}</div>
   </aside>
-  <div class="shell-main"><div class="mobile-bar">{menu_btn}{brand_mark(p)}</div>{main}</div>
+  <div class="shell-main"><header class="mobile-bar">{menu_btn}{brand_mark(p)}</header>{main}</div>
 </div>'''
     if shell == 'topnav':
         return f'''<div class="shell shell-topnav">
@@ -380,7 +392,7 @@ def app_shell(p):
     if shell == 'icon-rail':
         return f'''<div class="shell shell-icon-rail">
   <nav class="rail" aria-label="{e(p['name'])} sections">{nav_links(p)}</nav>
-  <div class="shell-main"><div class="mobile-bar" style="display:flex">{menu_btn}{brand_mark(p, link='app.html')}<div style="margin-left:auto">{persona_block(p)}</div></div>{main}</div>
+  <div class="shell-main"><header class="mobile-bar" style="display:flex">{menu_btn}{brand_mark(p, link='app.html')}<div style="margin-left:auto">{persona_block(p)}</div></header>{main}</div>
 </div>'''
     if shell == 'split-map':
         return f'''<div class="shell shell-split-map">
@@ -393,7 +405,7 @@ def app_shell(p):
     <p class="label" style="margin-top:.5rem">Operations</p>
     <nav aria-label="{e(p['name'])} sections" style="display:grid;gap:.1rem">{nav_links(p)}</nav>
     <div style="margin-top:auto">{persona_block(p)}</div></aside>
-  <div class="shell-main"><div class="mobile-bar">{menu_btn}{brand_mark(p)}</div>{main}</div>
+  <div class="shell-main"><header class="mobile-bar">{menu_btn}{brand_mark(p)}</header>{main}</div>
 </div>'''
     if shell == 'workspace-tabs':
         return f'''<div class="shell shell-workspace-tabs">
@@ -405,7 +417,7 @@ def app_shell(p):
         return f'''<div class="shell shell-mobile-frame">
   <div class="device">
     <div class="device-status" aria-hidden="true"><span>9:41</span><span>{e(p['name'])}</span><span>100%</span></div>
-    <div class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)">{brand_mark(p, 22, link='app.html')}<span class="avatar" aria-hidden="true">{e(p['demo']['demoUser']['name'][0])}</span></div>
+    <header class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)">{brand_mark(p, 22, link='app.html')}<span class="avatar" aria-hidden="true">{e(p['demo']['demoUser']['name'][0])}</span></header>
     {main}
     <nav class="device-tabs" aria-label="{e(p['name'])} sections">{nav_links(p)}</nav>
   </div>
@@ -413,6 +425,7 @@ def app_shell(p):
     <p class="eyebrow">Mobile prototype</p>
     <p class="t-sm muted" style="margin:.5rem 0 1rem">{e(p['description'])}</p>
     {persona_block(p)}
+    <div class="device-aside-slot" data-aside-slot></div>
   </aside>
 </div>'''
     # consumer-web
@@ -426,7 +439,7 @@ def app_shell(p):
 def app_page(p):
     title = f'{p["name"]} demo'
     if not is_complete(p):
-        body = f'''<div class="demo-banner" role="note">Demo environment · simulated data</div>
+        body = f'''<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
 <div class="panel" style="padding:2rem;max-width:32rem">{brand_mark(p, link='./')}
 <h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>

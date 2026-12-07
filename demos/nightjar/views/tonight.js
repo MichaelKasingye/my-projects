@@ -1,13 +1,13 @@
 // Tonight (custom): a one-tap evening check-in, a story picked for that mood, and whatever is playing.
 import { html, setHTML, icon, on, $ } from '../../../assets/js/core/utils.js';
-import { MOODS, STORIES, SUGGEST } from '../store.js';
+import { MOODS, STORIES, SUGGEST, eveningOf } from '../store.js';
 import { nowCard, tickNow } from './now.js';
 
 export function render(el, ctx) {
   const { store } = ctx;
   function draw() {
     const s = store.state;
-    const todays = s.checkins.find((c) => new Date(c.at).toDateString() === new Date().toDateString());
+    const todays = s.checkins.find((c) => eveningOf(c.at) === eveningOf(new Date()));
     const hour = new Date().getHours();
     const greet = hour >= 18 || hour < 4 ? 'Good evening' : hour < 12 ? 'Good morning' : 'Good afternoon';
     const pick = todays ? STORIES.find((x) => x.id === SUGGEST[todays.mood]) : null;

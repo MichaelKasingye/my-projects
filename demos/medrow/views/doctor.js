@@ -1,4 +1,5 @@
 // Doctor profile (custom): who they are, whether your plan covers them, and the week's calendar of real slots.
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
 import { MEMBER_PLAN } from '../seed.js';
 import { inNetwork, costFor, distanceKm, openSlots } from '../store.js';
@@ -39,7 +40,7 @@ export function render(el, ctx) {
           <div><dt>Open this week</dt><dd><span class="num" data-free>${free}</span> slots</dd></div></dl>
         <p class="mr-about">${d.about}</p>
       </header>
-      ${ui.booked ? html`<div class="mr-done" role="status" data-booked>${icon('circle-check')}<div><strong>Booked with ${d.name}, ${fmt.dateTime(ui.booked.start)}</strong>
+      ${ui.booked ? html`<div class="mr-done" role="status" data-booked tabindex="-1">${icon('circle-check')}<div><strong>Booked with ${d.name}, ${fmt.dateTime(ui.booked.start)}</strong>
         <p class="t-sm">Reference ${ui.booked.id}. The slot is gone from the calendar below, and the practice has it in their diary.</p></div>
         <a class="btn btn-sm" href="#/bookings/${ui.booked.id}">My bookings</a></div>` : ''}
       <div class="mr-book">
@@ -49,7 +50,7 @@ export function render(el, ctx) {
             <p class="mr-dayname">${new Date(g.date).toLocaleDateString('en-GB', { weekday: 'short' })} <span class="num">${new Date(g.date).getDate()}</span></p>
             ${g.slots.map((x) => (x.taken ? html`<span class="mr-taken" aria-label="${fmt.time(x.start)} taken">${fmt.time(x.start)}</span>`
               : html`<button type="button" class="mr-free" data-slot="${x.id}" aria-pressed="${x.id === ui.slot}">${fmt.time(x.start)}</button>`))}</div>`)}</div>
-          <p class="t-xs muted" style="margin-top:.6rem">Struck-through times are already booked. Slots come straight from the practice diary.</p>
+          <p class="t-xs muted" style="margin-top:.6rem">Struck-through times are already booked. Times shown are this demo's sample diary.</p>
         </section>
         <aside class="mr-confirm" aria-labelledby="mr-conf-h">
           <h3 class="h4" id="mr-conf-h">Book</h3>
@@ -58,7 +59,7 @@ export function render(el, ctx) {
               <select class="select" id="mr-reason" data-reason>${(d.specialty === 'Dermatology' ? REASONS : ['New problem', 'Follow-up', 'Check-up', 'Other']).map((r) => html`<option ${r === ui.reason ? html`selected` : ''}>${r}</option>`)}</select></div>
             <label class="check" style="margin-top:.75rem"><input type="checkbox" data-alert ${ui.alert ? html`checked` : ''}> Offer me an earlier slot if someone cancels</label>
             <p class="t-sm" style="margin-top:.75rem">${net ? 'Covered by your plan. No payment at booking.' : html`Out of network: about <strong>€${costFor(d)}</strong>, paid at the practice.`}</p>
-            <button type="button" class="btn btn-primary btn-lg" data-confirm style="width:100%;margin-top:1rem">Book ${fmt.time(chosen.start)}</button>`
+            <button type="button" class="btn btn-primary btn-lg" data-confirm style="width:100%;margin-top:1rem">Book ${fmt.time(chosen.start)}</button>${simLabel()}`
           : html`<p class="t-sm muted">Choose a free time in the calendar.</p>`}
         </aside>
       </div></div>`);
@@ -77,7 +78,7 @@ export function render(el, ctx) {
       ui.slot = '';
       draw();
       ctx.toast(`Booked ${d.name}`);
-      $('[data-booked]', el)?.scrollIntoView({ block: 'nearest' });
+      $('[data-booked]', el)?.focus();
     }),
     store.subscribe((st, ev) => { if (ev !== 'booking:create') draw(); }),
   ];

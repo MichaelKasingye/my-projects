@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Stillroom" + arch |
 | Demo user | Ines Duarte, Member (one-click) |
 | Personas | Member |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 People download meditation apps, try three sessions and stop because they never find a routine or a course that fits.

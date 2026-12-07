@@ -8,11 +8,11 @@
 | AI | AI-first: Conversational companion (scripted, simulated); Thinking-pattern labelling (scripted) |
 | Shell / composition | mobile-frame / consumer-app |
 | Type style / radius / density | standard / md / comfortable |
-| Palette | primary `#3F6E5A`, secondary `#E2A76F`, background `#F5F7F6`, text `#1C2722` (light) |
+| Palette | primary `#4F4FA0`, secondary `#C9C3F0`, background `#F6F6FA`, text `#1E1E2C` (light) |
 | Brand mark | wordmark: "murmur" |
 | Demo user | Jonah Whitfield, Member (one-click) |
 | Personas | Member |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Most people who feel anxious at 2 a.m. have nobody to talk to and no idea which coping technique fits the moment. Therapy waitlists run for months.

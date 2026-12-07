@@ -71,6 +71,7 @@ export const sessions = (ctx) => {
     hours: [8, 20],
     slotMinutes: 60,
     days: 5,
+    weekdaysOnly: true,
     title: (ev) => (client ? (ev.client === 'You' ? ev.title : 'Unavailable') : `${ev.client} · ${ev.title}`),
     subtitle: (ev) => (client && ev.client !== 'You' ? '' : `${ev.mode} · 50 min`),
     canOpen: (ev) => !client || ev.client === 'You',
@@ -86,6 +87,7 @@ export const sessions = (ctx) => {
       durations: [50],
       defaults: () => ({ mode: s.match.answers.mode === 'Phone' ? 'Phone' : 'Video' }),
       submitLabel: 'Book session',
+      simulated: true,
     },
     ctx,
   };

@@ -1,7 +1,8 @@
 // Murmur module configs: the scripted CBT conversation (assistant) and Saved (records-workspace).
 import { html, fmt } from '../../../assets/js/core/utils.js';
 
-const CRISIS = /suicid|kill myself|end (it all|my life)|hurt myself|self[- ]?harm|don'?t want to (be here|live)/i;
+// Checked before every other rule. Deliberately broad: a false positive costs one extra safety message.
+const CRISIS = /suicid|kill (myself|me)|want to die|wanna die|wish i (was|were) dead|better off dead|end (it all|things|my life|everything)|ending (it|things|my life)|take my (own )?life|hurt(ing)? myself|harm(ing)? myself|self[- ]?harm|cut(ting)? myself|overdose|no (point|reason) (in )?(living|to live|going on)|not worth living|do ?n['’]?t want to (be here|be alive|live|wake up|exist)|can['’]?t go on|(want|going) to end it|(what('?s| is) the|no) point (of|in) (living|being alive|going on)|wish i (was|were)n['’]?t (here|alive)/i
 
 const TRAPS = [
   { name: 'catastrophising', re: /freeze|disaster|ruin|worst|never|always|fall apart/i, what: 'jumping straight to the worst outcome' },
@@ -18,7 +19,7 @@ const script = [
     chips: ['I am safe right now and want to keep talking'] }) },
   { match: /something else|start over/i, reply: () => ({ text: 'Of course. What is on your mind?', run: (c) => go(c, 'start', { thought: '', traps: '', belief: null, reframe: '' }) }) },
   { match: (t, c) => stage(c) === 'start' && /present|tomorrow|work|exam|interview|worr|meeting/i.test(t), reply: () => ({
-    text: 'That sounds like a lot to carry tonight. When you picture tomorrow, what is the thought that keeps coming back?',
+    text: 'That sounds like a lot to carry. When you picture tomorrow, what is the thought that keeps coming back?',
     chips: ['I will freeze and everyone will think I am useless'], run: (c) => go(c, 'thought') }) },
   { match: (t, c) => stage(c) === 'start' && /low|flat|sad|empty|numb/i.test(t), reply: () => ({
     text: 'Thanks for telling me. When everything feels flat, a very small action often helps more than more thinking. Would you try "One small step"? It takes five minutes.',
@@ -64,7 +65,7 @@ export const chat = (ctx) => ({
   disclaimer: html`<strong>Not medical advice.</strong> In an emergency, contact local emergency services.`,
   intro: [
     `Hi ${ctx.product.demo.demoUser.name.split(' ')[0]}. I am Murmur, a scripted companion that uses ideas from CBT. I am not a therapist and I do not replace one.`,
-    'What is on your mind tonight?',
+    'What is on your mind right now?',
   ],
   suggestions: ['I cannot stop worrying about tomorrow’s presentation', 'I feel low and flat', 'I just need to calm down'],
   script,

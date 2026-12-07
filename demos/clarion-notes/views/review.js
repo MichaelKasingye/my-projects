@@ -1,4 +1,5 @@
 // Review & sign (custom): accept, edit or reject each section, confirm codes, then sign.
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
 import { sectionText, readyToSign } from '../store.js';
 
@@ -45,7 +46,8 @@ export function render(el, ctx) {
             ${note.codes.map((c) => html`<label class="check"><input type="checkbox" data-code="${c.code}" ${c.confirmed ? html`checked` : ''} ${signed ? html`disabled` : ''}> <span class="num">${c.code}</span> ${c.label}</label>`)}</fieldset>
           <p class="t-xs muted">Allergy recorded: ${note.allergies.map((a) => `${a.name} (${a.reaction})`).join(', ')}.</p>
           ${signed ? '' : html`<button type="button" class="btn btn-primary btn-lg" data-sign ${readyToSign(note) ? '' : html`disabled`} style="width:100%;margin-top:1rem">${icon('pen-line', 'icon-sm')} Sign note</button>
-            <button type="button" class="btn btn-sm btn-quiet" data-accept-all style="margin-top:.5rem">Accept all remaining sections</button>`}
+            <button type="button" class="btn btn-sm btn-quiet" data-accept-all style="margin-top:.5rem">Accept all remaining sections</button>
+            ${simLabel()}`}
         </aside>
       </div>`);
   }

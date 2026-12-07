@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Alder" + leaf |
 | Demo user | Maya Lindgren, Client (one-click) |
 | Personas | Client, Therapist |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 People ready to start therapy give up after contacting three therapists who are full or not the right fit. Waitlists average six weeks.

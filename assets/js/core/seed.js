@@ -47,6 +47,25 @@ export function day(offsetDays = 0, hour = 9, minute = 0) {
   return d.toISOString();
 }
 
+/** The clinic's working day: today on a weekday, else the coming Monday. */
+export function clinicDay(now = new Date()) {
+  const d = new Date(now); d.setHours(12, 0, 0, 0);
+  while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+/** Like day(), but counted in working days from clinicDay() (Mon-Fri only). */
+export function workday(offset = 0, hour = 9, minute = 0, now = new Date()) {
+  const d = clinicDay(now);
+  let n = offset;
+  while (n !== 0) {
+    d.setDate(d.getDate() + Math.sign(n));
+    if (![0, 6].includes(d.getDay())) n -= Math.sign(n);
+  }
+  d.setHours(hour, minute, 0, 0);
+  return d.toISOString();
+}
+
 export function hoursAgo(h) { return new Date(Date.now() - h * 3600e3).toISOString(); }
 export function minutesAgo(m) { return new Date(Date.now() - m * 60e3).toISOString(); }
 

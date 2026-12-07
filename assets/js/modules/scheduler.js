@@ -28,10 +28,13 @@ export function mount(el, o) {
 
   function columns() {
     if (mode === 'day') return resources().map((r) => ({ key: r.id, label: r.name, date: anchor, resource: r.id }));
-    return Array.from({ length: o.days }, (_, i) => {
+    // o.weekdaysOnly: the week view lists the next o.days working days, skipping Saturday and Sunday
+    const dates = [];
+    for (let i = 0; dates.length < o.days && i < o.days + 7; i += 1) {
       const d = new Date(anchor.getTime() + i * DAY);
-      return { key: d.toISOString(), label: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' }), date: d, resource: weekResource };
-    });
+      if (!o.weekdaysOnly || ![0, 6].includes(d.getDay())) dates.push(d);
+    }
+    return dates.map((d) => ({ key: d.toISOString(), label: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' }), date: d, resource: weekResource }));
   }
 
   function draw() {
@@ -64,7 +67,7 @@ export function mount(el, o) {
         <button class="btn btn-sm btn-icon" type="button" data-step="-1" aria-label="Previous">${icon('chevron-left', 'icon-sm')}</button>
         <button class="btn btn-sm" type="button" data-today>Today</button>
         <button class="btn btn-sm btn-icon" type="button" data-step="1" aria-label="Next">${icon('chevron-right', 'icon-sm')}</button>
-        <strong class="t-sm" data-range>${mode === 'day' ? fmt.date(anchor) : `${fmt.dateShort(anchor)} – ${fmt.dateShort(anchor.getTime() + (o.days - 1) * DAY)}`}</strong>
+        <strong class="t-sm" data-range>${mode === 'day' ? fmt.date(anchor) : `${fmt.dateShort(columns()[0].date)} – ${fmt.dateShort(columns()[columns().length - 1].date)}`}</strong>
         <span class="flex items-center gap-2" style="margin-left:auto">${resSel}</span>
       </div>
       <p class="t-xs muted" style="margin-bottom:.5rem">${o.hint || 'Select an empty slot to book it. Booked slots cannot be double-booked.'}</p>
@@ -106,7 +109,8 @@ export function mount(el, o) {
       body: html`<form id="${fid}" novalidate>
         <p class="t-sm" style="margin-bottom:1rem"><strong>${resName}</strong> · ${fmt.date(start)} at ${fmt.time(start)}</p>
         <div class="disclaimer" data-error-summary tabindex="-1" hidden style="margin-bottom:1rem"></div>
-        <div style="display:grid;gap:.9rem">${renderFields(fid, fields, { duration: String((b.durations || [30])[0]), ...(b.defaults ? b.defaults(ctx) : {}) })}</div></form>`,
+        <div style="display:grid;gap:.9rem">${renderFields(fid, fields, { duration: String((b.durations || [30])[0]), ...(b.defaults ? b.defaults(ctx) : {}) })}</div>
+        ${b.simulated ? html`<p class="sim-label" style="margin-top:1rem">${icon('info', 'icon-sm')} Simulated — no real transaction</p>` : ''}</form>`,
       actions: html`<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="${fid}">${b.submitLabel || 'Book'}</button>`,
       onMount: (dlg) => {
         const form = dlg.querySelector('form');

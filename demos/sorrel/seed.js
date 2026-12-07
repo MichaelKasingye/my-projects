@@ -27,6 +27,20 @@ export const QUESTIONS = {
     { key: 'light', q: 'Does light hurt your eyes, or have you been sick?', options: yesNo },
     SEVERITY,
   ],
+  rash: [
+    DURATION,
+    { key: 'fever', q: 'Do you have a temperature of 38 °C or more, or feel hot and shivery?', options: yesNo },
+    { key: 'glass', q: 'Press a clear glass on the rash. Does it stay visible through the glass?', options: yesNo, flag: 'Yes', hint: 'A rash that does not fade under pressure can be a sign of sepsis' },
+    { key: 'swelling', q: 'Is your face, lips or tongue swelling, or is breathing difficult?', options: yesNo, flag: 'Yes' },
+    SEVERITY,
+  ],
+  stomach: [
+    DURATION,
+    { key: 'fever', q: 'Do you have a temperature of 38 °C or more?', options: yesNo },
+    { key: 'sudden', q: 'Is the pain severe and did it start suddenly, or are you vomiting blood or passing black stools?', options: yesNo, flag: 'Yes' },
+    { key: 'keepdown', q: 'Have you been unable to keep fluids down for more than 12 hours?', options: yesNo },
+    SEVERITY,
+  ],
   generic: [
     DURATION,
     { key: 'fever', q: 'Do you have a temperature of 38 °C or more?', options: yesNo },
@@ -36,26 +50,57 @@ export const QUESTIONS = {
 };
 export const questionsFor = (symptom) => QUESTIONS[symptom] || QUESTIONS.generic;
 
-/** Scripted triage rules (simulated). Returns {level, causes, why}. */
-export function triage(symptom, a, profile) {
+/** Profile facts that make the same answers more serious for this symptom. */
+export function riskFactors(symptom, profile) {
+  const out = [];
+  if (profile.age >= 65) out.push(`being ${profile.age}`);
+  if (profile.sex === 'Female' && ['Yes', 'Not sure'].includes(profile.pregnant)) out.push('a possible pregnancy');
+  const relevant = { cough: ['Asthma', 'Heart disease', 'Weakened immune system'], 'sore-throat': ['Weakened immune system'], stomach: ['Diabetes', 'Kidney disease', 'Weakened immune system'],
+    rash: ['Weakened immune system'], headache: ['High blood pressure', 'Weakened immune system'], back: ['Kidney disease'] }[symptom] || [];
+  profile.conditions.filter((c) => relevant.includes(c)).forEach((c) => out.push(c.toLowerCase()));
+  return out;
+}
+
+const UP = { 'self-care': 'pharmacy', pharmacy: 'gp-2d', 'gp-2d': 'gp-today', 'gp-today': 'gp-today', emergency: 'emergency' };
+
+function baseTriage(symptom, a) {
   const qs = questionsFor(symptom);
   if (qs.some((q) => q.flag && a[q.key] === q.flag)) {
-    return { level: 'emergency', why: 'You reported a warning sign that needs urgent assessment.',
-      causes: symptom === 'headache' ? [['Meningitis or bleeding on the brain must be ruled out', 'uncommon, but urgent']] : [['A condition that needs urgent assessment', 'uncommon, but urgent']] };
+    const causes = { headache: [['Meningitis or bleeding on the brain must be ruled out', 'uncommon, but urgent']], rash: [['Sepsis or a severe allergic reaction must be ruled out', 'uncommon, but urgent']],
+      stomach: [['Appendicitis, a bleed or a blockage must be ruled out', 'uncommon, but urgent']] }[symptom] || [['A condition that needs urgent assessment', 'uncommon, but urgent']];
+    return { level: 'emergency', why: 'You reported a warning sign that needs urgent assessment.', causes };
   }
   const sev = Number(a.severity || 0);
   const long = ['4–7 days', 'More than a week'].includes(a.duration);
+  if (sev >= 8) return { level: 'gp-today', why: `Pain or discomfort of ${sev} out of 10 should be assessed by a doctor today.`, causes: [['A cause that needs examination', 'the score matters more than the symptom here']] };
   if (symptom === 'headache') {
     if (a.fever === 'Yes') {
-      return { level: 'gp-today', why: `Headache with a temperature${a.light === 'Yes' ? ', light sensitivity or vomiting' : ''} should be checked by a doctor today${profile.conditions.length ? `, especially with ${profile.conditions[0].toLowerCase()}` : ''}.`,
+      return { level: 'gp-today', why: `Headache with a temperature${a.light === 'Yes' ? ', light sensitivity or vomiting' : ''} should be checked by a doctor today.`,
         causes: [['Viral infection such as flu', 'common: about 6 in 10 people with these answers'], ['Sinusitis', 'fairly common: about 2 in 10'], ['Migraine with a coincidental fever', 'less common: about 1 in 10']] };
     }
     if (long || sev >= 7) return { level: 'gp-2d', why: 'Headaches that last several days or are severe are worth a routine check.', causes: [['Tension-type headache', 'common'], ['Migraine', 'fairly common'], ['Medication-overuse headache', 'less common']] };
     return { level: 'pharmacy', why: 'Short headaches without warning signs can usually be managed with advice from a pharmacist.', causes: [['Tension-type headache', 'common'], ['Dehydration or missed meals', 'common'], ['Migraine', 'fairly common']] };
   }
+  if (symptom === 'rash' && a.fever === 'Yes') return { level: 'gp-today', why: 'A rash with a temperature should be seen by a doctor today, even if it fades under a glass.', causes: [['Viral rash such as chickenpox', 'common'], ['Skin infection', 'fairly common'], ['Drug reaction', 'less common']] };
+  if (symptom === 'stomach' && (a.keepdown === 'Yes' || (a.fever === 'Yes' && a.duration !== 'More than a week'))) {
+    return { level: 'gp-today', why: a.keepdown === 'Yes' ? 'Not keeping fluids down risks dehydration and should be checked today.' : 'Stomach pain with a temperature should be checked today.',
+      causes: [['Gastroenteritis', 'common'], ['Urinary infection', 'fairly common'], ['Appendicitis', 'less common, but needs ruling out']] };
+  }
   if (a.fever === 'Yes' && long) return { level: 'gp-today', why: 'A temperature that has lasted several days should be checked today.', causes: [['Bacterial infection', 'fairly common'], ['Viral infection', 'common']] };
   if (long || sev >= 7) return { level: 'gp-2d', why: 'Symptoms that last or are severe are worth a routine check.', causes: [['Viral infection', 'common'], ['Inflammation', 'fairly common']] };
   return { level: sev >= 4 ? 'pharmacy' : 'self-care', why: 'No warning signs in your answers.', causes: [['Minor viral illness', 'common'], ['Strain or irritation', 'common']] };
+}
+
+/** Scripted triage rules (simulated, not clinical guidance). Returns {level, causes, why, risks}. */
+export function triage(symptom, a, profile) {
+  const r = baseTriage(symptom, a);
+  const risks = riskFactors(symptom, profile);
+  if (risks.length && r.level !== 'emergency') {
+    const up = UP[r.level];
+    if (up !== r.level) return { ...r, level: up, risks, why: `${r.why} Because of ${risks.join(' and ')} in your profile, we suggest one step sooner.` };
+    return { ...r, risks, why: `${r.why} ${risks[0][0].toUpperCase()}${risks[0].slice(1)} makes this more important.` };
+  }
+  return { ...r, risks };
 }
 
 const past = (id, offset, symptom, level, shared, answers, minutes) => ({ id, at: day(offset, 9 + (Math.abs(offset) % 9), 12), symptom, level, shared, answers, minutes });

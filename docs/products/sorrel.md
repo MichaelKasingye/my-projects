@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "sorrel" |
 | Demo user | Hana Kowalski, Member (one-click) |
 | Personas | Member |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 People with new symptoms either ignore something serious or go to emergency for something a pharmacist could handle. Both cost money and time.

@@ -4,12 +4,12 @@
 |---|---|---|
 | Stage 1: Foundation | complete (verify passed) | [reviews/stage-1.md](reviews/stage-1.md) |
 | Pilot (1, 70, 83) | complete (verify passed, independent review done, foundation refactored) | [reviews/pilot.md](reviews/pilot.md) |
-| Batch 1 (2–11) | in progress: Ondra Visit (2) and Medrow (3) complete | |
+| Batch 1 (2–11) | complete (verify passed, independent review, 1 fix round) | [reviews/batch-1.md](reviews/batch-1.md) |
 | Batches 2–11 | not started | |
 | Final QA | not started | |
 | Static hosting prep | not started | |
 
-Products complete: 5 / 111 (halden-care, perigee, velvet-chair, ondra-visit, medrow).
+Products complete: 13 / 111 (pilot 1, 70, 83; Batch 1: 2–11).
 
 ## Needs human input
 - **Contact email**: `assets/js/config.js` `contactEmail` is `hello@example.com`. After changing it, run `python3 scripts/build_portfolio.py` (the static pages print it).
@@ -21,3 +21,4 @@ Products complete: 5 / 111 (halden-care, perigee, velvet-chair, ondra-visit, med
 
 ## Open items (to revisit in Final QA)
 - Pilot review findings 3 (per-product scheduler/records styling), 7 (Perigee map labels), 14 (login styling), 15, 17, 18 and 19 (Perigee 375 cards). See [reviews/pilot.md](reviews/pilot.md).
+- Batch 1 open items: chart axis text is tiny on small charts at 375 (shared chart scaling); Nightjar preview shows an empty mix. See [reviews/batch-1.md](reviews/batch-1.md).

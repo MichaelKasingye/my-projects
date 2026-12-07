@@ -1,5 +1,5 @@
 // Corbel EHR: one small practice's day. Each visit has a chart (encounter) and a claim built from the chart's codes.
-import { day } from '../../assets/js/core/seed.js';
+import { workday as day } from '../../assets/js/core/seed.js';
 
 export const CLINICIANS = [
   { id: 'haddad', name: 'Dr. Samira Haddad', short: 'Haddad' },

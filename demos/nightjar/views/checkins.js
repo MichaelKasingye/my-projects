@@ -1,15 +1,16 @@
 // Check-ins (custom): fourteen evenings as a strip of moods, minutes listened per night, and what came up most.
 import { html, setHTML } from '../../../assets/js/core/utils.js';
 import { barChart } from '../../../assets/js/core/chart.js';
-import { MOODS } from '../store.js';
+import { MOODS, eveningOf } from '../store.js';
 
 const DAY = 864e5;
 
 export function fortnight(checkins, now = new Date()) {
   const out = [];
   for (let i = 13; i >= 0; i -= 1) {
-    const d = new Date(now.getTime() - i * DAY);
-    const c = checkins.find((x) => new Date(x.at).toDateString() === d.toDateString());
+    // anchor at the start of this evening so a 1 a.m. visit still shows the evening that is running
+    const d = new Date(new Date(now.getTime() - 4 * 3600e3).setHours(12, 0, 0, 0) - i * DAY);
+    const c = checkins.find((x) => eveningOf(x.at) === eveningOf(d));
     out.push({ date: d, today: i === 0, mood: c?.mood || '', minutes: c?.minutes || 0 });
   }
   return out;

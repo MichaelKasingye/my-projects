@@ -23,7 +23,7 @@ export function mount(el, o) {
           <button type="button" data-f="" aria-pressed="${!filter}">All</button>
           ${statuses.map((s) => html`<button type="button" data-f="${s}" aria-pressed="${filter === s}">${s}</button>`)}
         </div>
-        <span class="sim-label">${icon('info', 'icon-sm')} Simulated: no real transaction</span>
+        <span class="sim-label">${icon('info', 'icon-sm')} Simulated — no real transaction</span>
         ${o.bulk ? html`<button type="button" class="btn btn-primary" data-bulk style="margin-left:auto" ${bulkOn ? '' : html`disabled`}>${o.bulk.label}</button>` : ''}
       </div>
       <div class="table-wrap"><table class="table cards"><caption class="sr-only">${o.caption || 'Ledger'}</caption>

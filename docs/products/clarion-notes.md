@@ -8,11 +8,11 @@
 | AI | AI-first: Transcript to SOAP note (simulated); Evidence links from note to transcript; Medication and allergy extraction |
 | Shell / composition | workspace-tabs / product-shot |
 | Type style / radius / density | compact / sm / compact |
-| Palette | primary `#24585F`, secondary `#C9783C`, background `#F5F7F7`, text `#1A2628` (light) |
+| Palette | primary `#7A4F0E`, secondary `#E9C27A`, background `#F8F6F2`, text `#28211A` (light) |
 | Brand mark | symbol+wordmark: "Clarion" + bars |
 | Demo user | Dr. Nadia Petrov, Family physician (one-click) |
 | Personas | Clinician |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Clinicians spend up to two hours a day writing notes after clinic. Notes written from memory miss details and push documentation into the evening.

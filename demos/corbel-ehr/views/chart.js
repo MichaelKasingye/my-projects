@@ -1,4 +1,5 @@
 // Chart (custom): patient summary, the visit note, and the codes that become the claim. Signing locks the chart.
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, setHTML, icon, fmt, on, $ } from '../../../assets/js/core/utils.js';
 import { CODES, CLINICIANS, codeInfo, claimGaps, patientOf } from '../store.js';
 
@@ -91,7 +92,7 @@ export function render(el, ctx) {
           ${e.status === 'Signed'
             ? html`<p class="t-sm" data-signed>${icon('lock', 'icon-sm')} Signed ${fmt.dateTime(e.signedAt)}${e.signedBy ? ` by ${e.signedBy}` : ''}. ${claim ? html`<a href="#/billing">See claim ${claim.id} in Billing</a>.` : ''}</p>`
             : physician ? html`<div class="ce-sign"><button type="button" class="btn btn-primary" data-sign aria-describedby="ce-sign-err">${icon('pen-line', 'icon-sm')} Sign chart</button>
-              <span class="field-error" id="ce-sign-err" data-sign-err></span></div>` : ''}
+              <span class="field-error" id="ce-sign-err" data-sign-err></span>${simLabel()}</div>` : ''}
         </section>
       </div></div>`);
   }

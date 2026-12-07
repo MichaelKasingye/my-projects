@@ -1,5 +1,6 @@
 // Corbel EHR module configs: day sheet (scheduler), billing (ledger), intake (records-workspace), practice (analytics).
 import { html, fmt } from '../../../assets/js/core/utils.js';
+import { clinicDay, workday } from '../../../assets/js/core/seed.js';
 import { barChart, hBarChart } from '../../../assets/js/core/chart.js';
 import { CLINICIANS, codeInfo, claimGaps } from '../store.js';
 
@@ -13,6 +14,7 @@ export const day = (ctx) => ({
   resourceLabel: 'Clinician',
   hours: [8, 17],
   slotMinutes: 15,
+  startDate: () => clinicDay(),
   days: 5,
   title: (ev) => `${short(ev.patient || nameOf(ctx.store.state, ev.patientId))} · ${ev.title}`,
   subtitle: (ev) => `${ev.status} · Chart: ${ev.chart}`,
@@ -115,12 +117,12 @@ export const intake = (ctx) => ({
 });
 
 // the four days before today, then today
-const dayLabels = () => [4, 3, 2, 1].map((n) => new Date(Date.now() - n * 864e5).toLocaleDateString('en-GB', { weekday: 'short' })).concat('Today');
+const dayLabels = () => [-4, -3, -2, -1].map((n) => new Date(workday(n)).toLocaleDateString('en-GB', { weekday: 'short' })).concat(clinicDay().toDateString() === new Date().toDateString() ? 'Today' : 'Mon');
 const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
 export const practice = (ctx) => ({
   kpis: (s) => {
-    const todays = s.claims.filter((c) => new Date(c.date).toDateString() === new Date().toDateString());
+    const todays = s.claims.filter((c) => new Date(c.date).toDateString() === clinicDay().toDateString());
     const billed = todays.filter((c) => ['Ready', 'Submitted', 'Paid'].includes(c.status)).reduce((a, c) => a + c.amount, 0);
     const open = s.encounters.filter((e) => e.status !== 'Signed' && new Date(e.start) < new Date());
     const missing = s.claims.filter((c) => c.status === 'Needs code').length;
@@ -133,7 +135,7 @@ export const practice = (ctx) => ({
     ];
   },
   charts: (s) => {
-    const todays = s.claims.filter((c) => new Date(c.date).toDateString() === new Date().toDateString() && ['Ready', 'Submitted', 'Paid'].includes(c.status)).reduce((a, c) => a + c.amount, 0);
+    const todays = s.claims.filter((c) => new Date(c.date).toDateString() === clinicDay().toDateString() && ['Ready', 'Submitted', 'Paid'].includes(c.status)).reduce((a, c) => a + c.amount, 0);
     const openBy = CLINICIANS.map((c) => ({ label: c.short, value: s.encounters.filter((e) => e.clinician === c.id && e.status !== 'Signed' && new Date(e.start) < new Date()).length }));
     const codeUse = {};
     s.claims.forEach((c) => c.codes.forEach((k) => { if (codeInfo(k)?.kind === 'Diagnosis') codeUse[k] = (codeUse[k] || 0) + 1; }));

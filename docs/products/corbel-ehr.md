@@ -8,11 +8,11 @@
 | AI | AI-enhanced: Code suggestions from chart text (scripted) |
 | Shell / composition | icon-rail / metrics-led |
 | Type style / radius / density | tabular-data / sm / compact |
-| Palette | primary `#2C5282`, secondary `#C05621`, background `#F5F6F7`, text `#1A2028` (light) |
+| Palette | primary `#8E2443`, secondary `#F0C3CC`, background `#F8F5F5`, text `#2A1A1E` (light) |
 | Brand mark | symbol+wordmark: "Corbel" + corbel |
 | Demo user | Dr. Samira Haddad, Physician (one-click) |
 | Personas | Physician, Front desk |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Small practices juggle a scheduling tool, a charting tool and a billing spreadsheet. Missed codes and unsigned charts cost them up to 8% of revenue.

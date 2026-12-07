@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Nightjar" + moon |
 | Demo user | Theo Marchetti, Listener (one-click) |
 | Personas | Listener |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Poor sleepers scroll their phones in bed because nothing else helps them switch off, and they lose another hour of sleep.

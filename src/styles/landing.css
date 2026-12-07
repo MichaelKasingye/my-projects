@@ -96,7 +96,14 @@
   .lp-map svg { display: block; width: 100%; height: auto; }
   /* story: chapters */
   body[data-comp="story"] .lp-hero h1 { max-width: 20ch; font-weight: 400; }
-  .lp-chapter-no { font-size: var(--fs-3xl); color: var(--brand-primary-ink); font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 1rem; display: block; }
+  @media (min-width: 1000px) { .lp-story-hero { grid-template-columns: 1fr 1fr; align-items: start; } }
+  /* editorial: the lead outcome set large beside the promise */
+  @media (min-width: 1000px) { .lp-editorial-hero { grid-template-columns: 1.15fr 0.85fr; align-items: end; } }
+  .lp-lead { border-left: 3px solid var(--brand-primary); padding: 0.5rem 0 0.5rem 1.75rem; }
+  .lp-lead-value { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; color: var(--brand-primary-ink); font-variant-numeric: tabular-nums; }
+  .lp-lead-label { margin-top: 0.75rem; font-size: var(--fs-lg); max-width: 26ch; }
+  .lp-lead-more { margin-top: 1.5rem; display: grid; gap: 0.6rem; font-size: var(--fs-sm); color: var(--brand-muted); }
+  .lp-lead-more b { color: var(--brand-text); margin-right: 0.35rem; }
   /* enterprise */
   .lp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0; border: 1px solid var(--brand-border); background: var(--brand-surface); margin-top: 2.5rem; }
   .lp-facts div { padding: 0.9rem 1rem; border-right: 1px solid var(--brand-border); font-size: var(--fs-sm); }

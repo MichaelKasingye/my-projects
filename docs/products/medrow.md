@@ -8,7 +8,7 @@
 | AI | Traditional |
 | Shell / composition | split-map / map-led |
 | Type style / radius / density | display-heavy / md / comfortable |
-| Palette | primary `#24479A`, secondary `#F2B134`, background `#F5F6F7`, text `#1A1E28` (light) |
+| Palette | primary `#7B3F78`, secondary `#E7B8D9`, background `#F7F5F7`, text `#241A23` (light) |
 | Brand mark | symbol+wordmark: "Medrow" + pin |
 | Demo user | Priya Raman, Patient (one-click) |
 | Personas | Patient |

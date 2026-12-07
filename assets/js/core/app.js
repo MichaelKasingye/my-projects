@@ -29,7 +29,7 @@ const MODULES = {
  * @typedef {{module?: string, options?: (ctx: object) => object, load?: () => Promise<{render: Function}>,
  *   note?: (ctx: object) => import('./utils.js').SafeHTML}} ViewDef   note: shown above the view (disclaimers, simulation labels)
  * @param {{slug: string, store: object, views: Record<string, ViewDef>, tourEvents?: Record<number, string|string[]>,
- *          personas?: string[], onPersona?: (p: string) => void}} config
+ *          personas?: string[], onPersona?: (p: string) => void, aside?: (el: HTMLElement, ctx: object) => void}} config
  */
 export async function bootApp(config) {
   const { slug, store } = config;
@@ -106,6 +106,10 @@ export async function bootApp(config) {
     tour,
     interest,
   };
+
+  // config.aside(el, ctx): product content for the mobile-frame side panel (desktop only), rendered once; it subscribes itself
+  const asideSlot = $('[data-aside-slot]');
+  if (asideSlot && config.aside) config.aside(asideSlot, ctx);
 
   async function render(route) {
     const def = config.views[route.view];

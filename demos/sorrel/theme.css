@@ -49,3 +49,12 @@ body[data-product="sorrel"] .sr-code { font-size: var(--fs-xl); letter-spacing: 
 body[data-product="sorrel"] .sr-fs { border: 0; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
 body[data-product="sorrel"] .sr-meds { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
 body[data-product="sorrel"] .sr-meds li { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.6rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); font-size: var(--fs-sm); }
+body[data-product="sorrel"] .sr-aside { display: grid; gap: 0.75rem; }
+body[data-product="sorrel"] .sr-aside-h { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-muted); margin-top: 0.5rem; }
+body[data-product="sorrel"] .sr-aside-ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+body[data-product="sorrel"] .sr-aside-ladder li { display: grid; gap: 0.1rem; padding: 0.55rem 0.75rem; font-size: var(--fs-sm); background: var(--brand-surface); border: 1px solid var(--brand-border); border-left: 4px solid var(--status-ok); border-radius: var(--brand-radius); }
+body[data-product="sorrel"] .sr-aside-ladder li span { color: var(--brand-muted); font-size: var(--fs-xs); }
+body[data-product="sorrel"] .sr-aside-ladder li[data-tone="info"] { border-left-color: var(--status-info); }
+body[data-product="sorrel"] .sr-aside-ladder li[data-tone="warn"] { border-left-color: var(--status-warn); }
+body[data-product="sorrel"] .sr-aside-ladder li[data-tone="danger"] { border-left-color: var(--status-danger); }
+body[data-product="sorrel"] .sr-aside-ladder li[data-current="true"] { border-width: 2px 2px 2px 6px; }

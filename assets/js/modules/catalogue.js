@@ -81,7 +81,7 @@ export function mount(el, o) {
         ${lines.map((l) => html`<tr><td>${o.title(l.item)}</td><td class="r num">${l.qty}</td><td class="r num">${money(o.price(l.item) * l.qty)}</td>
           <td class="r"><button type="button" class="btn btn-sm btn-quiet" data-remove="${l.id}" aria-label="Remove ${o.title(l.item)}">${icon('x', 'icon-sm')}</button></td></tr>`)}</tbody></table>
         <p class="flex justify-between" style="margin-top:1rem"><strong>Total</strong><strong class="num">${money(cartTotal())}</strong></p>
-        <p class="sim-label" style="margin-top:1rem">Simulated: no real transaction</p>`
+        <p class="sim-label" style="margin-top:1rem">Simulated — no real transaction</p>`
         : html`<div class="empty"><strong>Your ${(o.cart.name || 'bag').toLowerCase()} is empty</strong>Add something from the list.</div>`,
       actions: lines.length ? html`<button class="btn" type="button" data-close>Keep browsing</button><button class="btn btn-primary" type="button" data-checkout>${o.cart.checkoutLabel || 'Check out (simulated)'}</button>` : null,
       onMount: (dlg) => {

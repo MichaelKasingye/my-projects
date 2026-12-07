@@ -32,6 +32,24 @@ export default async function heroWorkflow(t) {
   await t.click('[data-answer="Yes"]'); // sudden onset
   await t.expectText('[data-level]', 'Emergency');
 
+  // a rash that stays visible under a glass is an emergency
+  await t.go('#/assess');
+  await t.click('[data-symptom="rash"]');
+  await t.click('[data-answer="1–3 days"]');
+  await t.click('[data-answer="Yes"]'); // fever
+  await t.click('[data-answer="Yes"]'); // glass test
+  await t.expectText('[data-level]', 'Emergency');
+
+  // severe stomach pain is never "within 2 days"
+  await t.go('#/assess');
+  await t.click('[data-symptom="stomach"]');
+  await t.click('[data-answer="Less than 24 hours"]');
+  await t.click('[data-answer="No"]'); // fever
+  await t.click('[data-answer="No"]'); // sudden or bleeding
+  await t.click('[data-answer="No"]'); // fluids
+  await t.click('[data-answer="9"]');
+  await t.expectText('[data-level]', 'See a GP today');
+
   // profile validation
   await t.go('#/profile');
   await t.fill('#sr-age', '12');

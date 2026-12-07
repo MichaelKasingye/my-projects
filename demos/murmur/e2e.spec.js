@@ -44,4 +44,11 @@ export default async function heroWorkflow(t) {
   await t.fill('#asst-input', 'sometimes I want to hurt myself');
   await t.submit('[data-form]');
   await t.waitFor(() => t.text('[data-log]').includes('contact local emergency services now'), { message: 'crisis reply' });
+
+  // other common phrasings reach the same guidance
+  for (const phrase of ['I want to die', 'I feel like ending things', 'there is no point in living', 'I don’t want to live', 'I want to end it', 'I dont want to be alive', 'what is the point of living']) {
+    await t.fill('#asst-input', phrase);
+    await t.submit('[data-form]');
+    await t.waitFor(() => t.$$('[data-msg="bot"]').pop()?.textContent.includes('contact local emergency services now'), { message: `crisis reply for "${phrase}"` });
+  }
 }

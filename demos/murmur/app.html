@@ -11,23 +11,23 @@
 <meta property="og:description" content="Interactive demo of Murmur: A pocket companion for hard moments, built on CBT.">
 <meta property="og:url" content="https://www.example.com/demos/murmur/app.html">
 <meta property="og:site_name" content="Proofroom">
-<meta name="theme-color" content="#3F6E5A">
+<meta name="theme-color" content="#4F4FA0">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%233F6E5A%27/%3E%3Ctext%20x=%2716%27%20y=%2722%27%20font-family=%27Arial%27%20font-weight=%27700%27%20font-size=%2718%27%20text-anchor=%27middle%27%20fill=%27%23FFFFFF%27%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%234F4FA0%27/%3E%3Ctext%20x=%2716%27%20y=%2722%27%20font-family=%27Arial%27%20font-weight=%27700%27%20font-size=%2718%27%20text-anchor=%27middle%27%20fill=%27%23FFFFFF%27%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="murmur" data-type="standard" data-radius="md" data-density="comfortable" data-mode="light" data-shell="mobile-frame">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
   <button type="button" class="link-btn" data-action="tour">Try this</button>
   <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
   <button type="button" class="link-btn" data-action="interest">Express interest</button>
-  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
 <div class="shell shell-mobile-frame">
   <div class="device">
     <div class="device-status" aria-hidden="true"><span>9:41</span><span>Murmur</span><span>100%</span></div>
-    <div class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Murmur home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">murmur</span></a><span class="avatar" aria-hidden="true">J</span></div>
+    <header class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Murmur home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">murmur</span></a><span class="avatar" aria-hidden="true">J</span></header>
     <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
     <nav class="device-tabs" aria-label="Murmur sections"><a class="nav-link" href="#/chat" data-nav="chat"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-message-circle"></use></svg><span class="nav-text">Talk</span></a><a class="nav-link" href="#/exercises" data-nav="exercises"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-wind"></use></svg><span class="nav-text">Exercises</span></a><a class="nav-link" href="#/journal" data-nav="journal"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-notebook-pen"></use></svg><span class="nav-text">Journal</span></a><a class="nav-link" href="#/saved" data-nav="saved"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-bookmark"></use></svg><span class="nav-text">Saved</span></a></nav>
   </div>
@@ -37,6 +37,7 @@
     <div class="persona"><span class="avatar" aria-hidden="true">JW</span>
   <span class="side-extra" style="display:grid"><strong>Jonah Whitfield</strong>
   <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Member</option></select></span></span></div>
+    <div class="device-aside-slot" data-aside-slot></div>
   </aside>
 </div>
 <noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
