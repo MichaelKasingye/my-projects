@@ -71,7 +71,7 @@ export function seed() {
       { id: 'CLM-70290', account: 'ACC-1004', policy: 'MAR-7741', type: 'Customer vessel damaged on slipway', lossDate: day(-61), reported: day(-60), reserve: 8000, paid: 21800, status: 'Open', adjuster: 'Tomás Ruiz' },
       { id: 'CLM-70188', account: 'ACC-1002', policy: 'BOP-11820', type: 'Water leak, treatment room', lossDate: day(-30), reported: day(-29), reserve: 0, paid: 3900, status: 'Closed', adjuster: 'Tomás Ruiz' },
       { id: 'CLM-70355', account: 'ACC-1006', policy: 'GL-41230', type: 'Visitor slipped on site', lossDate: day(-4), reported: day(-3), reserve: 6000, paid: 0, status: 'Open', adjuster: 'Priya Raman' },
-      { id: 'CLM-70201', account: 'ACC-1005', policy: 'BOP-11904', type: 'Oven fire, smoke damage', lossDate: day(-25), reported: day(-24), reserve: 9000, paid: 0, status: 'Open', adjuster: 'Tomás Ruiz' },
+      { id: 'CLM-70201', account: 'ACC-1005', policy: 'BOP-11904', type: 'Oven fire, smoke damage', lossDate: day(-8), reported: day(-7), reserve: 9000, paid: 0, status: 'Open', adjuster: 'Tomás Ruiz' },
     ],
     __seq: 400,
   };

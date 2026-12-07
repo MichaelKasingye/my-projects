@@ -78,7 +78,6 @@ export const farmers = (ctx) => ({
   columns: [
     { key: 'name', label: 'Farmer', render: (r) => html`<div><strong>${r.name}</strong><br><span class="t-xs muted num">${r.id}</span></div>` },
     { key: 'area', label: 'Area', render: (r) => area(r.area).name, sortValue: (r) => area(r.area).name },
-    { key: 'acres', label: 'Acres', align: 'r', render: (r) => html`<span class="num">${r.acres}</span>` },
     { key: 'payout', label: 'Payout', align: 'r', render: (r) => (r.payout ? html`<div class="num">${kes(r.payout)}<br><span class="t-xs">${r.payoutStatus}</span></div>` : '—'), sortValue: (r) => r.payout },
   ],
   filters: [{ key: 'area', label: 'Area', options: AREAS.map((a) => a.id), optionLabel: (v) => area(v).name }, { key: 'payoutStatus', label: 'Payout' }],
@@ -89,15 +88,14 @@ export const farmers = (ctx) => ({
       { key: 'id', label: 'Policy' },
       { key: 'phone', label: 'Mobile money' },
       { key: 'area', label: 'Area', render: (r) => `${area(r.area).name}, ${area(r.area).crop.toLowerCase()}` },
-      { key: 'acres', label: 'Acres', render: (r) => String(r.acres) },
       { key: 'enrolled', label: 'Enrolled', format: 'date' },
-      { key: 'cover', label: 'Cover', render: () => `${kes(SUM_INSURED)} sum insured, ${kes(PREMIUM)} premium` },
+      { key: 'cover', label: 'Cover', render: () => `${kes(SUM_INSURED)} sum insured per farmer, ${kes(PREMIUM)} premium` },
       { key: 'payout', label: 'Payout', render: (r) => (r.payout ? `${kes(r.payout)}, ${r.payoutStatus.toLowerCase()}` : 'None so far') },
     ],
     extra: (r, c) => {
       const s = c.store.state; const a = area(r.area); const mm = cum(s, a.id); const p = payoutPct(a, mm);
       return html`<div class="panel"><div class="panel-body"><p class="label">How ${r.name.split(' ')[0]}'s cover works</p>
-        <p class="t-sm">If ${a.name} gets less than ${a.trigger} mm by day ${WINDOW}, the cover pays part of ${kes(SUM_INSURED)}, rising to all of it at ${a.exit} mm. ${a.name} has had ${Math.round(mm)} mm by day ${Math.min(s.day, WINDOW)}${p > 0 ? `: ${Math.round(p * 100)}%, ${kes(SUM_INSURED * p)}` : ', above the trigger'}.</p>
+        <p class="t-sm">If ${a.name} gets less than ${a.trigger} mm by day ${WINDOW}, the cover pays part of ${kes(SUM_INSURED)}, rising to all of it at ${a.exit} mm. Payouts under 10% are not made. ${a.name} has had ${Math.round(mm)} mm by day ${Math.min(s.day, WINDOW)}${p > 0 ? `: ${Math.round(p * 100)}%, ${kes(SUM_INSURED * p)}` : ', above the trigger'}.</p>
         <p class="t-xs muted" style="margin-top:.4rem">Paid to the number on the policy. There is no claim to file.</p></div></div>`;
     },
   },

@@ -80,7 +80,7 @@ export function render(el, ctx) {
     setHTML(el, html`<div class="kl-wrap">
       <div class="kl-phone" data-phone>
         <div class="kl-screen" data-screen aria-live="polite">
-          ${screen === 'idle' ? html`<p class="kl-carrier">Safari-Net · 14:05</p>
+          ${screen === 'idle' ? html`<p class="kl-carrier">Mtandao · 9:41</p>
               <label class="sr-only" for="kl-dial">Number to dial</label>
               <input class="kl-dial num" id="kl-dial" inputmode="tel" autocomplete="off" maxlength="16" value="${dial}" placeholder="Dial ${SHORT_CODE}">
               ${note ? html`<p class="kl-note" data-note>${note}</p>` : ''}`
@@ -94,7 +94,7 @@ export function render(el, ctx) {
           : screen === 'end' ? html`<span></span><button type="button" class="kl-softkey" data-ok>OK</button>`
           : html`<button type="button" class="kl-softkey" data-clear ${dial ? '' : html`disabled`}>Clear</button><button type="button" class="kl-softkey kl-call" data-call aria-label="Call">${icon('phone', 'icon-sm')} Call</button>`}
         </div>
-        <div class="kl-keypad" role="group" aria-label="Keypad">${KEYS.map((k) => html`<button type="button" class="kl-key" data-key="${k}" aria-label="${k}"><span class="kl-k">${k}</span><span class="kl-sub" aria-hidden="true">${SUB[k] || ''}</span></button>`)}</div>
+        <div class="kl-keypad" role="group" aria-label="Keypad">${KEYS.map((k) => html`<button type="button" class="kl-key" data-key="${k}" aria-label="${{ '*': 'Star', '#': 'Hash' }[k] || k}"><span class="kl-k">${k}</span><span class="kl-sub" aria-hidden="true">${SUB[k] || ''}</span></button>`)}</div>
       </div>
       <div class="kl-under">
         <p class="t-sm">Dial <strong class="num">${SHORT_CODE}</strong> and reply with the number of an option. Demo PIN <strong class="num">${PIN}</strong>.</p>

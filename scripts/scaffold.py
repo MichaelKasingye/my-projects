@@ -29,6 +29,14 @@ GEN = 'data-generated="scaffold"'
 e = lambda s: H.escape(str(s), quote=True)  # noqa: E731
 
 
+
+def soft_lower(t):
+    """Lower-case the first word unless it is an acronym or a name with inner capitals (SIU teams, MGAs, P&C carriers)."""
+    w = t.split(' ', 1)[0]
+    if len(w) > 1 and (w[1].isupper() or not w[1].isalpha()):
+        return t
+    return t[:1].lower() + t[1:]
+
 def icon(name, cls=''):
     return f'<svg class="icon {cls}" aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-{e(name)}"></use></svg>'
 
@@ -181,7 +189,7 @@ def section(p, key):
         return f'''<section class="lp-section" id="problem" aria-labelledby="problem-h"><div class="lp-wrap">
   <h2 class="lp-kicker" id="problem-h">The problem</h2>
   <div><p class="lp-statement">{e(st['problem'])}</p>
-  <p class="muted t-sm" style="margin-top:1rem">Who feels it: {e(', '.join(p['targetCustomers']).lower())}.</p></div></div></section>'''
+  <p class="muted t-sm" style="margin-top:1rem">Who feels it: {e(', '.join(soft_lower(t) for t in p['targetCustomers']))}.</p></div></div></section>'''
     if key == 'solution':
         ai = ''
         if p['aiFeatures']:
@@ -195,7 +203,7 @@ def section(p, key):
         items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in shown)
         return f'''<section class="lp-section" id="outcomes" aria-labelledby="outcomes-h"><div class="lp-wrap">
   <h2 class="lp-kicker" id="outcomes-h">What changes</h2>
-  <div><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures, based on the prototype's fictional data.</p></div></div></section>'''
+  <div><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative figures for a fictional customer.</p></div></div></section>'''
     if key == 'preview':
         return f'''<section class="lp-section" id="preview" aria-labelledby="preview-h"><div class="lp-wrap">
   <h2 class="lp-kicker" id="preview-h">Inside the product</h2>
@@ -230,7 +238,7 @@ def lead_outcome(p):
     o = p['story']['outcomes'][0]
     rest = ''.join(f'<li><b>{e(x["value"])}</b> {e(x["label"])}</li>' for x in p['story']['outcomes'][1:3])
     return (f'<figure class="lp-lead"><p class="lp-lead-value">{e(o["value"])}</p><figcaption><p class="lp-lead-label">{e(o["label"])}</p>'
-            f'<ul class="lp-lead-more">{rest}</ul><p class="lp-note">Illustrative demo figures, based on the prototype\'s fictional data.</p></figcaption></figure>')
+            f'<ul class="lp-lead-more">{rest}</ul><p class="lp-note">Illustrative figures for a fictional customer.</p></figcaption></figure>')
 
 
 def hero(p):
@@ -245,11 +253,14 @@ def hero(p):
     if comp == 'split-hero':
         return f'<header class="lp-hero"><div class="lp-wrap lp-split"><div>{copy}</div><div>{preview_frame(p)}</div></div></header>'
     if comp == 'product-shot':
-        return f'<header class="lp-hero"><div class="lp-wrap">{copy}<div class="lp-shot">{preview_frame(p)}</div></div></header>'
+        steps = ''.join(f'<li>{e(t["step"])}</li>' for t in p['demoTour'])
+        tour = (f'<aside class="lp-tour" aria-labelledby="lp-tour-h"><h2 class="label" id="lp-tour-h">{"Try in the demo" if is_complete(p) else "What the demo will do"}</h2>'
+                f'<ol>{steps}</ol></aside>')
+        return f'<header class="lp-hero"><div class="lp-wrap"><div class="lp-split lp-shot-top"><div>{copy}</div>{tour}</div><div class="lp-shot">{preview_frame(p)}</div></div></header>'
     if comp == 'metrics-led':
         items = ''.join(f'<div class="lp-outcome"><b>{e(o["value"])}</b><span>{e(o["label"])}</span></div>' for o in p['story']['outcomes'])
         return (f'<header class="lp-hero"><div class="lp-wrap lp-metrics-hero"><div>{copy}</div>'
-                f'<div id="outcomes"><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative demo figures, based on the prototype\'s fictional data.</p></div></div></header>')
+                f'<div id="outcomes"><div class="lp-outcomes">{items}</div><p class="lp-note">Illustrative figures for a fictional customer.</p></div></div></header>')
     if comp == 'map-led':
         return f'<header class="lp-hero"><div class="lp-wrap lp-split"><div>{copy}</div><div>{domain_map(p)}</div></div></header>'
     if comp == 'story':
@@ -261,6 +272,8 @@ def hero(p):
                  f'<div><span class="label">Built for</span><br>{e(p["targetCustomers"][0])}</div>'
                  f'<div><span class="label">Modules</span><br>{len(p["app"]["views"])} working views</div>'
                  f'<div><span class="label">Demo</span><br>{len(p["demoTour"])}-step guided tour</div></div>')
+        if is_complete(p):
+            return f'<header class="lp-hero"><div class="lp-wrap"><div class="lp-split lp-enterprise-hero"><div>{copy}</div><div>{preview_frame(p)}</div></div>{facts}</div></header>'
         return f'<header class="lp-hero"><div class="lp-wrap">{copy}{facts}</div></header>'
     if comp == 'consumer-app':
         return f'<header class="lp-hero"><div class="lp-wrap lp-app-hero">{copy}</div><div class="lp-stage"><div class="lp-wrap">{preview_frame(p)}</div></div></header>'
@@ -276,7 +289,7 @@ def landing(p):
         sections = [s for s in sections if s != 'preview']
     if comp == 'metrics-led':
         sections = [s for s in sections if s != 'outcomes']
-    if comp == 'story' and is_complete(p):
+    if comp in ('story', 'enterprise') and is_complete(p):
         sections = [s for s in sections if s != 'preview']  # the story hero already shows the screenshot
     nav_links = '<a href="#problem">The problem</a><a href="#solution">How we solve it</a>' + ('<a href="#features">Features</a>' if 'features' in sections else '')
     login = (f'<a class="btn btn-sm" href="login.html">Log in</a><a class="btn btn-sm btn-primary" href="login.html">Launch demo</a>' if is_complete(p)
@@ -335,7 +348,7 @@ def login(p):
         <span class="field-error" id="login-passcode-err"></span></div>
       <button class="btn" type="submit">Sign in</button>
     </form>
-    <p class="t-xs muted">You will enter as {e(u['name'])}, {e(u['role'].lower())}. <a href="./">Back to {e(p['name'])}</a></p>
+    <p class="t-xs muted">You will enter as {e(u['name'])}, {e(soft_lower(u['role']))}. <a href="./">Back to {e(p['name'])}</a></p>
   </div></div>'''
     return f'''{head(p, title, f"Demo access for {p['name']}: {p['tagline']}", 'login.html', robots=False)}
 <body {body_attrs(p)}>

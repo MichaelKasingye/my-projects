@@ -2834,7 +2834,7 @@
         },
         {
           "label": "Retention",
-          "value": "94% vs 87%"
+          "value": "85% vs 78%"
         }
       ]
     },
@@ -3262,11 +3262,11 @@
         },
         {
           "label": "Ring cases opened",
-          "value": "6 this month"
+          "value": "4 this month"
         },
         {
           "label": "Leakage prevented",
-          "value": "$1.9 M quarter"
+          "value": "$1.7 M quarter"
         }
       ]
     },

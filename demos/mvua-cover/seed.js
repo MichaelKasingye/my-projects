@@ -10,7 +10,7 @@ export const PREMIUM = 420; // KES per farmer per season, after the subsidy
 /** trigger: payout starts when cumulative rain at day 60 is below it; exit: full payout at or below it. mean: mm a day. */
 export const AREAS = [
   { id: 'KTE', name: 'Kitui East', crop: 'Sorghum', farmers: 4812, trigger: 140, exit: 60, mean: 2.2, dry: true, x: 230, y: 150 },
-  { id: 'MKS', name: 'Makueni South', crop: 'Maize', farmers: 3964, trigger: 150, exit: 70, mean: 1.45, x: 150, y: 210 },
+  { id: 'MKS', name: 'Kibwezi West', crop: 'Maize', farmers: 3964, trigger: 150, exit: 70, mean: 1.45, x: 150, y: 210 },
   { id: 'MWN', name: 'Mwingi North', crop: 'Sorghum', farmers: 2718, trigger: 130, exit: 55, mean: 3.1, x: 245, y: 70 },
   { id: 'THK', name: 'Tharaka', crop: 'Sorghum', farmers: 2205, trigger: 130, exit: 55, mean: 3.4, x: 180, y: 30 },
   { id: 'LKW', name: 'Laikipia West', crop: 'Maize', farmers: 3390, trigger: 160, exit: 75, mean: 3.6, x: 40, y: 60 },
@@ -38,7 +38,8 @@ export function seed() {
   AREAS.forEach((a, ai) => {
     for (let i = 0; i < 7; i += 1) {
       n += r.int(3, 40);
-      farmers.push({ id: `MC-${n}`, name: `${FIRST[(ai * 7 + i * 5) % FIRST.length]} ${LAST[(ai * 3 + i * 4) % LAST.length]}`, area: a.id, phone: `07${r.int(10, 99)} ${r.int(100, 999)} ${r.int(100, 999)}`, acres: [0.5, 1, 1, 1, 1.5, 2][r.int(0, 5)], enrolled: day(-r.int(48, 75)), payout: 0, payoutStatus: 'None' });
+      r.int(0, 5); // a draw kept so the seeded names and dates stay as they were
+      farmers.push({ id: `MC-${n}`, name: `${FIRST[(ai * 7 + i * 5) % FIRST.length]} ${LAST[(ai * 3 + i * 4) % LAST.length]}`, area: a.id, phone: `07${r.int(10, 99)} ${r.int(100, 999)} ${r.int(100, 999)}`, enrolled: day(-r.int(48, 75)), payout: 0, payoutStatus: 'None' });
     }
   });
   return {

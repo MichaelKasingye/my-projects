@@ -86,6 +86,12 @@
   /* product-shot */
   body[data-comp="product-shot"] .lp-hero { padding-bottom: 0; }
   body[data-comp="product-shot"] .lp-shot { margin-top: 3rem; margin-bottom: -1px; }
+  @media (min-width: 1000px) { .lp-shot-top { grid-template-columns: 1.3fr 0.7fr; align-items: end; } }
+  .lp-tour { border-left: 3px solid var(--brand-primary); padding: 0.25rem 0 0.25rem 1.25rem; }
+  .lp-tour ol { margin: 0.75rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; font-size: var(--fs-lg); line-height: 1.35; }
+  .lp-tour li::marker { color: var(--brand-primary-ink); font-weight: 700; }
+  @media (min-width: 1000px) { .lp-enterprise-hero { grid-template-columns: 0.85fr 1.15fr; } }
+  .lp-enterprise-hero + .lp-facts { margin-top: 3rem; }
   body[data-comp="product-shot"] .lp-shot .lp-frame { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   /* metrics-led */
   .lp-metrics-hero { display: grid; gap: 2.5rem; }

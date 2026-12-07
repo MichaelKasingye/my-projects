@@ -17,7 +17,7 @@ export const alerts = (ctx) => ({
   columns: [
     { key: 'id', label: 'Claim', render: (r) => html`<span class="num">${r.id}</span>` },
     { key: 'score', label: 'Score', render: (r) => html`<span class="cr-scorebar" data-band="${r.score >= 80 ? 'high' : r.score >= 60 ? 'mid' : 'low'}"><span class="num">${r.score}</span><span class="meter"><span style="width:${r.score}%"></span></span></span>`, sortValue: (r) => r.score },
-    { key: 'claimant', label: 'Claim', render: (r) => html`<strong>${r.claimant}</strong><br><span class="t-xs muted">${r.type}</span>` },
+    { key: 'claimant', label: 'Claimant', render: (r) => html`<strong>${r.claimant}</strong><br><span class="t-xs muted">${r.type}</span>` },
     { key: 'reason', label: 'Top reason', render: (r) => r.reasons[0].text, sortable: false },
     { key: 'amount', label: 'Claimed', align: 'r', format: 'money' },
     { key: 'status', label: 'Status' },
@@ -38,7 +38,8 @@ export const alerts = (ctx) => ({
     extra: (r) => {
       const s = ctx.store.state;
       return html`<h3 class="h4" style="margin-bottom:.4rem">Why it scored ${r.score}</h3>
-        <ol class="cr-reasons" data-reasons>${r.reasons.map((x) => html`<li><span>${x.text}</span><span class="num">+${x.weight}</span></li>`)}</ol>
+        <ol class="cr-reasons" data-reasons>${r.reasons.map((x) => html`<li><span>${x.text}</span><span class="num">+${x.weight}</span></li>`)}
+          ${r.score - r.reasons.reduce((a, x) => a + x.weight, 0) > 0 ? html`<li class="cr-base"><span>Base score and smaller signals</span><span class="num">+${r.score - r.reasons.reduce((a, x) => a + x.weight, 0)}</span></li>` : ''}</ol>
         <p class="sim-label" style="margin-top:.4rem">Risk score and reasons are simulated</p>
         <h3 class="h4" style="margin:1rem 0 .4rem">Linked entities</h3>
         <ul class="cr-links">${r.links.map((id) => html`<li><a href="#/graph/${id}">${KINDS[entity(id).kind]}: ${entity(id).label}</a><span class="t-xs muted">${claimsFor(s, id).length} claims</span></li>`)}</ul>`;
@@ -83,8 +84,8 @@ export const impact = (ctx) => ({
     ];
   },
   charts: (s) => {
-    const bands = [['40–59', 40, 59], ['60–79', 60, 79], ['80–100', 80, 100]].map(([label, lo, hi]) => ({ label, value: s.alerts.filter((x) => x.score >= lo && x.score <= hi).length }));
-    const stages = STAGES.map((st) => ({ label: st.replace('Closed – ', ''), value: s.cases.filter((c) => c.stage === st).length }));
+    const bands = [['40–59', 40, 59], ['60–79', 60, 79], ['80–100', 80, 100]].map(([label, lo, hi]) => ({ label, value: s.alerts.filter((x) => x.score >= lo && x.score <= hi && ['New', 'Review'].includes(x.status)).length }));
+    const stages = STAGES.map((st) => ({ label: st.replace('Closed – c', 'C'), value: s.cases.filter((c) => c.stage === st).length }));
     return [
       { title: 'Alerts by score band', note: 'current queue', svg: barChart({ values: bands, title: `Alerts by score band: ${bands.map((b) => `${b.label} ${b.value}`).join('; ')}`, width: 380, height: 200 }) },
       { title: 'Cases by stage', note: 'all cases', svg: hBarChart({ values: stages, title: `Cases by stage: ${stages.map((b) => `${b.label} ${b.value}`).join('; ')}`, labelWidth: 100, width: 380 }) },

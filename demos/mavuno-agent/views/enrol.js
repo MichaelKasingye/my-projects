@@ -26,7 +26,7 @@ export function render(el, ctx) {
     if (step === 0) {
       return html`${field('ma-name', 'Full name', html`<input class="input" id="ma-name" autocomplete="off" maxlength="60" value="${val('name')}" aria-describedby="ma-name-err">`)}
         ${field('ma-phone', 'Mobile money number', html`<input class="input num" id="ma-phone" inputmode="tel" maxlength="12" value="${val('phone')}" aria-describedby="ma-phone-hint ma-phone-err">`, 'Repayments are requested on this number')}
-        ${field('ma-nid', 'National ID number', html`<input class="input num" id="ma-nid" inputmode="numeric" maxlength="8" value="${val('nationalId')}" aria-describedby="ma-nid-err">`)}
+        <div class="field"><label class="check"><input type="checkbox" id="ma-idseen" ${x.idSeen ? html`checked` : ''} aria-describedby="ma-idseen-err"> I have seen the farmer's ID card</label><span class="field-hint">Do not write the number down</span><span class="field-error" id="ma-idseen-err"></span></div>
         ${field('ma-village', 'Village', html`<select class="select" id="ma-village">${VILLAGES.map((v) => html`<option ${v === x.village ? html`selected` : ''}>${v}</option>`)}</select>`)}
         ${field('ma-group', 'Farmer group', html`<select class="select" id="ma-group">${GROUPS.map((v) => html`<option ${v === x.group ? html`selected` : ''}>${v}</option>`)}</select>`)}`;
     }
@@ -87,12 +87,12 @@ export function render(el, ctx) {
     if (step === 0) {
       const name = $('#ma-name', el).value.trim();
       const phone = $('#ma-phone', el).value.trim();
-      const nid = $('#ma-nid', el).value.trim();
+      const idSeen = $('#ma-idseen', el).checked;
       const ok = [err('ma-name', name.split(/\s+/).length >= 2 ? '' : 'Enter first and last name.'),
         err('ma-phone', PHONE.test(phone) ? '' : 'Enter a 10-digit number starting 07 or 01.'),
-        err('ma-nid', /^\d{7,8}$/.test(nid) ? '' : 'National ID is 7 or 8 digits.')].every(Boolean);
+        err('ma-idseen', idSeen ? '' : 'Check the farmer\u2019s ID card before enrolling.')].every(Boolean);
       if (!ok) { $('.field-error:not(:empty)', el)?.previousElementSibling?.focus?.(); return; }
-      store.dispatch('draft:save', { name, phone, nationalId: nid, village: $('#ma-village', el).value, group: $('#ma-group', el).value, step: 1 });
+      store.dispatch('draft:save', { name, phone, idSeen, village: $('#ma-village', el).value, group: $('#ma-group', el).value, step: 1 });
     } else if (step === 1) {
       const acres = Number($('#ma-acres', el).value);
       const bags = Number($('#ma-bags', el).value);

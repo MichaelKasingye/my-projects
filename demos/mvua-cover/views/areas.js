@@ -31,7 +31,7 @@ export function render(el, ctx) {
             <span class="chip" data-tone="${TONE[st]}">${st}</span>
           </div>`;
         })}
-        <figcaption id="mc-g-cap" class="mc-legend"><span><i class="mc-k-trig"></i>Trigger: payout starts below it</span><span><i class="mc-k-exit"></i>Exit: full payout at or below it</span><span>Gauges top out at ${TOP} mm</span></figcaption>
+        <figcaption id="mc-g-cap" class="mc-legend"><span><i class="mc-k-trig"></i>Trigger: payout starts below it</span><span><i class="mc-k-exit"></i>Exit: full payout at or below it</span><span>Payouts under 10% are not made</span><span>Gauges top out at ${TOP} mm</span></figcaption>
       </figure>
       <div class="table-wrap"><table class="table cards" data-area-table><caption class="sr-only">Areas this season</caption>
         <thead><tr><th scope="col">Area</th><th scope="col">Crop</th><th scope="col" class="r">Farmers</th><th scope="col" class="r">Rain so far</th><th scope="col" class="r">Trigger / exit</th><th scope="col" class="r">${s.day >= WINDOW ? 'Payout' : 'Payout if closed today'}</th></tr></thead>

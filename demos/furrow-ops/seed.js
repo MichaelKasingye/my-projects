@@ -16,13 +16,12 @@ export const OPS = {
   Drilling: { kinds: ['Tractor'], rate: 'kg/ha' },
   Fertiliser: { kinds: ['Tractor'], rate: 'kg/ha' },
   Tillage: { kinds: ['Tractor'], rate: '' },
-  Harvest: { kinds: ['Combine'], rate: '' },
 };
 
 /** Spray products with their label rate range (l/ha) and the crops they are approved on. */
 export const PRODUCTS = [
   { id: 'fungicide', name: 'Verdant 250 fungicide', min: 0.5, max: 1.0, crops: ['Winter wheat', 'Spring barley'] },
-  { id: 'herbicide', name: 'Clearfield 40 herbicide', min: 1.5, max: 3.0, crops: ['Winter wheat', 'Winter beans', 'Oilseed rape'] },
+  { id: 'herbicide', name: 'Kestrel 40 herbicide', min: 1.5, max: 3.0, crops: ['Winter wheat', 'Winter beans', 'Oilseed rape'] },
   { id: 'aphicide', name: 'Shieldline aphicide', min: 0.2, max: 0.3, crops: ['Oilseed rape', 'Winter beans'] },
 ];
 
@@ -32,17 +31,17 @@ export function seed() {
   return {
     machines: [
       { id: 'TR-11', kind: 'Tractor', model: '180 hp tractor + 6 m drill', fuel: 64, hours: 4812, state: 'Working', operator: 'Owen Rees' },
-      { id: 'CB-02', kind: 'Combine', model: '9 m combine', fuel: 48, hours: 2230, state: 'Working', operator: 'Dewi Pugh' },
+      { id: 'TR-14', kind: 'Tractor', model: '150 hp tractor + 24 m spreader', fuel: 48, hours: 2230, state: 'Working', operator: 'Dewi Pugh' },
       { id: 'SP-04', kind: 'Sprayer', model: '36 m self-propelled sprayer', fuel: 81, hours: 1590, state: 'Idle', operator: '' },
       { id: 'TR-07', kind: 'Tractor', model: '240 hp tractor', fuel: 14, hours: 6633, state: 'Idle', operator: '' },
       { id: 'SP-09', kind: 'Sprayer', model: '24 m trailed sprayer', fuel: 0, hours: 3104, state: 'Workshop', operator: '', note: 'Boom section valve replaced; back Thursday' },
     ],
     jobs: [
       { id: 'JB-301', field: 'mill', op: 'Drilling', machine: 'TR-11', operator: 'Owen Rees', product: 'Spring barley seed', rate: 160, startedAt: minutesAgo(1), duration: 900, status: 'In progress' },
-      { id: 'JB-302', field: 'brook', op: 'Harvest', machine: 'CB-02', operator: 'Dewi Pugh', product: '', rate: 0, startedAt: minutesAgo(2), duration: 1200, status: 'In progress' },
+      { id: 'JB-302', field: 'brook', op: 'Fertiliser', machine: 'TR-14', operator: 'Dewi Pugh', product: 'Ammonium nitrate', rate: 150, startedAt: minutesAgo(2), duration: 1200, status: 'In progress' },
     ],
     log: [
-      { id: 'OP-1180', date: day(-1, 15), field: 'top', op: 'Spraying', machine: 'SP-04', operator: 'Siân Morgan', product: 'Clearfield 40 herbicide', rate: 2.0, area: 26.4, overlap: 2.8, minutes: 96 },
+      { id: 'OP-1180', date: day(-1, 15), field: 'top', op: 'Spraying', machine: 'SP-04', operator: 'Siân Morgan', product: 'Kestrel 40 herbicide', rate: 2.0, area: 26.4, overlap: 2.8, minutes: 96 },
       { id: 'OP-1179', date: day(-1, 9), field: 'long-acre', op: 'Fertiliser', machine: 'TR-07', operator: 'Martha Lloyd', product: 'Ammonium nitrate', rate: 180, area: 42.0, overlap: 4.1, minutes: 142 },
       { id: 'OP-1176', date: day(-2, 14), field: 'church', op: 'Tillage', machine: 'TR-07', operator: 'Owen Rees', product: '', rate: 0, area: 12.1, overlap: 6.0, minutes: 71 },
       { id: 'OP-1172', date: day(-3, 10), field: 'brook', op: 'Spraying', machine: 'SP-09', operator: 'Siân Morgan', product: 'Shieldline aphicide', rate: 0.25, area: 31.2, overlap: 3.4, minutes: 118 },

@@ -42,11 +42,11 @@ export function decide(f, policy) {
   if (!f.police) {
     return { status: 'Waiting on you', payout: 0, reasons: ['Theft claims need a police report number. Add it and the claim is decided straight away.'] };
   }
-  const covered = Math.min(f.value, left);
-  const payout = Math.max(0, covered - cov.deductible);
+  // deductible first, then the limit left this year
+  const payout = Math.max(0, Math.min(f.value - cov.deductible, left));
   reasons.push(`Covered under Bicycle rider: stolen while locked ${f.where === 'Locked outside home' ? 'outside your home' : 'in a public place'}.`);
-  if (f.value > left) reasons.push(`Claimed ${money(f.value)}; the rider pays up to ${money(left)} this year.`);
-  reasons.push(`Minus the ${money(cov.deductible)} deductible.`);
+  reasons.push(`Claimed ${money(f.value)}, minus the ${money(cov.deductible)} deductible.`);
+  if (f.value - cov.deductible > left) reasons.push(`The rider pays up to ${money(left)} more this year.`);
   return { status: 'Paid', payout, reasons };
 }
 const money = (v) => `$${Number(v).toLocaleString('en-US')}`;
@@ -77,7 +77,7 @@ export const store = createStore({
       const id = api.nextId('CLM');
       s.claims.unshift({ id, type: 'Bicycle theft', item: f.bike, coverage: 'bike', reported: new Date().toISOString(), stolenOn: f.when, where: f.where, police: f.police,
         status: d.status, claimed: f.value, payout: d.payout, decision: d.reasons.join(' '), handledBy: d.status === 'Paid' ? 'Instant review' : 'Claims team' });
-      if (d.status === 'Paid') s.policy.used.bike += d.payout + coverage('bike').deductible;
+      if (d.status === 'Paid') s.policy.used.bike += d.payout;
       s.claimFlow = { ...f, filed: id };
       s.lastClaim = id;
       return { log: `Claim ${id}: ${d.status}${d.payout ? `, $${d.payout} paid to account ending ${ACCOUNT}` : ''}`, event: d.status === 'Paid' ? 'claim:settled' : 'claim:filed' };

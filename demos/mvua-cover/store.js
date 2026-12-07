@@ -13,7 +13,8 @@ export const cum = (s, id, d = s.day) => s.rain[id].slice(0, Math.min(d, WINDOW)
 /** Cumulative series day by day up to the clock. */
 export const series = (s, id) => { let t = 0; return s.rain[id].slice(0, s.day).map((x, i) => (i < WINDOW ? (t += x) : t)); };
 /** Share of the sum insured paid for a cumulative total: 0 at the trigger, 100% at the exit, linear between. */
-export const payoutPct = (a, mm) => (mm >= a.trigger ? 0 : mm <= a.exit ? 1 : (a.trigger - mm) / (a.trigger - a.exit));
+export const MIN_PAYOUT = 0.1; // payouts under 10% of the sum insured are not made: the cost of sending them outweighs them
+export const payoutPct = (a, mm) => { const p = mm >= a.trigger ? 0 : mm <= a.exit ? 1 : (a.trigger - mm) / (a.trigger - a.exit); return p < MIN_PAYOUT ? 0 : p; };
 /** Where the area stands: trigger pace is the trigger spread evenly over the window. */
 export function standing(s, a) {
   const st = s.areaStatus[a.id];

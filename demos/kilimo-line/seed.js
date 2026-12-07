@@ -42,8 +42,8 @@ export function seed() {
     ],
     texts: [
       { id: 't1', author: 'Kilimo Line', at: hoursAgo(5), tag: 'Prices', text: 'Maize KES 3,600/bag Eldoret, up 3% this week. Kitale 3,450. Reply STOP to stop price texts.', reactions: 41, comments: [], to: 'All maize growers' },
-      { id: 't2', author: 'Kilimo Line', at: hoursAgo(30), tag: 'Advice', text: 'Fall armyworm seen in Moi’s Bridge. Check the funnel of young maize for holes and sawdust-like waste. Dial *384# then 3 for what to do.', reactions: 63, comments: [], to: 'Uasin Gishu' },
-      { id: 't3', author: 'Kilimo Line', at: hoursAgo(76), tag: 'Weather', text: 'Short rains expected from next week. Top-dress maize with CAN when the soil is moist, not before heavy rain.', reactions: 28, comments: [], to: 'All maize growers' },
+      { id: 't2', author: 'Kilimo Line', at: hoursAgo(30), tag: 'Advice', text: 'Before you sell: dry maize to 13% moisture so traders cannot cut the price. Bite test: the grain should crack, not dent. Dial *384# then 1 for prices.', reactions: 63, comments: [], to: 'Uasin Gishu' },
+      { id: 't3', author: 'Kilimo Line', at: hoursAgo(76), tag: 'Advice', text: 'Storing maize? Use hermetic bags or a clean, raised store, and check for weevils every two weeks. Dial *384# then 3 for more advice.', reactions: 28, comments: [], to: 'All maize growers' },
     ],
     __seq: 5390,
   };

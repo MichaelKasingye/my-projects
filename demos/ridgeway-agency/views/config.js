@@ -1,4 +1,5 @@
 // Ridgeway module configs: Dashboard (analytics), Clients (records-workspace), Renewals (pipeline).
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, fmt, icon } from '../../../assets/js/core/utils.js';
 import { barChart, hBarChart } from '../../../assets/js/core/chart.js';
 import { STAGES, CARRIERS, carrier, policyOf, clientOf, daysTo, bestQuote, risk } from '../store.js';
@@ -95,6 +96,9 @@ export const renewals = (ctx) => ({
   },
   laneTotal: (cards) => money(cards.reduce((a, r) => a + policyOf(ctx.store.state, r.policy).premium, 0)),
   guard: (r, to, c) => {
+    // a bound or lost renewal is finished: moving it again would re-book the policy and the commission
+    if (r.stage === 'Bound') return `${policyOf(c.store.state, r.policy).id} is bound. Endorse the policy instead of moving the renewal.`;
+    if (r.stage === 'Lost') return `${policyOf(c.store.state, r.policy).id} was lost. Start a new submission instead.`;
     if (to === 'Bound' && !r.quotes.length) return `No quote yet for ${clientOf(c.store.state, policyOf(c.store.state, r.policy).client).name}. Get a quote before binding.`;
     if (to === 'Bound' && c.persona === 'Account manager' && clientOf(c.store.state, policyOf(c.store.state, r.policy).client).kind === 'Business') return 'Business renewals are bound by a producer.';
     return null;
@@ -107,7 +111,7 @@ export const renewals = (ctx) => ({
       <h3 class="h4" style="margin:1rem 0 .4rem">Quotes</h3>
       ${r.quotes.length ? html`<ul class="rw-list">${[...r.quotes].sort((a, b) => a.premium - b.premium).map((q, i) => html`<li><span>${carrier(q.carrier).name}${i === 0 ? html` <span class="chip" data-tone="ok">Best</span>` : ''}</span>
         <span class="num">${money(q.premium)}</span><span class="t-xs muted">${q.premium >= p.premium ? '+' : '−'}${Math.abs(Math.round(((q.premium - p.premium) / p.premium) * 1000) / 10)}%</span></li>`)}</ul>
-        <p class="t-xs muted" style="margin-top:.4rem">Binding uses the best quote. Commission at ${Math.round(carrier(bestQuote(r).carrier).rate * 100)}% is booked as expected.</p>` : html`<p class="t-sm muted">No quotes yet.</p>`}
+        ${simLabel()}<p class="t-xs muted" style="margin-top:.4rem">Binding uses the best quote. Commission at ${Math.round(carrier(bestQuote(r).carrier).rate * 100)}% is booked as expected.</p>` : html`<p class="t-sm muted">No quotes yet.</p>`}
       <div class="rw-risk" data-risk><p class="sim-label">${icon('info', 'icon-sm')} Renewal risk · simulated AI output</p>
         <p><strong>${k.level}, ${k.score} of 100.</strong> ${k.reasons.join('; ')}.</p></div>`;
   },

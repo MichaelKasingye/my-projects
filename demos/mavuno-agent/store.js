@@ -61,7 +61,7 @@ export const store = createStore({
     'draft:clear': (s) => { s.draft = null; return { log: false }; },
     'farmer:enrol': (s, d, api) => {
       const id = api.nextId('MV');
-      const f = { id, name: d.name, phone: d.phone, nationalId: d.nationalId, village: d.village, group: d.group, acres: d.acres, bags: d.bags, pkg: d.pkg, enrolled: new Date().toISOString(), paid: 1, status: 'Awaiting delivery', limit: d.limit };
+      const f = { id, name: d.name, phone: d.phone, idSeen: true, village: d.village, group: d.group, acres: d.acres, bags: d.bags, pkg: d.pkg, enrolled: new Date().toISOString(), paid: 1, status: 'Awaiting delivery', limit: d.limit };
       s.farmers.unshift(f);
       const inst = instFor(f);
       inst[0].ref = `MM${Math.floor(1000 + (Number(id.slice(3)) * 37) % 9000)}X`;

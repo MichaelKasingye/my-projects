@@ -45,16 +45,16 @@
   <url><loc>https://www.example.com/demos/stillroom/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/nightjar/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/alder-therapy/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.example.com/demos/parasol/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/bulwark-core/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/ridgeway-agency/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/panelwise/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/corvid-risk/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/furrow-ops/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/canopy-index/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/mavuno-agent/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/mvua-cover/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.example.com/demos/kilimo-line/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.example.com/demos/parasol/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/bulwark-core/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/ridgeway-agency/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/panelwise/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/corvid-risk/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/furrow-ops/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/canopy-index/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/mavuno-agent/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/mvua-cover/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.example.com/demos/kilimo-line/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.example.com/demos/trestle/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/solstice-site/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.example.com/demos/snaglist/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>

@@ -1,5 +1,5 @@
-// Mvua hero workflow: Kitui East is below trigger pace on day 40; advance the season clock to day 60, see Kitui East and
-// Makueni South trigger, approve the Kitui East run, and find a Kitui East farmer's payout marked paid.
+// Mvua hero workflow: Kitui East is below trigger pace on day 40; advance the season clock to day 60, see Kitui East trigger
+// (Kibwezi West falls under the 10% minimum), approve the Kitui East run, and find a Kitui East farmer's payout marked paid.
 export default async function heroWorkflow(t) {
   await t.go('#/areas');
   await t.expectText('[data-area="KTE"]', 'Below trigger pace');
@@ -19,6 +19,7 @@ export default async function heroWorkflow(t) {
   await t.go('#/areas');
   await t.expectText('[data-area="KTE"]', 'Triggered');
   await t.expectText('[data-area="LKW"]', 'No payout');
+  await t.expectText('[data-area="MKS"]', 'No payout');
 
   await t.go('#/payouts');
   const row = t.$$('tr[data-row]').find((r) => r.textContent.includes('Kitui East') && r.textContent.includes('Pending approval'));

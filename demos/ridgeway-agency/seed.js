@@ -32,7 +32,7 @@ export function seed() {
       { id: 'HO-21550', client: 'okafor', line: 'Homeowners', carrier: 'harbourline', premium: 1720, expires: day(81), status: 'Renewing' },
       { id: 'BOP-54002', client: 'pinecrest', line: 'Business owners', carrier: 'harbourline', premium: 5480, expires: day(196), status: 'Active' },
       { id: 'RE-10044', client: 'rivera', line: 'Renters', carrier: 'bluefield', premium: 240, expires: day(145), status: 'Active' },
-      { id: 'GL-60218', client: 'summit', line: 'General liability', carrier: 'keystone', premium: 4120, expires: day(-12), status: 'Active' },
+      { id: 'GL-60218', client: 'summit', line: 'General liability', carrier: 'keystone', premium: 4120, expires: day(-12), status: 'Lapsed' },
     ],
     renewals: [
       { id: 'R-1', policy: 'BOP-55120', stage: 'Quoting', nextStep: 'Send Harbourline and Keystone options to Ines', touched: day(-2),

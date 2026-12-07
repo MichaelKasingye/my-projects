@@ -7,9 +7,10 @@ export default async function heroWorkflow(t) {
   await t.waitFor(() => t.$('#ma-name')?.value === 'Wanjiku Mwangi', { message: 'name carried from the visit' });
 
   await t.fill('#ma-phone', '0717 204');
-  await t.fill('#ma-nid', '28455103');
   await t.submit('[data-enrol]');
   await t.expectText('#ma-phone-err', '10-digit number');
+  await t.expectText('#ma-idseen-err', 'ID card');
+  await t.check('#ma-idseen');
   await t.fill('#ma-phone', '0717 204 663');
   await t.select('#ma-group', 'Shinyalu Women Farmers');
   await t.submit('[data-enrol]');
