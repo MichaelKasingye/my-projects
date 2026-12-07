@@ -1599,7 +1599,9 @@
       "text": "murmur"
     },
     "preview": {
-      "alt": "Murmur interface: scripted CBT-style conversation"
+      "alt": "Murmur interface: scripted CBT-style conversation",
+      "image": "assets/img/product-previews/murmur.webp",
+      "view": "chat"
     },
     "featured": false,
     "features": [
@@ -1727,7 +1729,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 9,

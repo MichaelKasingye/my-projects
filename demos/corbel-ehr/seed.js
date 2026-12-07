@@ -45,7 +45,7 @@ const NOTES = {
   nakamura: { s: 'New patient, wants a check-up and to establish care. Occasional reflux.', o: 'BP 128/80. BMI 25.4. Abdomen soft, non-tender.', a: 'Healthy adult; mild reflux.', p: 'Lifestyle advice for reflux. Fasting lipids and HbA1c ordered.' },
   popescu: { s: 'Low back pain for 9 days after lifting boxes. No leg pain, numbness or bladder symptoms.', o: 'Paraspinal tenderness L4–L5. Straight leg raise negative both sides. Power and reflexes normal.', a: 'Mechanical low back pain, no red flags.', p: 'Stay active, heat, paracetamol. Home exercise sheet given. Return if leg symptoms or not improving in 3 weeks.' },
   mwangi: { s: '', o: '', a: '', p: '' },
-  silva: { s: 'Anxiety review. Sleeping better on sertraline, no side effects.', o: 'Calm, good eye contact. GAD-7 score 6, was 14.', a: 'Generalised anxiety, improving.', p: 'Continue sertraline 50 mg. Review in 3 months.' },
+  silva: { s: 'Anxiety review. Sleeping better on sertraline, no side effects.', o: 'Relaxed, good eye contact. GAD-7 score 6, was 14.', a: 'Generalised anxiety, improving.', p: 'Continue sertraline 50 mg. Review in 3 months.' },
   okonjo: { s: 'Sore throat, cough and fever for 2 days.', o: 'T 38.1. Throat red, no exudate. Chest clear.', a: 'Viral upper respiratory infection.', p: 'Fluids, paracetamol. Return if breathless or not better in 7 days.' },
   lindqvist: { s: 'Diabetes and blood pressure review.', o: 'BP 142/88. Feet: sensation intact.', a: 'Type 2 diabetes; hypertension above target.', p: 'Increase lisinopril to 20 mg. HbA1c today.' },
   haas: { s: '', o: '', a: '', p: '' },

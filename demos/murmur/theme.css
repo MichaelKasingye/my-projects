@@ -17,3 +17,42 @@ body[data-product="murmur"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Murmur: soft and roomy. A breathing pacer that grows and shrinks with the count, and a one-tap mood scale. */
+body[data-product="murmur"] .mm-title { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.01em; outline: none; }
+body[data-product="murmur"] .mm-list, body[data-product="murmur"] .mm-journal, body[data-product="murmur"] .mm-checkin, body[data-product="murmur"] .mm-week { display: grid; gap: 1rem; }
+body[data-product="murmur"] .mm-journal { gap: 2rem; }
+body[data-product="murmur"] .mm-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+body[data-product="murmur"] .mm-card { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.9rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: calc(var(--brand-radius) * 2); color: var(--brand-text); text-decoration: none; }
+body[data-product="murmur"] .mm-card:hover { border-color: var(--brand-primary); }
+body[data-product="murmur"] .mm-card-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--brand-tint); color: var(--brand-primary-ink); }
+body[data-product="murmur"] .mm-card-text { display: grid; gap: 0.1rem; }
+body[data-product="murmur"] .mm-player { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+body[data-product="murmur"] .mm-player > p:first-child { justify-self: start; }
+body[data-product="murmur"] .mm-pacer { width: 13rem; height: 13rem; border-radius: 50%; display: grid; place-items: center; margin: 1rem 0; background: color-mix(in srgb, var(--brand-primary) 16%, var(--brand-surface)); border: 2px solid var(--brand-primary); transform: scale(0.72); transition: transform var(--secs, 4s) ease-in-out; }
+body[data-product="murmur"] .mm-pacer[data-kind="in"], body[data-product="murmur"] .mm-pacer[data-kind="hold"] { transform: scale(1); }
+body[data-product="murmur"] .mm-pacer[data-kind="out"] { transform: scale(0.72); }
+body[data-product="murmur"] .mm-count { font-size: 3rem; font-weight: 700; color: var(--brand-primary-ink); }
+@media (prefers-reduced-motion: reduce) { body[data-product="murmur"] .mm-pacer { transition: none; transform: none; } }
+body[data-product="murmur"] .mm-phase { font-size: var(--fs-lg); font-weight: 700; min-height: 1.6em; }
+body[data-product="murmur"] .mm-controls { display: grid; gap: 0.5rem; width: 100%; max-width: 18rem; }
+body[data-product="murmur"] .mm-steps { margin: 0; padding: 0 0 0 1.4rem; display: grid; gap: 0.75rem; text-align: left; justify-self: stretch; }
+body[data-product="murmur"] .mm-steps li[data-state="now"] { font-size: var(--fs-lg); font-weight: 700; }
+body[data-product="murmur"] .mm-steps li[data-state="done"] { color: var(--brand-muted); }
+body[data-product="murmur"] .mm-steps li[data-state="next"] { color: var(--brand-muted); }
+body[data-product="murmur"] .mm-done { display: grid; gap: 0.9rem; justify-items: center; text-align: center; padding: 1.5rem 0; }
+body[data-product="murmur"] .mm-done .btn { width: 100%; max-width: 18rem; justify-content: center; }
+body[data-product="murmur"] .mm-done-icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--brand-primary); color: var(--brand-on-primary); }
+body[data-product="murmur"] .mm-scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; }
+body[data-product="murmur"] .mm-num { min-height: 2.75rem; padding: 0; font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brand-text); background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: 999px; cursor: pointer; }
+body[data-product="murmur"] .mm-num[aria-checked="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-on-primary); }
+body[data-product="murmur"] .mm-ends { display: flex; justify-content: space-between; margin-top: -0.6rem; }
+body[data-product="murmur"] .mm-fs { border: 0; margin: 0; padding: 0; display: grid; gap: 0.5rem; min-width: 0; }
+body[data-product="murmur"] .mm-feel { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+body[data-product="murmur"] .mm-pill { position: relative; }
+body[data-product="murmur"] .mm-pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body[data-product="murmur"] .mm-pill span { display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid var(--brand-border); border-radius: 999px; font-size: var(--fs-sm); background: var(--brand-surface); }
+body[data-product="murmur"] .mm-pill input:checked + span { background: var(--brand-tint); border-color: var(--brand-primary); font-weight: 700; }
+body[data-product="murmur"] .mm-pill input:focus-visible + span { outline: 2px solid var(--brand-primary-ink); outline-offset: 2px; }
+body[data-product="murmur"] .mm-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+body[data-product="murmur"] .mm-entries li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="murmur"] .mm-score { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--brand-tint); font-weight: 700; color: var(--brand-primary-ink); }
