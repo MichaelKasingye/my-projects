@@ -5704,7 +5704,9 @@
       "symbol": "porch"
     },
     "preview": {
-      "alt": "Porchlight interface: listings on the map"
+      "alt": "Porchlight interface: listings on the map",
+      "view": "search",
+      "image": "assets/img/product-previews/porchlight.webp"
     },
     "featured": false,
     "features": [
@@ -5811,29 +5813,29 @@
           "14 Alder Row",
           "$489,000",
           "3",
-          "$472,000"
+          "$498,000"
         ],
         [
-          "7 Juniper Ct",
+          "7 Juniper Court",
           "$615,000",
           "4",
-          "$628,000"
+          "$655,000"
         ],
         [
-          "220 Orchard Ave",
+          "220 Orchard Avenue",
           "$398,500",
           "2",
-          "$401,000"
+          "$393,000"
         ],
         [
           "3 Willow Bend",
           "$542,000",
           "3",
-          "$530,000"
+          "$540,000"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 28,

@@ -17,3 +17,41 @@ body[data-product="porchlight"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="porchlight"] .pc-land { fill: #EEF0EA; }
+body[data-product="porchlight"] .pc-river { fill: #C9DCEB; }
+body[data-product="porchlight"] .pc-park { fill: #CFE3C6; }
+body[data-product="porchlight"] .pc-school { fill: #E6DCC8; }
+body[data-product="porchlight"] .pc-street { stroke: #FFFFFF; stroke-width: 9; stroke-linecap: round; }
+body[data-product="porchlight"] .pc-sname { font-size: 10px; fill: #565E67; font-family: Arial, sans-serif; }
+body[data-product="porchlight"] .pc-place { font-size: 11px; fill: #3E4650; font-weight: 700; font-family: Arial, sans-serif; }
+body[data-product="porchlight"] .pc-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 9999px; background: var(--brand-primary); vertical-align: middle; }
+body[data-product="porchlight"] .pc-dot[data-k="pending"] { background: var(--status-warn); }
+body[data-product="porchlight"] .pc-dot[data-k="saved"] { background: var(--brand-secondary); }
+body[data-product="porchlight"] .pc-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: var(--gap); }
+body[data-product="porchlight"] .pc-filters .field { min-width: 9rem; }
+body[data-product="porchlight"] .pc-filters p { padding-bottom: .55rem; }
+body[data-product="porchlight"] .pc-price { font-size: 1.6rem; font-weight: 700; }
+body[data-product="porchlight"] .pc-viewing { color: var(--brand-primary); font-weight: 700; }
+body[data-product="porchlight"] .pc-lhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: var(--gap); }
+body[data-product="porchlight"] .pc-lprice { display: grid; gap: .5rem; justify-items: end; text-align: right; }
+body[data-product="porchlight"] .pc-lprice .pc-price { font-size: 2rem; }
+body[data-product="porchlight"] .pc-lgrid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+body[data-product="porchlight"] .pc-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0 0 1rem; }
+body[data-product="porchlight"] .pc-facts dt { font-size: .75rem; color: var(--brand-muted); }
+body[data-product="porchlight"] .pc-facts dd { margin: 0; font-weight: 700; }
+body[data-product="porchlight"] .pc-plan { width: 100%; height: auto; display: block; }
+body[data-product="porchlight"] .pc-wall { fill: #FFFFFF; stroke: #1A2128; stroke-width: 4; }
+body[data-product="porchlight"] .pc-part { stroke: #565E67; stroke-width: 1.5; }
+body[data-product="porchlight"] .pc-room { font-size: 12px; fill: #3E4650; font-family: Arial, sans-serif; }
+body[data-product="porchlight"] .pc-door { fill: #FFFFFF; }
+body[data-product="porchlight"] .pc-hist { list-style: none; margin: .4rem 0 0; padding: 0; font-size: .875rem; }
+body[data-product="porchlight"] .pc-hist li { display: grid; grid-template-columns: 6rem 1fr auto; gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--brand-border); }
+body[data-product="porchlight"] .pc-est { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-bottom: .5rem; }
+body[data-product="porchlight"] .pc-est .num { font-size: 2.2rem; font-weight: 700; color: var(--brand-primary); }
+body[data-product="porchlight"] .pc-drop { color: var(--status-ok); font-weight: 700; }
+body[data-product="porchlight"] .pc-alerts { display: grid; gap: .3rem; padding: .7rem 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-left: 4px solid var(--brand-secondary); }
+body[data-product="porchlight"] .pc-estimate { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+body[data-product="porchlight"] .pc-est-fields { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+body[data-product="porchlight"] .pc-comp-list { list-style: none; margin: 1rem 0; padding: 0; }
+body[data-product="porchlight"] .pc-comp-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--brand-border); font-size: .875rem; }
+@media (max-width: 1000px) { body[data-product="porchlight"] .pc-lgrid, body[data-product="porchlight"] .pc-estimate { grid-template-columns: 1fr; } body[data-product="porchlight"] .pc-lprice { justify-items: start; text-align: left; } }

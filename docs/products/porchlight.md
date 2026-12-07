@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Porchlight" + porch |
 | Demo user | Elif Yilmaz, Buyer (one-click) |
 | Personas | Buyer |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Buyers flick between listing sites and spreadsheets, and estimates feel like guesses because nobody shows the comparable sales behind them.

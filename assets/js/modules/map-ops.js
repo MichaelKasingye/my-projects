@@ -36,10 +36,10 @@ export function mount(el, o) {
     <div class="grid gap-4" style="grid-template-columns:minmax(0,1fr);align-items:start" data-map-layout>
       <div class="panel" style="overflow:hidden">
         <div class="panel-head">
-          <div class="flex items-center gap-2">
+          ${o.clock === false ? html`<strong class="t-sm">${o.mapTitle || ''}</strong>` : html`<div class="flex items-center gap-2">
             <button class="btn btn-sm" type="button" data-play aria-pressed="true">${icon('pause', 'icon-sm')} <span>Pause</span></button>
             <span class="t-xs muted">Simulated clock <strong class="num" data-clock></strong></span>
-          </div>
+          </div>`}
           ${o.legend ? html`<div class="t-xs muted flex flex-wrap gap-3">${o.legend}</div>` : ''}
         </div>
         <svg class="map-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${o.ariaLabel || 'Map'}" data-svg>
@@ -68,7 +68,7 @@ export function mount(el, o) {
     const focusAsset = document.activeElement?.closest?.('[data-asset]')?.dataset.asset;
     const focusPick = document.activeElement?.closest?.('[data-pick]')?.dataset.pick;
     const secs = Math.floor(clockStart + t * (o.speed || 60));
-    $('[data-clock]', el).textContent = `${String(Math.floor(secs / 3600) % 24).padStart(2, '0')}:${String(Math.floor(secs / 60) % 60).padStart(2, '0')}`;
+    if ($('[data-clock]', el)) $('[data-clock]', el).textContent = `${String(Math.floor(secs / 3600) % 24).padStart(2, '0')}:${String(Math.floor(secs / 60) % 60).padStart(2, '0')}`;
     if (o.routes) setHTML($('[data-routes]', el), html`${o.routes(store.state, t, ctx, selected).map((r) => html`<polyline points="${polyline(r.points)}" fill="none"
       stroke="${r.stroke || 'var(--brand-secondary)'}" stroke-width="${r.width || 2}" ${r.dash ? html`stroke-dasharray="${r.dash}"` : ''} opacity="${r.opacity ?? 0.8}"/>`)}`);
     setHTML($('[data-assets]', el), html`${list.map((a) => html`<g class="map-asset" data-asset="${a.id}" tabindex="0" role="button"
@@ -107,7 +107,8 @@ export function mount(el, o) {
     drawAssets();
   }
 
-  const timer = setInterval(() => { if (playing) { t += 1; o.onTick?.(t, ctx); drawAssets(); } }, o.tickMs || 1000);
+  // clock: false for maps that do not move (listings, sites): no clock, no timer.
+  const timer = o.clock === false ? null : setInterval(() => { if (playing) { t += 1; o.onTick?.(t, ctx); drawAssets(); } }, o.tickMs || 1000);
   const offs = [
     on(el, 'click', '[data-asset]', (e, g) => select(g.dataset.asset)),
     on(el, 'keydown', '[data-asset]', (e, g) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.dataset.asset); } }),
@@ -124,7 +125,7 @@ export function mount(el, o) {
       drawAssets();
     }),
     store.subscribe(() => drawAssets()),
-    () => clearInterval(timer),
+    () => timer && clearInterval(timer),
     () => mq.removeEventListener('change', applyLayout),
   ];
   drawAssets();
