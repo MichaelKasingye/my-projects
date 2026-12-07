@@ -17,3 +17,49 @@ body[data-product="panelwise"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Panelwise: an adjuster's bench. The vehicle outline is the hero; severity runs amber to red; numbers are tabular. */
+body[data-product="panelwise"] .pw-assess, body[data-product="panelwise"] .pw-est { display: grid; gap: var(--gap); }
+body[data-product="panelwise"] .pw-top { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.5rem; }
+body[data-product="panelwise"] .pw-pick { min-width: min(100%, 26rem); }
+body[data-product="panelwise"] .pw-incident { flex: 1 1 20rem; padding-bottom: 0.6rem; }
+body[data-product="panelwise"] .pw-photos { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.5rem; }
+body[data-product="panelwise"] .pw-photos li { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; padding: 0.55rem 0.6rem; font-size: var(--fs-xs); font-weight: 700; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="panelwise"] .pw-photos li[data-have="false"] { border-style: dashed; color: var(--status-danger); background: transparent; }
+body[data-product="panelwise"] .pw-photos li[data-scan="true"] { outline: 3px solid var(--brand-primary); }
+body[data-product="panelwise"] .pw-run .panel-body { display: grid; gap: 0.75rem; justify-items: start; }
+body[data-product="panelwise"] .pw-result, body[data-product="panelwise"] .pw-est-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { body[data-product="panelwise"] .pw-result { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); } }
+@media (min-width: 1100px) { body[data-product="panelwise"] .pw-est-grid { grid-template-columns: minmax(0, 1fr) 19rem; } }
+body[data-product="panelwise"] .pw-map { margin: 0; padding: 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); display: grid; gap: 0.75rem; justify-items: center; }
+body[data-product="panelwise"] .pw-car { width: 100%; max-width: 16rem; height: auto; }
+body[data-product="panelwise"] .pw-map-sm .pw-car { max-width: 11rem; }
+body[data-product="panelwise"] .pw-body { fill: var(--brand-bg); stroke: var(--brand-text); stroke-width: 2; }
+body[data-product="panelwise"] .pw-glass { fill: color-mix(in srgb, var(--brand-secondary) 18%, var(--brand-surface)); stroke: var(--brand-border); }
+body[data-product="panelwise"] .pw-panel { fill: var(--brand-surface); stroke: var(--brand-muted); stroke-width: 1; }
+body[data-product="panelwise"] .pw-panel.sev1, body[data-product="panelwise"] .pw-sw.sev1 { fill: #F6D58E; background: #F6D58E; }
+body[data-product="panelwise"] .pw-panel.sev2, body[data-product="panelwise"] .pw-sw.sev2 { fill: #E8964A; background: #E8964A; }
+body[data-product="panelwise"] .pw-panel.sev3, body[data-product="panelwise"] .pw-sw.sev3 { fill: #C2412D; background: #C2412D; }
+body[data-product="panelwise"] .pw-panel[data-panel]:not([data-panel=""]) { cursor: pointer; }
+body[data-product="panelwise"] .pw-panel[data-selected="true"] { stroke: var(--brand-text); stroke-width: 3; }
+body[data-product="panelwise"] .pw-badge { font: 700 12px Arial, sans-serif; fill: #1F2933; }
+body[data-product="panelwise"] .pw-nose { font: 700 10px Arial, sans-serif; letter-spacing: 0.15em; fill: var(--brand-muted); }
+body[data-product="panelwise"] .pw-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.9rem; font-size: var(--fs-xs); }
+body[data-product="panelwise"] .pw-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+body[data-product="panelwise"] .pw-sw { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; flex: none; }
+body[data-product="panelwise"] .pw-found { display: grid; gap: 0.9rem; justify-items: start; }
+body[data-product="panelwise"] .pw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; width: 100%; }
+body[data-product="panelwise"] .pw-item { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem; text-align: left; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); cursor: pointer; font: inherit; color: inherit; }
+body[data-product="panelwise"] .pw-item[aria-pressed="true"] { border-color: var(--brand-text); box-shadow: inset 4px 0 0 var(--brand-primary); }
+body[data-product="panelwise"] .pw-detail { width: 100%; padding: 1rem; background: var(--brand-tint); border-radius: var(--brand-radius); }
+body[data-product="panelwise"] .pw-lines .seg button { padding: 0.35rem 0.6rem; }
+body[data-product="panelwise"] .pw-sum { display: grid; gap: 0.75rem; padding: 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="panelwise"] .pw-sum .pw-map { border: 0; padding: 0; }
+body[data-product="panelwise"] .pw-totals { margin: 0; display: grid; gap: 0.3rem; }
+body[data-product="panelwise"] .pw-totals > div { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--fs-sm); }
+body[data-product="panelwise"] .pw-totals dd { margin: 0; }
+body[data-product="panelwise"] .pw-gross { border-top: 1px solid var(--brand-border); padding-top: 0.35rem; font-weight: 700; }
+body[data-product="panelwise"] .pw-pay { font-size: var(--fs-lg) !important; font-weight: 700; }
+body[data-product="panelwise"] .pw-ratio { display: grid; gap: 0.3rem; font-size: var(--fs-xs); color: var(--brand-muted); }
+body[data-product="panelwise"] .pw-ratio[data-over="true"] { color: var(--status-danger); font-weight: 700; }
+body[data-product="panelwise"] .pw-ratio[data-over="true"] .meter > span { background: var(--status-danger); }
+body[data-product="panelwise"] .pw-found { max-width: 40rem; }

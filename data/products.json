@@ -3114,7 +3114,9 @@
       "symbol": "panel"
     },
     "preview": {
-      "alt": "Panelwise interface: incoming motor claims with photos"
+      "alt": "Panelwise interface: incoming motor claims with photos",
+      "view": "assess/MC-2096",
+      "image": "assets/img/product-previews/panelwise.webp"
     },
     "featured": true,
     "features": [
@@ -3243,7 +3245,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 16,
