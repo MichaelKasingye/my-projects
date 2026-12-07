@@ -20,13 +20,27 @@
 <body data-product="kilimo-line" data-type="compact" data-radius="none" data-density="compact" data-mode="light">
 <aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:30rem;width:100%">
-  <a class="brand" href="./" aria-label="Kilimo Line home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:30px;height:30px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:13px;border-radius:var(--brand-radius);letter-spacing:-0.02em">KL</span><span class="brand-text">Kilimo Line</span></a>
-  <h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-  <p class="muted" style="margin-top:.5rem">The clickable demo of Kilimo Line is not ready yet. Register your interest and we will let you know when it is.</p>
-  <div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=kilimo-line&amp;type=PROTOTYPE" data-interest data-interest-product="kilimo-line" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div>
-  <p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Kilimo Line</a></p></div>
+<div class="panel" style="width:100%;max-width:28rem">
+  <div style="padding:1.75rem 1.75rem 0"><a class="brand" href="./" aria-label="Kilimo Line home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:30px;height:30px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:13px;border-radius:var(--brand-radius);letter-spacing:-0.02em">KL</span><span class="brand-text">Kilimo Line</span></a>
+  <h1 class="h2" style="margin-top:1.5rem">Sign in to the demo</h1>
+  <p class="muted t-sm" style="margin-top:.4rem">Simulated login. There are no real accounts or passwords; the demo account below is fictional.</p></div>
+  <div style="padding:1.25rem 1.75rem 1.75rem;display:grid;gap:1rem">
+    <button type="button" class="btn btn-primary btn-lg" data-one-click><svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-arrow-right"></use></svg> Enter demo as Esther Chebet</button>
+    <p class="t-xs muted" style="text-align:center">or sign in with the demo credentials</p>
+    <form novalidate data-login data-email="esther.chebet@kilimoline.example.com" data-passcode="demo-2021" style="display:grid;gap:.9rem">
+      <div class="disclaimer" data-error-summary tabindex="-1" hidden></div>
+      <div class="field" data-field="email"><label class="label" for="login-email">Demo email</label>
+        <input class="input" id="login-email" name="email" type="email" value="esther.chebet@kilimoline.example.com" autocomplete="off" aria-describedby="login-email-err">
+        <span class="field-error" id="login-email-err"></span></div>
+      <div class="field" data-field="passcode"><label class="label" for="login-passcode">Demo passcode</label>
+        <input class="input" id="login-passcode" name="passcode" type="text" value="demo-2021" autocomplete="off" aria-describedby="login-passcode-err login-passcode-hint">
+        <span class="field-hint" id="login-passcode-hint">Demo passcode: demo-2021. Not a real password.</span>
+        <span class="field-error" id="login-passcode-err"></span></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="t-xs muted">You will enter as Esther Chebet, farmer, uasin gishu. <a href="./">Back to Kilimo Line</a></p>
+  </div></div>
 </main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<script type="module" src="../../assets/js/login.js"></script>
 </body>
 </html>

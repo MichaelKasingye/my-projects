@@ -12,7 +12,7 @@
 | Brand mark | monogram: "KL" |
 | Demo user | Esther Chebet, Farmer, Uasin Gishu (one-click) |
 | Personas | Farmer, Operator |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Farmers sell to the first trader at the farm gate because they don't know the market price, and most own basic phones without data.

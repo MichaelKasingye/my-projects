@@ -17,3 +17,36 @@ body[data-product="kilimo-line"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+
+/* Kilimo Line: a basic phone drawn plainly: a small green-grey LCD with dark text, soft keys and a 4 x 3 keypad. */
+body[data-product="kilimo-line"] .kl-wrap { display: grid; gap: 1rem; justify-items: center; }
+body[data-product="kilimo-line"] .kl-phone { width: 100%; max-width: 17.5rem; padding: 1rem .9rem 1.1rem; background: #2B302C; border-radius: 1.6rem 1.6rem 2.2rem 2.2rem; display: grid; gap: .75rem; }
+body[data-product="kilimo-line"] .kl-screen { background: #C9D6B8; color: #111A0F; min-height: 13.5rem; padding: .6rem .7rem; border: 3px solid #161A16; font-family: Arial, sans-serif; font-size: .875rem; line-height: 1.35; display: grid; align-content: start; gap: .4rem; }
+body[data-product="kilimo-line"] .kl-carrier { font-size: .75rem; border-bottom: 1px solid #8FA07D; padding-bottom: .25rem; }
+body[data-product="kilimo-line"] .kl-dial { width: 100%; background: transparent; border: 0; border-bottom: 2px solid #111A0F; font-size: 1.5rem; font-weight: 700; color: #111A0F; padding: .5rem 0 .2rem; text-align: center; }
+body[data-product="kilimo-line"] .kl-dial::placeholder { color: #4A5843; font-weight: 400; font-size: 1rem; }
+body[data-product="kilimo-line"] .kl-dial:focus-visible, body[data-product="kilimo-line"] .kl-reply:focus-visible { outline: 2px solid #111A0F; outline-offset: 2px; }
+body[data-product="kilimo-line"] .kl-note { font-size: .8125rem; font-weight: 700; }
+body[data-product="kilimo-line"] .kl-msg { white-space: pre-line; overflow-wrap: anywhere; }
+body[data-product="kilimo-line"] .kl-reply { width: 100%; margin-top: .4rem; background: #E4EBDA; border: 1px solid #111A0F; color: #111A0F; font-size: 1rem; padding: .3rem .45rem; }
+body[data-product="kilimo-line"] .kl-hint { font-size: .75rem; color: #3A4634; }
+body[data-product="kilimo-line"] .kl-soft { display: flex; justify-content: space-between; gap: .5rem; }
+body[data-product="kilimo-line"] .kl-softkey { min-height: 44px; min-width: 5.5rem; padding: .4rem .8rem; border: 0; border-radius: 999px; background: #474E48; color: #FFFFFF; font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; }
+body[data-product="kilimo-line"] .kl-softkey:disabled { opacity: .45; cursor: not-allowed; }
+body[data-product="kilimo-line"] .kl-call { background: #2F6B38; }
+body[data-product="kilimo-line"] .kl-softkey:hover:not(:disabled) { background: #5B635C; }
+body[data-product="kilimo-line"] .kl-call:hover { background: #3A7D44 !important; }
+body[data-product="kilimo-line"] .kl-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+body[data-product="kilimo-line"] .kl-key { min-height: 46px; border: 0; border-radius: .7rem; background: #EDEFEA; color: #1A281C; cursor: pointer; display: grid; place-content: center; line-height: 1; padding: .3rem 0; }
+body[data-product="kilimo-line"] .kl-key:hover { background: #FFFFFF; }
+body[data-product="kilimo-line"] .kl-key:active { background: #D4D9CF; }
+body[data-product="kilimo-line"] .kl-k { font-size: 1.25rem; font-weight: 700; }
+body[data-product="kilimo-line"] .kl-sub { font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; color: #4F5A4F; min-height: .7rem; }
+body[data-product="kilimo-line"] .kl-softkey:focus-visible, body[data-product="kilimo-line"] .kl-key:focus-visible { outline: 3px solid #F2C94C; outline-offset: 2px; }
+body[data-product="kilimo-line"] .kl-under { text-align: center; display: grid; gap: .4rem; justify-items: center; max-width: 20rem; }
+body[data-product="kilimo-line"] .kl-chg[data-dir="up"] { color: var(--status-ok); font-weight: 700; }
+body[data-product="kilimo-line"] .kl-chg[data-dir="down"] { color: var(--status-danger); font-weight: 700; }
+body[data-product="kilimo-line"] .kl-aside { display: grid; gap: .6rem; }
+body[data-product="kilimo-line"] .kl-aside-h { font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-muted); margin-top: .5rem; }
+body[data-product="kilimo-line"] .kl-tree { margin: 0; padding-left: 1.3rem; display: grid; gap: .3rem; font-weight: 700; }
+body[data-product="kilimo-line"] .kl-tree span { display: block; font-weight: 400; font-size: var(--fs-sm); color: var(--brand-muted); }

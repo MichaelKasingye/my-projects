@@ -18,12 +18,29 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="kilimo-line" data-type="compact" data-radius="none" data-density="compact" data-mode="light" data-shell="mobile-frame">
-<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Kilimo Line home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:30px;height:30px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:13px;border-radius:var(--brand-radius);letter-spacing:-0.02em">KL</span><span class="brand-text">Kilimo Line</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Kilimo Line is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=kilimo-line&amp;type=PROTOTYPE" data-interest data-interest-product="kilimo-line" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Kilimo Line</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
+<div class="shell shell-mobile-frame">
+  <div class="device">
+    <div class="device-status" aria-hidden="true"><span>9:41</span><span>Kilimo Line</span><span>100%</span></div>
+    <header class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Kilimo Line home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:26px;height:26px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:11px;border-radius:var(--brand-radius);letter-spacing:-0.02em">KL</span><span class="brand-text">Kilimo Line</span></a><span class="avatar" aria-hidden="true">E</span></header>
+    <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+    <nav class="device-tabs" aria-label="Kilimo Line sections"><a class="nav-link" href="#/menu" data-nav="menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-smartphone"></use></svg><span class="nav-text">Phone menu</span></a><a class="nav-link" href="#/prices" data-nav="prices"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-tag"></use></svg><span class="nav-text">Market prices</span></a><a class="nav-link" href="#/loans" data-nav="loans"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-banknote"></use></svg><span class="nav-text">Loans</span></a><a class="nav-link" href="#/advice" data-nav="advice"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-message-square"></use></svg><span class="nav-text">Advice</span></a></nav>
+  </div>
+  <aside class="device-aside" aria-label="About this demo">
+    <p class="eyebrow">Mobile prototype</p>
+    <p class="t-sm muted" style="margin:.5rem 0 1rem">Farmer mobile services: market prices, input loans and crop advice through a USSD-style menu that works on basic phones.</p>
+    <div class="persona"><span class="avatar" aria-hidden="true">EC</span>
+  <span class="side-extra" style="display:grid"><strong>Esther Chebet</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Farmer, Uasin Gishu</option></select></span></span></div>
+    <div class="device-aside-slot" data-aside-slot></div>
+  </aside>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

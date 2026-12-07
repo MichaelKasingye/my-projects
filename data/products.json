@@ -4405,7 +4405,9 @@
       "text": "KL"
     },
     "preview": {
-      "alt": "Kilimo Line interface: dial *384# and navigate the menu"
+      "alt": "Kilimo Line interface: dial *384# and navigate the menu",
+      "view": "menu",
+      "image": "assets/img/product-previews/kilimo-line.webp"
     },
     "featured": false,
     "features": [
@@ -4535,7 +4537,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 22,
