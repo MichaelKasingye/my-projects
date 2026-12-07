@@ -20,13 +20,27 @@
 <body data-product="mavuno-agent" data-type="standard" data-radius="md" data-density="comfortable" data-mode="light">
 <aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:30rem;width:100%">
-  <a class="brand" href="./" aria-label="Mavuno Agent home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-9" stroke="#8A4B1F" stroke-width="2"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z" fill="#8A4B1F"/></svg><span class="brand-text">Mavuno</span></a>
-  <h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-  <p class="muted" style="margin-top:.5rem">The clickable demo of Mavuno Agent is not ready yet. Register your interest and we will let you know when it is.</p>
-  <div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=mavuno-agent&amp;type=PROTOTYPE" data-interest data-interest-product="mavuno-agent" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div>
-  <p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Mavuno Agent</a></p></div>
+<div class="panel" style="width:100%;max-width:28rem">
+  <div style="padding:1.75rem 1.75rem 0"><a class="brand" href="./" aria-label="Mavuno Agent home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-9" stroke="#8A4B1F" stroke-width="2"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z" fill="#8A4B1F"/></svg><span class="brand-text">Mavuno</span></a>
+  <h1 class="h2" style="margin-top:1.5rem">Sign in to the demo</h1>
+  <p class="muted t-sm" style="margin-top:.4rem">Simulated login. There are no real accounts or passwords; the demo account below is fictional.</p></div>
+  <div style="padding:1.25rem 1.75rem 1.75rem;display:grid;gap:1rem">
+    <button type="button" class="btn btn-primary btn-lg" data-one-click><svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-arrow-right"></use></svg> Enter demo as Brian Otieno</button>
+    <p class="t-xs muted" style="text-align:center">or sign in with the demo credentials</p>
+    <form novalidate data-login data-email="brian.otieno@mavunoagent.example.com" data-passcode="demo-2019" style="display:grid;gap:.9rem">
+      <div class="disclaimer" data-error-summary tabindex="-1" hidden></div>
+      <div class="field" data-field="email"><label class="label" for="login-email">Demo email</label>
+        <input class="input" id="login-email" name="email" type="email" value="brian.otieno@mavunoagent.example.com" autocomplete="off" aria-describedby="login-email-err">
+        <span class="field-error" id="login-email-err"></span></div>
+      <div class="field" data-field="passcode"><label class="label" for="login-passcode">Demo passcode</label>
+        <input class="input" id="login-passcode" name="passcode" type="text" value="demo-2019" autocomplete="off" aria-describedby="login-passcode-err login-passcode-hint">
+        <span class="field-hint" id="login-passcode-hint">Demo passcode: demo-2019. Not a real password.</span>
+        <span class="field-error" id="login-passcode-err"></span></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="t-xs muted">You will enter as Brian Otieno, field agent, kakamega. <a href="./">Back to Mavuno Agent</a></p>
+  </div></div>
 </main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<script type="module" src="../../assets/js/login.js"></script>
 </body>
 </html>

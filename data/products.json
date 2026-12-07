@@ -3980,7 +3980,9 @@
       "symbol": "sprout"
     },
     "preview": {
-      "alt": "Mavuno Agent interface: agent's visits and deliveries"
+      "alt": "Mavuno Agent interface: agent's visits and deliveries",
+      "view": "today",
+      "image": "assets/img/product-previews/mavuno-agent.webp"
     },
     "featured": false,
     "features": [
@@ -4108,7 +4110,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 20,

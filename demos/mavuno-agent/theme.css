@@ -17,3 +17,48 @@ body[data-product="mavuno-agent"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+
+/* Mavuno Agent: a field phone app. Earth brown for actions, a clear time column, one big card per step. */
+body[data-product="mavuno-agent"] .ma-today, body[data-product="mavuno-agent"] .ma-enrol { display: grid; gap: 1rem; }
+body[data-product="mavuno-agent"] .ma-summary { font-size: var(--fs-sm); }
+body[data-product="mavuno-agent"] .ma-h, body[data-product="mavuno-agent"] .ma-aside-h { font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-muted); margin-top: .5rem; }
+body[data-product="mavuno-agent"] .ma-aside-h + p, body[data-product="mavuno-agent"] .ma-aside-h + dl { margin-top: .35rem; }
+body[data-product="mavuno-agent"] .ma-aside { display: grid; gap: .5rem; }
+body[data-product="mavuno-agent"] .ma-visits { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+body[data-product="mavuno-agent"] .ma-visit { display: grid; grid-template-columns: 3.25rem 1fr; gap: .75rem; padding: .9rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="mavuno-agent"] .ma-visit[data-done="true"] { background: transparent; }
+body[data-product="mavuno-agent"] .ma-visit[data-done="true"] .ma-who { color: var(--brand-muted); }
+body[data-product="mavuno-agent"] .ma-time { font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; }
+body[data-product="mavuno-agent"] .ma-visit-body { display: grid; gap: .3rem; justify-items: start; }
+body[data-product="mavuno-agent"] .ma-kind { display: flex; align-items: center; gap: .35rem; font-size: var(--fs-xs); font-weight: 700; color: var(--brand-primary-ink); }
+body[data-product="mavuno-agent"] .ma-who { font-size: var(--fs-lg); font-weight: 700; line-height: 1.2; }
+body[data-product="mavuno-agent"] .ma-done { display: flex; align-items: center; gap: .3rem; font-size: var(--fs-sm); color: var(--status-ok); font-weight: 700; }
+body[data-product="mavuno-agent"] .ma-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; font-size: var(--fs-xs); }
+body[data-product="mavuno-agent"] .ma-steps li { display: grid; gap: .25rem; justify-items: center; text-align: center; color: var(--brand-muted); border-top: 3px solid var(--brand-border); padding-top: .4rem; }
+body[data-product="mavuno-agent"] .ma-steps li span { font-weight: 700; }
+body[data-product="mavuno-agent"] .ma-steps li[data-state="done"] { border-top-color: var(--brand-secondary); color: var(--brand-text); }
+body[data-product="mavuno-agent"] .ma-steps li[data-state="now"] { border-top-color: var(--brand-primary); color: var(--brand-primary-ink); font-weight: 700; }
+body[data-product="mavuno-agent"] #ma-step-h { outline: none; }
+body[data-product="mavuno-agent"] .ma-step { display: grid; gap: .9rem; }
+body[data-product="mavuno-agent"] .ma-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; }
+body[data-product="mavuno-agent"] .ma-nav { display: flex; justify-content: space-between; gap: .5rem; padding-top: .25rem; }
+body[data-product="mavuno-agent"] .ma-nav .btn { min-height: 48px; padding-inline: 1.25rem; }
+body[data-product="mavuno-agent"] .ma-limit { padding: 1rem; background: var(--brand-tint); border-radius: var(--brand-radius); display: grid; gap: .35rem; justify-items: start; }
+body[data-product="mavuno-agent"] .ma-limit-v { font-size: var(--fs-3xl); font-weight: 700; line-height: 1; color: var(--brand-primary-ink); }
+body[data-product="mavuno-agent"] .ma-reasons { margin: 0; padding-left: 1.1rem; font-size: var(--fs-sm); display: grid; gap: .2rem; }
+body[data-product="mavuno-agent"] .ma-pkgs { display: grid; gap: .5rem; }
+body[data-product="mavuno-agent"] .ma-pkg { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; padding: .8rem; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); background: var(--brand-surface); cursor: pointer; }
+body[data-product="mavuno-agent"] .ma-pkg input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--brand-primary); }
+body[data-product="mavuno-agent"] .ma-pkg:has(input:checked) { border: 2px solid var(--brand-primary); padding: calc(.8rem - 1px); }
+body[data-product="mavuno-agent"] .ma-pkg[data-off="true"] { cursor: not-allowed; background: var(--brand-bg); }
+body[data-product="mavuno-agent"] .ma-pkg-body { display: grid; gap: .15rem; }
+body[data-product="mavuno-agent"] .ma-pkg-body .num { font-weight: 700; }
+body[data-product="mavuno-agent"] .ma-warn { color: var(--status-danger); font-weight: 700; }
+body[data-product="mavuno-agent"] .ma-plan caption { text-align: left; padding-bottom: .35rem; }
+body[data-product="mavuno-agent"] .ma-plan th { font-weight: 400; }
+body[data-product="mavuno-agent"] .ma-consent { align-items: flex-start; font-size: var(--fs-sm); }
+body[data-product="mavuno-agent"] .ma-success { display: grid; gap: .75rem; justify-items: start; padding: 1.25rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="mavuno-agent"] .ma-success h2 { outline: none; }
+body[data-product="mavuno-agent"] .ma-tick { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--brand-secondary); color: #FFFFFF; }
+body[data-product="mavuno-agent"] .ma-inst { list-style: none; margin: .35rem 0 0; padding: 0; display: grid; }
+body[data-product="mavuno-agent"] .ma-inst li { display: grid; grid-template-columns: 1fr auto auto auto; gap: .6rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }

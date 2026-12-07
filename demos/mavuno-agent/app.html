@@ -18,12 +18,29 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="mavuno-agent" data-type="standard" data-radius="md" data-density="comfortable" data-mode="light" data-shell="mobile-frame">
-<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Mavuno Agent home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-9" stroke="#8A4B1F" stroke-width="2"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z" fill="#8A4B1F"/></svg><span class="brand-text">Mavuno</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Mavuno Agent is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=mavuno-agent&amp;type=PROTOTYPE" data-interest data-interest-product="mavuno-agent" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Mavuno Agent</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
+<div class="shell shell-mobile-frame">
+  <div class="device">
+    <div class="device-status" aria-hidden="true"><span>9:41</span><span>Mavuno Agent</span><span>100%</span></div>
+    <header class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Mavuno Agent home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-9" stroke="#8A4B1F" stroke-width="2"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z" fill="#8A4B1F"/></svg><span class="brand-text">Mavuno</span></a><span class="avatar" aria-hidden="true">B</span></header>
+    <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+    <nav class="device-tabs" aria-label="Mavuno Agent sections"><a class="nav-link" href="#/today" data-nav="today"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-route"></use></svg><span class="nav-text">Today</span></a><a class="nav-link" href="#/enrol" data-nav="enrol"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-user-plus"></use></svg><span class="nav-text">Enrol farmer</span></a><a class="nav-link" href="#/farmers" data-nav="farmers"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-users"></use></svg><span class="nav-text">Farmers</span></a><a class="nav-link" href="#/repayments" data-nav="repayments"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-smartphone"></use></svg><span class="nav-text">Repayments</span></a></nav>
+  </div>
+  <aside class="device-aside" aria-label="About this demo">
+    <p class="eyebrow">Mobile prototype</p>
+    <p class="t-sm muted" style="margin:.5rem 0 1rem">Field-agent app for enrolling smallholder farmers, offering input-credit packages and tracking repayments by mobile money.</p>
+    <div class="persona"><span class="avatar" aria-hidden="true">BO</span>
+  <span class="side-extra" style="display:grid"><strong>Brian Otieno</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Field agent, Kakamega</option></select></span></span></div>
+    <div class="device-aside-slot" data-aside-slot></div>
+  </aside>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

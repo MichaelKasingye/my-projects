@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Mavuno" + sprout |
 | Demo user | Brian Otieno, Field agent, Kakamega (one-click) |
 | Personas | Field agent |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Smallholder farmers cannot get seed and fertiliser on credit because lenders have no data on them, and agents still enrol farmers on paper forms.
