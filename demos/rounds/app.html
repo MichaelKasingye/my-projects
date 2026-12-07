@@ -18,12 +18,19 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="rounds" data-type="uppercase-labels" data-radius="none" data-density="comfortable" data-mode="light" data-shell="topnav">
-<div class="demo-banner" role="note">Demo environment · simulated data</div>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Rounds home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:30px;height:30px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:13px;border-radius:var(--brand-radius);letter-spacing:-0.02em">Rd</span><span class="brand-text">Rounds</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Rounds is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=rounds&amp;type=PROTOTYPE" data-interest data-interest-product="rounds" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Rounds</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+<div class="shell shell-topnav">
+  <header class="top"><a class="brand" href="app.html" aria-label="Rounds home"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:30px;height:30px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:13px;border-radius:var(--brand-radius);letter-spacing:-0.02em">Rd</span><span class="brand-text">Rounds</span></a><nav aria-label="Rounds sections"><a class="nav-link" href="#/feed" data-nav="feed"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-newspaper"></use></svg><span class="nav-text">Feed</span></a><a class="nav-link" href="#/directory" data-nav="directory"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-book-user"></use></svg><span class="nav-text">Directory</span></a><a class="nav-link" href="#/messages" data-nav="messages"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-messages-square"></use></svg><span class="nav-text">Messages</span></a><a class="nav-link" href="#/referral" data-nav="referral"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-send"></use></svg><span class="nav-text">Referral desk</span></a></nav><div style="margin-left:auto"><div class="persona"><span class="avatar" aria-hidden="true">KA</span>
+  <span class="side-extra" style="display:grid"><strong>Dr. Kwame Asante</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Internal medicine</option></select></span></span></div></div></header>
+  <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

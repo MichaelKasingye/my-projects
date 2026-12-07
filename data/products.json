@@ -1159,7 +1159,8 @@
       "text": "Rd"
     },
     "preview": {
-      "alt": "Rounds interface: updates and case discussions from your network"
+      "alt": "Rounds interface: updates and case discussions from your network",
+      "image": "assets/img/product-previews/rounds.webp"
     },
     "featured": false,
     "features": [
@@ -1289,7 +1290,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 7,

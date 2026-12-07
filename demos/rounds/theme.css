@@ -17,3 +17,19 @@ body[data-product="rounds"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Rounds: a referral desk that reads like a clinical form, with the outgoing letter previewed beside it. */
+body[data-product="rounds"] .rd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+@media (min-width: 1024px) { body[data-product="rounds"] .rd-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+body[data-product="rounds"] .rd-form { display: grid; gap: 1rem; padding: 1.25rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-top: 4px solid var(--brand-primary); }
+body[data-product="rounds"] .rd-h { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-primary); margin-bottom: 0.5rem; }
+body[data-product="rounds"] .rd-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 640px) { body[data-product="rounds"] .rd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body[data-product="rounds"] .rd-urg { border: 0; padding: 0; margin: 0; min-width: 0; }
+body[data-product="rounds"] .rd-urg .seg { flex-wrap: wrap; align-self: start; justify-self: start; }
+body[data-product="rounds"] .rd-urg .seg button { padding: 0.55rem 0.8rem; }
+body[data-product="rounds"] .rd-attach { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+body[data-product="rounds"] fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+body[data-product="rounds"] .rd-side { display: grid; gap: 1.5rem; }
+body[data-product="rounds"] .rd-preview { margin: 0; padding: 1rem; white-space: pre-wrap; word-break: break-word; font-family: Arial, sans-serif; font-size: var(--fs-sm); line-height: 1.6; background: var(--brand-tint); border-left: 3px solid var(--brand-secondary); }
+body[data-product="rounds"] .rd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--brand-border); }
+body[data-product="rounds"] .rd-list li { display: grid; gap: 0.2rem; padding: 0.75rem 0; border-bottom: 1px solid var(--brand-border); }
