@@ -2240,7 +2240,9 @@
       "symbol": "leaf"
     },
     "preview": {
-      "alt": "Alder Therapy interface: questionnaire and ranked therapist matches"
+      "alt": "Alder Therapy interface: questionnaire and ranked therapist matches",
+      "image": "assets/img/product-previews/alder-therapy.webp",
+      "view": "match?sample=1"
     },
     "featured": false,
     "features": [
@@ -2370,7 +2372,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 12,
