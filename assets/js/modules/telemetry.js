@@ -5,6 +5,9 @@ import { lineChart } from '../core/chart.js';
 /**
  * o.channels: [{id, label, unit, base, spread, min?, max?, threshold?, thresholdDir?: 'above'|'below', value?: (state,t)=>number}]
  * o.alarmsCollection (optional): state collection of alarms {id, channel, text, at, acknowledged}
+ * History mode (optional): o.history(state, channel, ctx) -> {values, labels, title, threshold?} replaces the live buffer, for
+ *   series driven by the demo state (a season clock, say). o.tickMs: 0 turns the timer off. o.chartNote replaces the live note.
+ * o.above(state, ctx) -> SafeHTML above the tiles; o.onMount(el, ctx) -> cleanup, for handlers on that content.
  */
 export function mount(el, o) {
   const { ctx } = o;
@@ -22,10 +25,11 @@ export function mount(el, o) {
   }));
 
   setHTML(el, html`
+    ${o.above ? html`<div data-above style="margin-bottom:var(--gap)"></div>` : ''}
     <div class="kpis" data-tiles style="margin-bottom:var(--gap)"></div>
     <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:start">
       <section class="panel">
-        <div class="panel-head"><strong class="t-sm" data-chart-title></strong><span class="t-xs muted">Live · updates every second (simulated)</span></div>
+        <div class="panel-head"><strong class="t-sm" data-chart-title></strong><span class="t-xs muted">${o.chartNote || 'Live · updates every second (simulated)'}</span></div>
         <div class="panel-body" data-chart></div>
       </section>
       <section class="panel">
@@ -60,21 +64,34 @@ export function mount(el, o) {
     });
   }
 
+  const hist = (c) => o.history(store.state, c, ctx);
+  const lastOf = (c) => (o.history ? hist(c).values.at(-1) ?? 0 : buffers[c.id][N - 1]);
+
   function draw() {
+    if (o.above) setHTML($('[data-above]', el), o.above(store.state, ctx));
     const tiles = $('[data-tiles]', el);
     setHTML(tiles, html`${o.channels.map((c) => {
-      const v = buffers[c.id][N - 1];
+      const v = lastOf(c);
       return html`<button type="button" class="kpi" data-ch="${c.id}" aria-pressed="${c.id === selected}" style="text-align:left;background:${c.id === selected ? 'var(--brand-tint)' : 'transparent'};border-top:0;border-bottom:0;border-left:0;cursor:pointer;color:inherit;font:inherit">
         <span class="label">${c.label}</span>
         <span class="kpi-value" style="color:${breached(c, v) ? 'var(--status-danger)' : 'inherit'}">${fmt.num(v, c.decimals ?? 1)}</span> <span class="t-xs muted">${c.unit}</span></button>`;
     })}`);
     const c = o.channels.find((x) => x.id === selected);
     $('[data-chart-title]', el).textContent = `${c.label} (${c.unit})`;
-    setHTML($('[data-chart]', el), lineChart({
-      title: `${c.label} over the last ${N} seconds`, series: [{ values: buffers[c.id] }],
-      labels: buffers[c.id].map((_, i) => `${i - N + 1}s`), threshold: c.threshold, thresholdLabel: c.threshold !== undefined ? `Limit ${c.threshold}` : '',
-      min: c.min, max: c.max, height: 200,
-    }));
+    if (o.history) {
+      const h = hist(c);
+      const thr = h.threshold ?? c.threshold;
+      setHTML($('[data-chart]', el), lineChart({
+        title: h.title, series: [{ values: h.values }], labels: h.labels, threshold: thr, thresholdLabel: thr !== undefined ? (h.thresholdLabel || `Limit ${thr}`) : '',
+        min: c.min, max: c.max, height: 200,
+      }));
+    } else {
+      setHTML($('[data-chart]', el), lineChart({
+        title: `${c.label} over the last ${N} seconds`, series: [{ values: buffers[c.id] }],
+        labels: buffers[c.id].map((_, i) => `${i - N + 1}s`), threshold: c.threshold, thresholdLabel: c.threshold !== undefined ? `Limit ${c.threshold}` : '',
+        min: c.min, max: c.max, height: 200,
+      }));
+    }
     const alarms = o.alarmsCollection ? (store.state[o.alarmsCollection] || []) : [];
     const open = alarms.filter((a) => !a.acknowledged).length;
     $('[data-alarm-count]', el).textContent = `${open} open`;
@@ -88,15 +105,17 @@ export function mount(el, o) {
     if (focusAck) list.querySelector(`[data-ack="${CSS.escape(focusAck)}"]`)?.focus();
   }
 
-  const timer = setInterval(tick, o.tickMs || 1000);
+  const timer = o.tickMs === 0 ? null : setInterval(tick, o.tickMs || 1000);
   const offs = [
+    ...(o.history || o.above ? [store.subscribe(() => draw())] : []),
+    ...(o.onMount ? [o.onMount(el, ctx) || (() => {})] : []),
     on(el, 'click', '[data-ch]', (e, b) => { selected = b.dataset.ch; draw(); }),
     on(el, 'click', '[data-ack]', (e, b) => {
       const a = store.state[o.alarmsCollection].find((x) => x.id === b.dataset.ack);
       store.dispatch(o.ackAction || 'record:update', { collection: o.alarmsCollection, id: a.id, patch: { acknowledged: true }, label: 'alarm', event: 'alarm:ack', log: `Alarm acknowledged: ${a.text}` });
       ctx.toast('Alarm acknowledged');
     }),
-    () => clearInterval(timer),
+    () => { if (timer) clearInterval(timer); },
   ];
   draw();
   return () => offs.forEach((f) => f());

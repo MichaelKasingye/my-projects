@@ -4192,7 +4192,9 @@
       "symbol": "drops"
     },
     "preview": {
-      "alt": "Mvua Cover interface: rainfall index per area this season"
+      "alt": "Mvua Cover interface: rainfall index per area this season",
+      "view": "areas",
+      "image": "assets/img/product-previews/mvua-cover.webp"
     },
     "featured": false,
     "features": [
@@ -4322,7 +4324,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 21,

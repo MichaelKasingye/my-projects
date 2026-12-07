@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Mvua" + drops |
 | Demo user | Grace Njeri, Programme manager (one-click) |
 | Personas | Programme manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Farmers in drought years lose a season's income, and traditional crop insurance needs a field inspection that never reaches remote villages.

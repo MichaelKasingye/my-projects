@@ -18,12 +18,19 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="mvua-cover" data-type="display-heavy" data-radius="sm" data-density="comfortable" data-mode="light" data-shell="topnav">
-<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Mvua Cover home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z" fill="#1F6F8B"/><path d="M16 9s-3.5 4-3.5 6.5a3.5 3.5 0 0 0 7 0C19.5 13 16 9 16 9z" fill="#B5651D"/></svg><span class="brand-text">Mvua</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Mvua Cover is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=mvua-cover&amp;type=PROTOTYPE" data-interest data-interest-product="mvua-cover" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Mvua Cover</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
+<div class="shell shell-topnav">
+  <header class="top"><a class="brand" href="app.html" aria-label="Mvua Cover home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z" fill="#1F6F8B"/><path d="M16 9s-3.5 4-3.5 6.5a3.5 3.5 0 0 0 7 0C19.5 13 16 9 16 9z" fill="#B5651D"/></svg><span class="brand-text">Mvua</span></a><nav aria-label="Mvua Cover sections"><a class="nav-link" href="#/areas" data-nav="areas"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-map"></use></svg><span class="nav-text">Areas</span></a><a class="nav-link" href="#/rainfall" data-nav="rainfall"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-cloud-rain"></use></svg><span class="nav-text">Rainfall index</span></a><a class="nav-link" href="#/payouts" data-nav="payouts"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-banknote"></use></svg><span class="nav-text">Payouts</span></a><a class="nav-link" href="#/farmers" data-nav="farmers"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-users"></use></svg><span class="nav-text">Enrolled farmers</span></a></nav><div style="margin-left:auto"><div class="persona"><span class="avatar" aria-hidden="true">GN</span>
+  <span class="side-extra" style="display:grid"><strong>Grace Njeri</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Programme manager</option></select></span></span></div></div></header>
+  <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

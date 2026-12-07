@@ -177,12 +177,17 @@
     .table.cards td::before { content: attr(data-label); color: var(--brand-muted); font-size: var(--fs-xs); font-weight: 700; }
     .table.cards td.r { text-align: right; }
     .table.cards td[data-label="Actions"]:not(:has(*)) { display: none; }
+    /* the Tailwind .table utility (display: table) sits in a later layer and would win */
+    table.table.cards { display: block !important; }
+    /* cards are tall: let the page scroll rather than a nested region */
+    .table-wrap:has(> table.cards) { max-height: none; }
     .table.cards td[data-label="Actions"] { flex-wrap: wrap; justify-content: flex-end; }
   }
   /* the phone frame is always phone width, whatever the viewport */
   .shell-mobile-frame .table.cards thead { display: none; }
   .shell-mobile-frame .table.cards, .shell-mobile-frame .table.cards tbody, .shell-mobile-frame .table.cards tr, .shell-mobile-frame .table.cards td { display: block; width: 100%; }
   .shell-mobile-frame table.table.cards { display: block !important; }
+  .shell-mobile-frame .table-wrap:has(> table.cards) { max-height: none; }
   .shell-mobile-frame .table.cards tr { border-bottom: 1px solid var(--brand-border); padding: 0.5rem 0; }
   .shell-mobile-frame .table.cards td { border: 0; padding: 0.2rem var(--cell-x); display: flex; justify-content: space-between; gap: 1rem; }
   .shell-mobile-frame .table.cards td::before { content: attr(data-label); color: var(--brand-muted); font-size: var(--fs-xs); font-weight: 700; }

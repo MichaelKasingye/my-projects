@@ -17,3 +17,31 @@ body[data-product="mvua-cover"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+
+/* Mvua Cover: rain gauges you read across a room. Display-heavy numerals, sky blue for water, burnt orange for the trigger. */
+body[data-product="mvua-cover"] .mc-areas { display: grid; gap: var(--gap); }
+body[data-product="mvua-cover"] .mc-clock { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1rem 1.25rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="mvua-cover"] .mc-clock-day { font-size: var(--fs-3xl); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+body[data-product="mvua-cover"] .mc-clock-bar { position: relative; flex: 1 1 100%; height: .5rem; background: var(--brand-border); order: 5; }
+body[data-product="mvua-cover"] .mc-clock-bar i { position: absolute; inset: 0 auto 0 0; background: var(--brand-primary); }
+body[data-product="mvua-cover"] .mc-clock-bar b { position: absolute; top: -.3rem; bottom: -.3rem; width: 2px; background: var(--brand-text); }
+body[data-product="mvua-cover"] .mc-gauges { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="mvua-cover"] .mc-gauge { display: grid; justify-items: center; gap: .35rem; text-align: center; }
+body[data-product="mvua-cover"] .mc-gauge svg { max-width: 100%; height: auto; }
+body[data-product="mvua-cover"] .mc-tube { fill: #EEF3F5; stroke: #B7C6CC; }
+body[data-product="mvua-cover"] .mc-fill { fill: #3D8FB0; }
+body[data-product="mvua-cover"] .mc-fill[data-tone="danger"] { fill: #8FB9CB; }
+body[data-product="mvua-cover"] .mc-fill[data-tone="warn"] { fill: #5E9FBB; }
+body[data-product="mvua-cover"] .mc-trig { stroke: #B5651D; stroke-width: 3; }
+body[data-product="mvua-cover"] .mc-exit { stroke: #7A3F0E; stroke-width: 2; stroke-dasharray: 4 3; }
+body[data-product="mvua-cover"] .mc-mm { font-size: var(--fs-3xl); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+body[data-product="mvua-cover"] .mc-mm span { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0; color: var(--brand-muted); }
+body[data-product="mvua-cover"] .mc-name { font-weight: 700; }
+body[data-product="mvua-cover"] .mc-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: var(--fs-xs); color: var(--brand-muted); border-top: 1px solid var(--brand-border); padding-top: .75rem; }
+body[data-product="mvua-cover"] .mc-legend i { display: inline-block; width: 1.2rem; margin-right: .4rem; vertical-align: middle; }
+body[data-product="mvua-cover"] .mc-k-trig { border-top: 3px solid #B5651D; }
+body[data-product="mvua-cover"] .mc-k-exit { border-top: 2px dashed #7A3F0E; }
+@media (max-width: 640px) {
+  body[data-product="mvua-cover"] .mc-gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1rem .75rem; }
+  body[data-product="mvua-cover"] .mc-mm { font-size: var(--fs-2xl); }
+}
