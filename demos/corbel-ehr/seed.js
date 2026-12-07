@@ -97,7 +97,7 @@ export function seed() {
   return {
     patients: PATIENTS.map((p) => ({ ...p, problems: [...p.problems], meds: [...p.meds], vitals: { ...p.vitals } })),
     appointments, encounters, claims, intake,
-    // revenue billed per day this week (Mon..), today is computed live
+    // amount billed on each of the four days before today; today is computed live
     weekRevenue: [1184, 1322, 963, 1408],
     firstPass: { clean: 212, total: 228 },
     __seq: 1200,

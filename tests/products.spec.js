@@ -11,6 +11,30 @@ export function referenceLeak(doc, references) {
   return references.find((ref) => new RegExp('(^|[^\\w-])' + esc(ref) + '([^\\w-]|$)').test(all));
 }
 
+/** Icons used in the page whose symbol is missing from the sprite. */
+let spriteIds = null;
+export async function missingIcons(doc) {
+  if (!spriteIds) {
+    const text = await (await fetch('/assets/icons/lucide.svg')).text();
+    spriteIds = new Set(Array.from(text.matchAll(/id="(i-[a-z0-9-]+)"/g), (m) => m[1]));
+  }
+  return Array.from(new Set(Array.from(doc.querySelectorAll('use'), (u) => (u.getAttribute('href') || '').split('#')[1]).filter(Boolean)))
+    .filter((id) => !spriteIds.has(id));
+}
+
+/** The first element that sticks out past the right edge of the view body (and is not inside a scroller). */
+export function poking(win, body) {
+  const right = body.getBoundingClientRect().right;
+  for (const e of body.querySelectorAll('*')) {
+    const r = e.getBoundingClientRect();
+    if (!r.width || r.right <= right + 1) continue;
+    let p = e.parentElement; let scrolled = false;
+    while (p && p !== body) { if (/auto|scroll|hidden|clip/.test(win.getComputedStyle(p).overflowX)) { scrolled = true; break; } p = p.parentElement; }
+    if (!scrolled) return `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? `.${e.className.trim().split(/\s+/).join('.')}` : ''} by ${Math.round(r.right - right)}px`;
+  }
+  return '';
+}
+
 export function fontIsArial(win, el) {
   return /^\s*"?Arial"?\s*,/.test(win.getComputedStyle(el).fontFamily);
 }
@@ -78,6 +102,8 @@ export default function register(test, { products, axe }) {
         await t.expectNoText('[data-view-body]', 'could not load');
         const leak = referenceLeak(t.doc, references);
         t.expect(!leak, `reference text rendered in ${v.key}: ${leak}`);
+        const gone = await missingIcons(t.doc);
+        t.expect(!gone.length, `${v.key} uses icons missing from the sprite: ${gone.join(', ')}`);
       }
       t.assertNoErrors();
     }, { group: 'products', slug: p.slug });
@@ -89,6 +115,9 @@ export default function register(test, { products, axe }) {
         await t.visit(`${base}app.html#/${v.key}`, { width: 375 });
         const over = t.doc.documentElement.scrollWidth - t.doc.documentElement.clientWidth;
         t.expect(over <= 1, `${v.key} is ${over}px wider than a 375px screen`);
+        await t.waitFor(() => t.$('[data-view-body]')?.children.length, { message: `${v.key} rendered` });
+        const poke = poking(t.win, t.$('[data-view-body]'));
+        t.expect(!poke, `${v.key} at 375px: ${poke} past the edge of the view`);
       }
     }, { group: 'products', slug: p.slug });
 

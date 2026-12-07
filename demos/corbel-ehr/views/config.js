@@ -114,7 +114,9 @@ export const intake = (ctx) => ({
   ctx,
 });
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Today'];
+// the four days before today, then today
+const dayLabels = () => [4, 3, 2, 1].map((n) => new Date(Date.now() - n * 864e5).toLocaleDateString('en-GB', { weekday: 'short' })).concat('Today');
+const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
 export const practice = (ctx) => ({
   kpis: (s) => {
@@ -136,12 +138,12 @@ export const practice = (ctx) => ({
     const codeUse = {};
     s.claims.forEach((c) => c.codes.forEach((k) => { if (codeInfo(k)?.kind === 'Diagnosis') codeUse[k] = (codeUse[k] || 0) + 1; }));
     return [
-      { title: 'Billed per day this week', note: 'USD, ready or later',
-        svg: barChart({ values: [...s.weekRevenue, todays].map((v, i) => ({ label: DAYS[i], value: v })), title: 'Billed amount per day this week' }) },
+      { title: 'Billed per day, last five days', note: 'USD, ready or later',
+        svg: barChart({ values: [...s.weekRevenue, todays].map((v, i) => ({ label: dayLabels()[i], value: v })), title: 'Billed amount per day over the last five days', width: 420, height: 200 }) },
       { title: 'Open charts by clinician', note: 'started visits not signed',
-        svg: hBarChart({ values: openBy, title: 'Open charts by clinician', labelWidth: 80 }) },
-      { title: 'Diagnosis codes this week', wide: true,
-        svg: hBarChart({ values: Object.entries(codeUse).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, display: `${v} · ${codeInfo(k).desc}` })), title: 'Diagnosis codes used this week', labelWidth: 70, width: 640 }) },
+        svg: hBarChart({ values: openBy, title: 'Open charts by clinician', labelWidth: 70, width: 400 }) },
+      { title: 'Diagnosis codes this week',
+        svg: hBarChart({ values: Object.entries(codeUse).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: `${k} ${trim(codeInfo(k).desc, 20)}`, value: v })), title: `Diagnosis codes used this week: ${Object.entries(codeUse).map(([k, v]) => `${k} ${codeInfo(k).desc}, ${v}`).join('; ')}`, labelWidth: 200, width: 440 }) },
     ];
   },
   ctx,

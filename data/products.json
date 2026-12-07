@@ -2024,7 +2024,9 @@
       "symbol": "moon"
     },
     "preview": {
-      "alt": "Nightjar interface: tonight's story and your check-in"
+      "alt": "Nightjar interface: tonight's story and your check-in",
+      "view": "mixer",
+      "image": "assets/img/product-previews/nightjar.webp"
     },
     "featured": false,
     "features": [
@@ -2154,7 +2156,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 11,

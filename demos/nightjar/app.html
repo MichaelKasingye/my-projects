@@ -18,12 +18,28 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="nightjar" data-type="display-heavy" data-radius="md" data-density="comfortable" data-mode="dark" data-shell="mobile-frame">
-<div class="demo-banner" role="note">Demo environment · simulated data</div>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Nightjar home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2z" fill="#8FB3E0"/><circle cx="18" cy="6" r="1.4" fill="#E0C28F"/></svg><span class="brand-text">Nightjar</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Nightjar is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=nightjar&amp;type=PROTOTYPE" data-interest data-interest-product="nightjar" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Nightjar</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="demo-banner" role="note"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></div>
+<div class="shell shell-mobile-frame">
+  <div class="device">
+    <div class="device-status" aria-hidden="true"><span>9:41</span><span>Nightjar</span><span>100%</span></div>
+    <div class="flex items-center justify-between" style="padding:.25rem 1rem .5rem;border-bottom:1px solid var(--brand-border)"><a class="brand" href="app.html" aria-label="Nightjar home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2z" fill="#8FB3E0"/><circle cx="18" cy="6" r="1.4" fill="#E0C28F"/></svg><span class="brand-text">Nightjar</span></a><span class="avatar" aria-hidden="true">T</span></div>
+    <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+    <nav class="device-tabs" aria-label="Nightjar sections"><a class="nav-link" href="#/tonight" data-nav="tonight"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-moon"></use></svg><span class="nav-text">Tonight</span></a><a class="nav-link" href="#/stories" data-nav="stories"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-book-open"></use></svg><span class="nav-text">Stories</span></a><a class="nav-link" href="#/mixer" data-nav="mixer"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-sliders-horizontal"></use></svg><span class="nav-text">Soundscapes</span></a><a class="nav-link" href="#/checkins" data-nav="checkins"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-calendar-days"></use></svg><span class="nav-text">Check-ins</span></a></nav>
+  </div>
+  <aside class="device-aside" aria-label="About this demo">
+    <p class="eyebrow">Mobile prototype</p>
+    <p class="t-sm muted" style="margin:.5rem 0 1rem">Sleep stories and soundscapes player with a sleep timer and quick evening mood check-ins.</p>
+    <div class="persona"><span class="avatar" aria-hidden="true">TM</span>
+  <span class="side-extra" style="display:grid"><strong>Theo Marchetti</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Listener</option></select></span></span></div>
+  </aside>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>
