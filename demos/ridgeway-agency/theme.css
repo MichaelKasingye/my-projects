@@ -17,3 +17,20 @@ body[data-product="ridgeway-agency"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Ridgeway Agency: a compact broker workspace. Days-to-expiry lead every list; risk and money are tabular. */
+body[data-product="ridgeway-agency"] .rw-com { display: grid; gap: calc(var(--gap) * 1.25); }
+body[data-product="ridgeway-agency"] .rw-h { margin-bottom: 0.5rem; }
+body[data-product="ridgeway-agency"] .kpi-value[data-tone="danger"] { color: var(--status-danger); }
+body[data-product="ridgeway-agency"] .rw-fresh td { background: color-mix(in srgb, var(--brand-secondary) 12%, var(--brand-surface)); }
+body[data-product="ridgeway-agency"] .rw-due, body[data-product="ridgeway-agency"] .rw-list, body[data-product="ridgeway-agency"] .rw-act { list-style: none; margin: 0; padding: 0; }
+body[data-product="ridgeway-agency"] .rw-due li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="ridgeway-agency"] .rw-due li:last-child { border-bottom: 0; }
+body[data-product="ridgeway-agency"] .rw-days { font-weight: 700; color: var(--brand-primary-ink); }
+body[data-product="ridgeway-agency"] .rw-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--brand-border); font-size: var(--fs-sm); }
+body[data-product="ridgeway-agency"] .rw-act li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--brand-border); }
+body[data-product="ridgeway-agency"] .rw-act li .t-xs { grid-column: 2; }
+body[data-product="ridgeway-agency"] .rw-pol { display: inline-block; font-size: var(--fs-xs); padding: 0.1rem 0.4rem; margin: 0 0.25rem 0.25rem 0; border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="ridgeway-agency"] .rw-pol[data-status="Renewing"] { border-color: var(--brand-secondary); }
+body[data-product="ridgeway-agency"] .rw-pol[data-status="Lost"] { text-decoration: line-through; color: var(--brand-muted); }
+body[data-product="ridgeway-agency"] .rw-risk { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--brand-tint); border-left: 3px solid var(--brand-secondary); font-size: var(--fs-sm); display: grid; gap: 0.35rem; }
+body[data-product="ridgeway-agency"] .board { grid-auto-columns: minmax(11.5rem, 1fr); }

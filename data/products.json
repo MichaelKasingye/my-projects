@@ -2896,7 +2896,9 @@
       "symbol": "ridge"
     },
     "preview": {
-      "alt": "Ridgeway Agency interface: book of business and renewal health"
+      "alt": "Ridgeway Agency interface: book of business and renewal health",
+      "view": "renewals",
+      "image": "assets/img/product-previews/ridgeway-agency.webp"
     },
     "featured": false,
     "features": [
@@ -2960,7 +2962,7 @@
           "label": "Clients",
           "icon": "users",
           "module": "records-workspace",
-          "description": "Clients and their policies."
+          "description": "Clients, their policies and activity. Account managers see households."
         },
         {
           "key": "renewals",
@@ -3026,7 +3028,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 15,
