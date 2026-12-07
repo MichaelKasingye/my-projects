@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "TRESTLE" + trestle |
 | Demo user | Diego Navarro, Project manager (one-click) |
 | Personas | Project manager, Superintendent |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 A late RFI answer stalls a crew for days, and nobody on site knows if the budget can absorb the change. Each day of delay costs a mid-size job about $12,000.

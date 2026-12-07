@@ -18,12 +18,24 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="trestle" data-type="tabular-data" data-radius="none" data-density="compact" data-mode="light" data-shell="sidebar">
-<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Trestle home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v2.5H3z" fill="#BF4A0E"/><path d="M6 8.5 4 20M18 8.5 20 20M9 8.5l-1 11.5M15 8.5l1 11.5" stroke="#BF4A0E" stroke-width="2"/></svg><span class="brand-text">TRESTLE</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Trestle is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=trestle&amp;type=PROTOTYPE" data-interest data-interest-product="trestle" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Trestle</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
+<div class="shell shell-sidebar">
+  <aside class="side" aria-label="Main">
+    <div class="flex items-center justify-between gap-2"><a class="brand" href="app.html" aria-label="Trestle home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v2.5H3z" fill="#BF4A0E"/><path d="M6 8.5 4 20M18 8.5 20 20M9 8.5l-1 11.5M15 8.5l1 11.5" stroke="#BF4A0E" stroke-width="2"/></svg><span class="brand-text">TRESTLE</span></a>
+      <button type="button" class="btn btn-quiet btn-icon btn-sm" data-action="collapse" aria-pressed="false" aria-label="Collapse sidebar"><svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-panel-left-close"></use></svg></button></div>
+    <nav aria-label="Trestle sections" style="display:grid;gap:.15rem"><a class="nav-link" href="#/home" data-nav="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-layout-dashboard"></use></svg><span class="nav-text">Project home</span></a><a class="nav-link" href="#/rfis" data-nav="rfis"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-circle-help"></use></svg><span class="nav-text">RFIs</span></a><a class="nav-link" href="#/submittals" data-nav="submittals"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-file-check"></use></svg><span class="nav-text">Submittals</span></a><a class="nav-link" href="#/logs" data-nav="logs"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-notebook-pen"></use></svg><span class="nav-text">Daily logs</span></a><a class="nav-link" href="#/budget" data-nav="budget"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-chart-column"></use></svg><span class="nav-text">Budget</span></a></nav>
+    <div style="margin-top:auto"><div class="persona"><span class="avatar" aria-hidden="true">DN</span>
+  <span class="side-extra" style="display:grid"><strong>Diego Navarro</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Project manager</option></select></span></span></div></div>
+  </aside>
+  <div class="shell-main"><header class="mobile-bar"><button type="button" class="btn btn-quiet btn-icon menu-toggle" data-action="menu" aria-expanded="false" aria-label="Open navigation"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-menu"></use></svg></button><span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v2.5H3z" fill="#BF4A0E"/><path d="M6 8.5 4 20M18 8.5 20 20M9 8.5l-1 11.5M15 8.5l1 11.5" stroke="#BF4A0E" stroke-width="2"/></svg><span class="brand-text">TRESTLE</span></span></header><main id="main" class="shell-main" data-view-root tabindex="-1"></main></div>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

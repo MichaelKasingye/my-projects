@@ -4620,7 +4620,9 @@
       "symbol": "trestle"
     },
     "preview": {
-      "alt": "Trestle interface: schedule, open items and budget health"
+      "alt": "Trestle interface: schedule, open items and budget health",
+      "view": "home",
+      "image": "assets/img/product-previews/trestle.webp"
     },
     "featured": false,
     "features": [
@@ -4757,7 +4759,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 23,

@@ -41,3 +41,4 @@ body[data-product="trestle"] .tr-amt { font-weight: 700; }
   body[data-product="trestle"] .tr-ce li { grid-template-columns: 1fr auto; }
   body[data-product="trestle"] .tr-ce-acts { grid-column: 1 / -1; }
 }
+body[data-product="trestle"] .tr-table tbody th, body[data-product="trestle"] .tr-table tfoot th { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); color: var(--brand-text); }

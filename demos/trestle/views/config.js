@@ -1,6 +1,6 @@
 // Trestle module configs: Project home (analytics), RFIs and Daily logs (records-workspace), Submittals (pipeline).
 import { html, fmt } from '../../../assets/js/core/utils.js';
-import { hBarChart, barChart } from '../../../assets/js/core/chart.js';
+import { hBarChart } from '../../../assets/js/core/chart.js';
 import { PROJECT, CODES, COURT, codeOf, overdue, daysLate, budget, usd, usdK, usdM } from '../store.js';
 
 const isPM = (c) => c.persona === 'Project manager';
@@ -23,10 +23,10 @@ export const home = (ctx) => ({
     const open = s.rfis.filter((r) => r.status === 'Open');
     const court = COURT.map((c) => ({ label: c, value: open.filter((r) => r.court === c).length })).filter((x) => x.value);
     const b = budget(s);
-    const over = b.rows.filter((r) => r.forecast !== r.revised).map((r) => ({ label: r.id, value: Math.round((r.forecast - r.revised) / 1000), cls: r.forecast > r.revised ? 'bar' : 'bar-2' }));
+    const over = b.rows.filter((r) => r.forecast > r.revised).sort((x, y) => (y.forecast - y.revised) - (x.forecast - x.revised)).map((r) => ({ label: `${r.id} ${r.name.split(/[ ,]/)[0]}`, value: Math.round((r.forecast - r.revised) / 100) / 10 }));
     return [
       { title: 'Open RFIs by ball in court', note: 'who owes the answer', svg: hBarChart({ values: court, title: `Open RFIs by ball in court: ${court.map((c) => `${c.label} ${c.value}`).join('; ')}`, labelWidth: 150, width: 420 }) },
-      { title: 'Forecast against revised budget, $k', note: 'by cost code; pending changes and risk', svg: barChart({ values: over.map((o) => ({ ...o, value: Math.abs(o.value), label: `${o.label}${o.value < 0 ? ' (under)' : ''}` })), title: `Forecast over or under revised budget by cost code, thousands of dollars: ${over.map((o) => `${o.label} ${o.value}`).join('; ')}`, width: 420, height: 200 }) },
+      { title: 'Cost codes forecast over budget, $k', note: 'pending changes and risk', svg: hBarChart({ values: over, title: `Cost codes forecast over revised budget, thousands of dollars: ${over.map((o) => `${o.label} ${o.value}`).join('; ')}`, labelWidth: 150, width: 420 }) },
     ];
   },
   below: (s) => html`<div class="grid gap-4 tr-below">
@@ -50,7 +50,7 @@ export const rfis = (ctx) => ({
     { key: 'id', label: 'RFI', render: (r) => html`<span class="num"><strong>${r.id}</strong></span>` },
     { key: 'subject', label: 'Subject', render: (r) => html`<div>${r.subject}<br><span class="t-xs muted">${r.ref}</span></div>`, sortable: false },
     { key: 'court', label: 'Ball in court' },
-    { key: 'due', label: 'Due', sortValue: (r) => r.due, render: (r) => html`<div class="num">${dShort(r.due)}${overdue(r) ? html`<br><span class="tr-late">${daysLate(r)} ${daysLate(r) === 1 ? 'day' : 'days'} late</span>` : ''}</div>` },
+    { key: 'due', label: 'Due', sortValue: (r) => (r.status === 'Open' ? 0 : 1e13) + new Date(r.due).getTime(), render: (r) => html`<div class="num">${dShort(r.due)}${overdue(r) ? html`<br><span class="tr-late">${daysLate(r)} ${daysLate(r) === 1 ? 'day' : 'days'} late</span>` : ''}</div>` },
     { key: 'cost', label: 'Cost impact', align: 'r', render: (r) => (r.status === 'Open' ? html`<span class="muted">—</span>` : html`<span class="num">${usd(r.cost)}</span>`), sortValue: (r) => r.cost },
     { key: 'status', label: 'Status', render: (r) => html`<span class="chip" data-tone="${r.status === 'Open' ? (overdue(r) ? 'danger' : 'info') : r.status === 'Answered' ? 'warn' : 'ok'}">${r.status}</span>` },
   ],
