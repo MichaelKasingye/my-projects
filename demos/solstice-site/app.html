@@ -18,12 +18,20 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="solstice-site" data-type="display-heavy" data-radius="sm" data-density="comfortable" data-mode="light" data-shell="workspace-tabs">
-<aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
-<main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:32rem"><a class="brand" href="./" aria-label="Solstice Site home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18a9 9 0 0 1 18 0z" fill="#35618F"/><path d="M12 3v3M5.6 5.6l2 2M18.4 5.6l-2 2" stroke="#D98E04" stroke-width="1.8"/></svg><span class="brand-text">Solstice</span></a>
-<h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-<p class="muted" style="margin-top:.5rem">Solstice Site is planned in the build schedule. Its landing page is live; the clickable app is not ready yet.</p>
-<div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=solstice-site&amp;type=PROTOTYPE" data-interest data-interest-product="solstice-site" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div><p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Solstice Site</a></p></div></main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="demo-banner" aria-label="Demo controls"><span>Demo environment · simulated data</span>
+  <button type="button" class="link-btn" data-action="tour">Try this</button>
+  <button type="button" class="link-btn" data-action="reset">Reset demo data</button>
+  <button type="button" class="link-btn" data-action="interest">Express interest</button>
+  <button type="button" class="link-btn" data-action="exit">Exit demo</button></aside>
+<div class="shell shell-workspace-tabs">
+  <header class="top"><span style="color:var(--brand-on-primary)"><a class="brand" href="app.html" aria-label="Solstice Site home"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18a9 9 0 0 1 18 0z" fill="#35618F"/><path d="M12 3v3M5.6 5.6l2 2M18.4 5.6l-2 2" stroke="#D98E04" stroke-width="1.8"/></svg><span class="brand-text">Solstice</span></a></span><div class="persona"><span class="avatar" aria-hidden="true">HS</span>
+  <span class="side-extra" style="display:grid"><strong>Hanne Sørensen</strong>
+  <span data-persona-wrap><label class="sr-only" for="persona">View as</label><select id="persona" class="select" data-persona style="min-height:1.75rem;font-size:.75rem;padding-left:.4rem"><option>Architect</option></select></span></span></div></header>
+  <nav class="wtabs" aria-label="Solstice Site workspaces"><a class="nav-link" href="#/massing" data-nav="massing"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-box"></use></svg><span class="nav-text">Massing</span></a><a class="nav-link" href="#/sun" data-nav="sun"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-sun"></use></svg><span class="nav-text">Sun analysis</span></a><a class="nav-link" href="#/options" data-nav="options"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-layers"></use></svg><span class="nav-text">Options</span></a><a class="nav-link" href="#/report" data-nav="report"><svg class="icon " aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-file-text"></use></svg><span class="nav-text">Report</span></a></nav>
+  <main id="main" class="shell-main" data-view-root tabindex="-1"></main>
+</div>
+<noscript><p style="padding:2rem">This demo needs JavaScript. The <a href="./">product page</a> works without it.</p></noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

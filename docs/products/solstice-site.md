@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Solstice" + sun-arc |
 | Demo user | Hanne Sørensen, Architect (one-click) |
 | Personas | Architect |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Architects commit to a building shape before testing daylight or noise, then pay for redesigns when consultants report problems months later.

@@ -4844,7 +4844,9 @@
       "symbol": "sun-arc"
     },
     "preview": {
-      "alt": "Solstice Site interface: place and size building volumes"
+      "alt": "Solstice Site interface: place and size building volumes",
+      "view": "sun",
+      "image": "assets/img/product-previews/solstice-site.webp"
     },
     "featured": true,
     "features": [
@@ -4942,38 +4944,38 @@
       "title": "Options, Canal Wharf",
       "columns": [
         "Option",
-        "GFA",
-        "Sun on courtyard",
-        "Noise > 65 dB"
+        "Floor area",
+        "Sun on open space, 21 March",
+        "Facade over 65 dB"
       ],
       "rows": [
         [
           "A",
-          "12,400 m²",
-          "3.1 h",
-          "18%"
+          "14,064 m²",
+          "4.2 h",
+          "24%"
         ],
         [
           "B",
-          "13,900 m²",
-          "2.4 h",
-          "11%"
+          "16,944 m²",
+          "4.1 h",
+          "26%"
         ],
         [
           "C",
-          "14,200 m²",
-          "2.9 h",
-          "9%"
+          "16,368 m²",
+          "3.5 h",
+          "20%"
         ],
         [
           "D",
-          "11,800 m²",
-          "3.8 h",
-          "22%"
+          "13,248 m²",
+          "5.8 h",
+          "21%"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 24,
