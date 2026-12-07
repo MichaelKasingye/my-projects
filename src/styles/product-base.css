@@ -344,6 +344,8 @@
   @media (max-width: 767px) {
     .shell-consumer-web .top { flex-wrap: wrap; row-gap: 0; justify-content: space-between; }
     .shell-consumer-web .top nav { order: 3; flex-basis: 100%; margin: 0 calc(-1 * clamp(1rem, 4vw, 3rem)); padding: 0 clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--brand-border); }
+    .shell-consumer-web .top .nav-link { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .shell-consumer-web .top .nav-link .icon { display: none; }
   }
   .shell-consumer-web .nav-link[aria-current="page"] { box-shadow: none; background: transparent; color: var(--brand-primary-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   .shell-consumer-web .view-head { background: var(--brand-bg); border-bottom: 0; padding-left: clamp(1rem, 4vw, 3rem); padding-right: clamp(1rem, 4vw, 3rem); }

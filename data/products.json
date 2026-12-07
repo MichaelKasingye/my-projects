@@ -1811,7 +1811,9 @@
       "symbol": "arch"
     },
     "preview": {
-      "alt": "Stillroom interface: your next session and streak"
+      "alt": "Stillroom interface: your next session and streak",
+      "view": "today",
+      "image": "assets/img/product-previews/stillroom.webp"
     },
     "featured": false,
     "features": [
@@ -1941,7 +1943,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 10,
