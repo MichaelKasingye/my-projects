@@ -52,7 +52,7 @@ export function mount(el, o) {
       ${(o.filters || []).map((f) => html`<div class="field" style="min-width:10rem">
         <label class="label" for="${uidp}-f-${f.key}">${f.label}</label>
         <select class="select" id="${uidp}-f-${f.key}" data-filter="${f.key}">
-          <option value="">All</option>${optionsFor(f).map((v) => html`<option>${v}</option>`)}
+          <option value="">All</option>${optionsFor(f).map((v) => html`<option value="${v}">${f.optionLabel ? f.optionLabel(v) : v}</option>`)}
         </select></div>`)}
       <span class="t-sm muted" data-count aria-live="polite" style="padding-bottom:.55rem"></span>
       ${o.create ? html`<button class="btn btn-primary" type="button" data-create style="margin-left:auto">${icon('plus', 'icon-sm')} ${o.create.label || `New ${label}`}</button>` : ''}

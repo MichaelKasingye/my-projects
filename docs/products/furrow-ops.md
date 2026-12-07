@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Furrow" + furrows |
 | Demo user | Gareth Pryce, Farm manager (one-click) |
 | Personas | Farm manager, Operator |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Farm managers piece together what happened in each field from operator notes and machine displays. Missed overlaps and idle machines cost fuel and seed.

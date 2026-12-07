@@ -17,3 +17,30 @@ body[data-product="furrow-ops"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Furrow Ops: a farm office map. Fields in soft greens, the brook and lanes drawn plainly, machines as live dots. */
+body[data-product="furrow-ops"] .fo-land { fill: #EEF2E6; }
+body[data-product="furrow-ops"] .fo-lane { fill: none; stroke: #D9D2C3; stroke-width: 9; }
+body[data-product="furrow-ops"] .fo-brook { fill: none; stroke: #B9D3E4; stroke-width: 6; }
+body[data-product="furrow-ops"] .fo-field polygon { fill: #DCE8CF; stroke: #A9BD95; stroke-width: 1.5; }
+body[data-product="furrow-ops"] .fo-field[data-field="brook"] polygon { fill: #EFE6B8; }
+body[data-product="furrow-ops"] .fo-field[data-field="church"] polygon { fill: #CFE3C4; }
+body[data-product="furrow-ops"] .fo-fname { font: 700 13px Arial, sans-serif; fill: var(--brand-text); }
+body[data-product="furrow-ops"] .fo-fmeta { font: 11px Arial, sans-serif; fill: var(--brand-muted); }
+body[data-product="furrow-ops"] .fo-yard rect { fill: #E2DDD3; stroke: #B8AE9C; }
+body[data-product="furrow-ops"] .fo-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 9999px; margin-right: 0.2rem; vertical-align: middle; }
+body[data-product="furrow-ops"] .fo-dot[data-tone="ok"] { background: var(--status-ok); }
+body[data-product="furrow-ops"] .fo-dot[data-tone="warn"] { background: var(--status-warn); }
+body[data-product="furrow-ops"] .fo-dot[data-tone="danger"] { background: var(--status-danger); }
+body[data-product="furrow-ops"] .fo-mach { display: grid; gap: var(--gap); }
+body[data-product="furrow-ops"] .fo-mach-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+body[data-product="furrow-ops"] .fo-mach-pick button { display: grid; gap: 0.15rem; text-align: left; padding: 0.55rem 0.75rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); font: inherit; color: inherit; cursor: pointer; }
+body[data-product="furrow-ops"] .fo-mach-pick button[aria-checked="true"] { border-color: var(--brand-primary); box-shadow: inset 0 -3px 0 var(--brand-primary); }
+body[data-product="furrow-ops"] .fo-plans { display: grid; gap: calc(var(--gap) * 1.25); max-width: 60rem; }
+body[data-product="furrow-ops"] .fo-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+body[data-product="furrow-ops"] .fo-checks { list-style: none; margin: 0; padding: 0 var(--cell-x) 0.75rem; display: grid; gap: 0.3rem; font-size: var(--fs-sm); }
+body[data-product="furrow-ops"] .fo-checks li { display: flex; align-items: center; gap: 0.4rem; }
+body[data-product="furrow-ops"] .fo-checks li[data-ok="true"] .icon { color: var(--status-ok); }
+body[data-product="furrow-ops"] .fo-checks li[data-ok="false"] { color: var(--status-danger); font-weight: 700; }
+body[data-product="furrow-ops"] .fo-jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+body[data-product="furrow-ops"] .fo-jobs li { display: grid; gap: 0.45rem; padding: 0.75rem 0.9rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); }
+body[data-product="furrow-ops"] .fo-job-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
