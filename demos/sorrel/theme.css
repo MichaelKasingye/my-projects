@@ -17,3 +17,35 @@ body[data-product="sorrel"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+/* Sorrel: one calm question per screen, big tappable answers, and a care level you cannot miss. */
+body[data-product="sorrel"] .sr-start, body[data-product="sorrel"] .sr-flow, body[data-product="sorrel"] .sr-result, body[data-product="sorrel"] .sr-profile { display: grid; gap: 1rem; }
+body[data-product="sorrel"] .sr-q { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; outline: none; }
+body[data-product="sorrel"] .sr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+body[data-product="sorrel"] .sr-options { display: grid; gap: 0.5rem; }
+body[data-product="sorrel"] .sr-choice { min-height: 3.25rem; padding: 0.7rem 1rem; text-align: left; font: inherit; font-weight: 700; color: var(--brand-text); background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); cursor: pointer; }
+body[data-product="sorrel"] .sr-choice:hover { border-color: var(--brand-primary); }
+body[data-product="sorrel"] .sr-choice[aria-pressed="true"] { border: 2px solid var(--brand-primary); background: var(--brand-tint); }
+body[data-product="sorrel"] .sr-scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0.25rem; }
+body[data-product="sorrel"] .sr-num { aspect-ratio: 1; min-height: 2.6rem; font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); color: var(--brand-text); cursor: pointer; padding: 0; }
+body[data-product="sorrel"] .sr-num[aria-pressed="true"] { background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary); }
+body[data-product="sorrel"] .sr-progress { display: grid; gap: 0.35rem; }
+body[data-product="sorrel"] .sr-urgent { display: flex; gap: 0.5rem; align-items: flex-start; font-size: var(--fs-sm); padding: 0.75rem; border-left: 3px solid var(--status-danger); background: var(--brand-surface); }
+body[data-product="sorrel"] .sr-urgent .icon { color: var(--status-danger); flex: none; margin-top: 0.15rem; }
+body[data-product="sorrel"] .sr-level { padding: 1.25rem; border-radius: var(--brand-radius); color: #FFFFFF; display: grid; gap: 0.5rem; }
+body[data-product="sorrel"] .sr-level[data-tone="ok"] { background: #2F6E3B; }
+body[data-product="sorrel"] .sr-level[data-tone="info"] { background: #285C7A; }
+body[data-product="sorrel"] .sr-level[data-tone="warn"] { background: #8A4B0F; }
+body[data-product="sorrel"] .sr-level[data-tone="danger"] { background: #9B1C1C; }
+body[data-product="sorrel"] .sr-level-h { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+body[data-product="sorrel"] .sr-ladder { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+body[data-product="sorrel"] .sr-ladder li { height: 0.5rem; background: rgb(255 255 255 / 0.3); }
+body[data-product="sorrel"] .sr-ladder li[data-on="true"] { background: #FFFFFF; }
+body[data-product="sorrel"] .sr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body[data-product="sorrel"] .sr-causes { list-style: none; padding: 0; margin: 0.4rem 0; display: grid; gap: 0.5rem; }
+body[data-product="sorrel"] .sr-causes li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.5rem; align-items: start; }
+body[data-product="sorrel"] .sr-causes li div { display: grid; }
+body[data-product="sorrel"] .sr-rank { font-size: var(--fs-2xl); font-weight: 700; color: var(--brand-primary-ink); line-height: 1; }
+body[data-product="sorrel"] .sr-code { font-size: var(--fs-xl); letter-spacing: 0.05em; }
+body[data-product="sorrel"] .sr-fs { border: 0; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+body[data-product="sorrel"] .sr-meds { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+body[data-product="sorrel"] .sr-meds li { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.6rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); font-size: var(--fs-sm); }
