@@ -17,3 +17,41 @@ body[data-product="gablework"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="gablework"] .gw-swatch { width: 100%; height: auto; display: block; }
+body[data-product="gablework"] .gw-grout line { stroke: #FFFFFF; stroke-opacity: .7; stroke-width: 1; }
+body[data-product="gablework"] .gw-diff[data-dir="up"] { color: #8A4F25; font-weight: 700; }
+body[data-product="gablework"] .gw-diff[data-dir="down"] { color: var(--status-ok); font-weight: 700; }
+body[data-product="gablework"] .gw-chosen { color: var(--brand-primary); }
+body[data-product="gablework"] .gw-hold { color: var(--status-danger); font-weight: 700; }
+body[data-product="gablework"] .gw-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+body[data-product="gablework"] .gw-sum > div { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--brand-radius); padding: .8rem 1rem; display: grid; gap: .1rem; }
+body[data-product="gablework"] .gw-sum strong { font-size: 1.5rem; }
+body[data-product="gablework"] .gw-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; margin-bottom: var(--gap); }
+body[data-product="gablework"] .gw-facts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 0; }
+body[data-product="gablework"] .gw-facts dt { font-size: .75rem; color: var(--brand-muted); }
+body[data-product="gablework"] .gw-facts dd { margin: 0; font-size: 1.3rem; font-weight: 700; }
+body[data-product="gablework"] .gw-holdnote { border-left: 4px solid var(--status-danger); background: #FBEEEC; padding: .7rem 1rem; margin-bottom: var(--gap); display: grid; gap: .3rem; }
+body[data-product="gablework"] .gw-clear { border-left: 4px solid var(--status-ok); background: #EAF4EE; padding: .7rem 1rem; margin-bottom: var(--gap); }
+body[data-product="gablework"] .gw-gantt { padding: .25rem 0; }
+body[data-product="gablework"] .gw-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 10.5rem; gap: .75rem; align-items: center; padding: .45rem var(--cell-x); border-top: 1px solid var(--brand-border); }
+body[data-product="gablework"] .gw-axis { border-top: 0; font-size: .75rem; color: var(--brand-muted); font-weight: 700; }
+body[data-product="gablework"] .gw-track { position: relative; height: 1.6rem; }
+body[data-product="gablework"] .gw-axis .gw-track i { position: absolute; top: .3rem; font-style: normal; border-left: 1px solid var(--brand-border); padding-left: .3rem; }
+body[data-product="gablework"] .gw-barx { position: absolute; top: .35rem; height: .9rem; background: var(--brand-primary); border-radius: 2px; min-width: 3px; }
+body[data-product="gablework"] .gw-row[data-status="Done"] .gw-barx { background: #9DB8B7; }
+body[data-product="gablework"] .gw-row[data-status^="Waiting"] .gw-barx { background: #F6D5D0; outline: 2px dashed #B42318; outline-offset: -2px; }
+body[data-product="gablework"] .gw-today { position: absolute; top: -.45rem; bottom: -.45rem; width: 2px; background: var(--brand-secondary); }
+body[data-product="gablework"] .gw-due { position: absolute; top: .3rem; width: .9rem; height: .9rem; margin-left: -.45rem; transform: rotate(45deg); background: var(--status-danger); border: 2px solid #FFFFFF; }
+body[data-product="gablework"] .gw-due[data-state="Decided"] { background: var(--status-ok); }
+body[data-product="gablework"] .gw-due[data-state="Awaiting signature"] { background: var(--status-warn); }
+body[data-product="gablework"] .gw-key { list-style: none; padding: 0; margin: .75rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .8rem; color: var(--brand-muted); }
+body[data-product="gablework"] .gw-key li { display: flex; gap: .4rem; align-items: center; }
+body[data-product="gablework"] .gw-key-bar { width: 1.4rem; height: .6rem; background: var(--brand-primary); }
+body[data-product="gablework"] .gw-key-due { width: .7rem; height: .7rem; transform: rotate(45deg); background: var(--status-danger); }
+body[data-product="gablework"] .gw-key-due[data-state="Decided"] { background: var(--status-ok); }
+body[data-product="gablework"] .gw-key-today { width: 2px; height: 1rem; background: var(--brand-secondary); }
+@media (max-width: 760px) {
+  body[data-product="gablework"] .gw-row { grid-template-columns: minmax(0, 1fr) auto; }
+  body[data-product="gablework"] .gw-row .gw-track { grid-column: 1 / -1; grid-row: 2; }
+  body[data-product="gablework"] .gw-axis .gw-name, body[data-product="gablework"] .gw-axis .gw-st { display: none; }
+}

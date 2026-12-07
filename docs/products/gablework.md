@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Gablework" + gable |
 | Demo user | Rachel Kim, Project manager (one-click) |
 | Personas | Builder, Client |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Custom home clients change their minds by text message. Builders absorb unpriced changes and late tile choices hold up the whole schedule.

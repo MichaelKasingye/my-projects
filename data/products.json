@@ -5487,7 +5487,9 @@
       "symbol": "gable"
     },
     "preview": {
-      "alt": "Gablework interface: homes under construction"
+      "alt": "Gablework interface: homes under construction",
+      "view": "schedule",
+      "image": "assets/img/product-previews/gablework.webp"
     },
     "featured": false,
     "features": [
@@ -5587,38 +5589,38 @@
       "title": "Okafor residence",
       "columns": [
         "Phase",
-        "Starts",
+        "Week",
         "Selection due",
         "Status"
       ],
       "rows": [
         [
           "Framing",
-          "3 Mar",
+          "Weeks 3 to 5",
           "—",
           "Done"
         ],
         [
           "Rough-in",
-          "24 Mar",
-          "Fixtures",
+          "Weeks 6 to 8",
+          "Fixtures, lighting",
           "In progress"
         ],
         [
-          "Drywall",
-          "14 Apr",
-          "—",
+          "Cabinets",
+          "Weeks 11 to 12",
+          "Hardware",
           "Scheduled"
         ],
         [
           "Tile",
-          "5 May",
+          "Weeks 12 to 13",
           "Kitchen tile",
           "Waiting on client"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 27,
