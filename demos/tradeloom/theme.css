@@ -17,3 +17,35 @@ body[data-product="tradeloom"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="tradeloom"] .tl-tile { position: relative; display: grid; place-items: center; padding: 1.4rem; background: color-mix(in srgb, var(--mark) 14%, #FFFFFF); }
+body[data-product="tradeloom"] .tl-tile-loc { position: absolute; left: .6rem; bottom: .45rem; font-size: var(--fs-xs); color: #3A2E2F; }
+body[data-product="tradeloom"] .tl-brand { display: grid; gap: var(--gap); }
+body[data-product="tradeloom"] .tl-brand-head { display: flex; gap: 1.25rem; align-items: center; padding: 1.25rem; background: color-mix(in srgb, var(--mark) 10%, #FFFFFF); border: 1px solid var(--brand-border); }
+body[data-product="tradeloom"] .tl-brand-head .tl-mark { flex: none; }
+body[data-product="tradeloom"] .tl-brand-name { font-size: 1.9rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+body[data-product="tradeloom"] .tl-facts { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+body[data-product="tradeloom"] .tl-facts li { display: grid; }
+body[data-product="tradeloom"] .tl-story { max-width: 60ch; font-size: var(--fs-lg, 1.1rem); }
+body[data-product="tradeloom"] .tl-note { padding: .5rem .75rem; border-left: 3px solid var(--brand-secondary); background: var(--brand-surface); }
+body[data-product="tradeloom"] .tl-shop { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
+@media (max-width: 980px) { body[data-product="tradeloom"] .tl-shop { grid-template-columns: 1fr; } }
+body[data-product="tradeloom"] .tl-products { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+body[data-product="tradeloom"] .tl-products > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; padding: .8rem; }
+body[data-product="tradeloom"] .tl-pimg { display: grid; place-items: center; aspect-ratio: 1; background: color-mix(in srgb, var(--mark) 18%, #FFFFFF); color: #2A2223; font-weight: 700; font-size: 1.2rem; }
+body[data-product="tradeloom"] .tl-pbody { display: grid; gap: .25rem; align-content: start; }
+body[data-product="tradeloom"] .tl-qty { display: flex; align-items: center; gap: .45rem; margin-top: .35rem; }
+body[data-product="tradeloom"] .tl-qty output { min-width: 2rem; text-align: center; font-weight: 700; }
+body[data-product="tradeloom"] .tl-order { position: sticky; top: 1rem; }
+body[data-product="tradeloom"] .tl-lines { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .3rem; }
+body[data-product="tradeloom"] .tl-lines li { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--fs-sm); }
+body[data-product="tradeloom"] .tl-total { display: flex; justify-content: space-between; padding-top: .6rem; border-top: 1px solid var(--brand-border); margin-bottom: .5rem; }
+body[data-product="tradeloom"] .tl-progress { height: .55rem; background: var(--brand-bg); border: 1px solid var(--brand-border); margin-bottom: .5rem; }
+body[data-product="tradeloom"] .tl-progress i { display: block; height: 100%; background: var(--brand-secondary); }
+body[data-product="tradeloom"] .tl-order .btn { margin: .5rem 0; }
+body[data-product="tradeloom"] .tl-reorders { display: grid; gap: var(--gap); }
+body[data-product="tradeloom"] .tl-reorders .panel-head { flex-wrap: wrap; gap: .5rem; }
+body[data-product="tradeloom"] .tl-st { display: inline-block; width: 6rem; height: .5rem; background: var(--brand-bg); border: 1px solid var(--brand-border); vertical-align: middle; }
+body[data-product="tradeloom"] .tl-st i { display: block; height: 100%; background: #A59C9D; }
+body[data-product="tradeloom"] .tl-st i[data-hot="true"] { background: var(--brand-secondary); }
+@media (max-width: 600px) { body[data-product="tradeloom"] .tl-brand-head { flex-direction: column; align-items: flex-start; } body[data-product="tradeloom"] .tl-reorders .table { font-size: var(--fs-xs); } body[data-product="tradeloom"] .tl-st { width: 3rem; } }
+body[data-product="tradeloom"] .tl-reorders .table tbody th { font-weight: 400; text-transform: none; letter-spacing: 0; }

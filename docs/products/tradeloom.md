@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "Tradeloom" |
 | Demo user | Margot Lefèvre, Owner, Petit Comptoir (one-click) |
 | Personas | Retailer, Brand |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Small shops find new brands at trade fairs twice a year, and brands spend thousands on booths to meet a handful of buyers.

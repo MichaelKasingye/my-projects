@@ -6990,7 +6990,9 @@
       "text": "Tradeloom"
     },
     "preview": {
-      "alt": "Tradeloom interface: brands and products"
+      "alt": "Tradeloom interface: brands and products",
+      "view": "brand",
+      "image": "assets/img/product-previews/tradeloom.webp"
     },
     "featured": false,
     "features": [
@@ -7121,7 +7123,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 34,
