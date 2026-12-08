@@ -8275,7 +8275,9 @@
       "text": "Covers & Co"
     },
     "preview": {
-      "alt": "Covers & Co interface: tonight's reservations"
+      "alt": "Covers & Co interface: tonight's reservations",
+      "view": "floor",
+      "image": "assets/img/product-previews/covers-and-co.webp"
     },
     "featured": false,
     "features": [
@@ -8406,7 +8408,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 40,

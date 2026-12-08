@@ -20,13 +20,27 @@
 <body data-product="covers-and-co" data-type="uppercase-labels" data-radius="none" data-density="comfortable" data-mode="light">
 <aside class="demo-banner" aria-label="Demo notice">Demo environment · simulated data</aside>
 <main id="main" style="min-height:calc(100vh - 1.75rem);display:grid;place-items:center;padding:2rem 1rem">
-<div class="panel" style="padding:2rem;max-width:30rem;width:100%">
-  <a class="brand" href="./" aria-label="Covers &amp; Co home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">Covers &amp; Co</span></a>
-  <h1 class="h2" style="margin-top:1.5rem">Prototype in build</h1>
-  <p class="muted" style="margin-top:.5rem">The clickable demo of Covers &amp; Co is not ready yet. Register your interest and we will let you know when it is.</p>
-  <div class="lp-ctas"><a class="btn btn-primary btn" href="../../interest.html?product=covers-and-co&amp;type=PROTOTYPE" data-interest data-interest-product="covers-and-co" data-interest-type="PROTOTYPE" data-launch>Prototype in build — register interest</a><a class="btn btn" href="./#problem">Read the problem</a></div>
-  <p class="t-sm" style="margin-top:1.5rem"><a href="./">Back to Covers &amp; Co</a></p></div>
+<div class="panel" style="width:100%;max-width:28rem">
+  <div style="padding:1.75rem 1.75rem 0"><a class="brand" href="./" aria-label="Covers &amp; Co home"><span class="brand-text" style="font-size:1.15em;letter-spacing:-0.03em">Covers &amp; Co</span></a>
+  <h1 class="h2" style="margin-top:1.5rem">Sign in to the demo</h1>
+  <p class="muted t-sm" style="margin-top:.4rem">Simulated login. There are no real accounts or passwords; the demo account below is fictional.</p></div>
+  <div style="padding:1.25rem 1.75rem 1.75rem;display:grid;gap:1rem">
+    <button type="button" class="btn btn-primary btn-lg" data-one-click><svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="../../assets/icons/lucide.svg#i-arrow-right"></use></svg> Enter demo as Camille Durand</button>
+    <p class="t-xs muted" style="text-align:center">or sign in with the demo credentials</p>
+    <form novalidate data-login data-email="camille.durand@coversandco.example.com" data-passcode="demo-2039" style="display:grid;gap:.9rem">
+      <div class="disclaimer" data-error-summary tabindex="-1" hidden></div>
+      <div class="field" data-field="email"><label class="label" for="login-email">Demo email</label>
+        <input class="input" id="login-email" name="email" type="email" value="camille.durand@coversandco.example.com" autocomplete="off" aria-describedby="login-email-err">
+        <span class="field-error" id="login-email-err"></span></div>
+      <div class="field" data-field="passcode"><label class="label" for="login-passcode">Demo passcode</label>
+        <input class="input" id="login-passcode" name="passcode" type="text" value="demo-2039" autocomplete="off" aria-describedby="login-passcode-err login-passcode-hint">
+        <span class="field-hint" id="login-passcode-hint">Demo passcode: demo-2039. Not a real password.</span>
+        <span class="field-error" id="login-passcode-err"></span></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="t-xs muted">You will enter as Camille Durand, host. <a href="./">Back to Covers &amp; Co</a></p>
+  </div></div>
 </main>
-<script type="module" src="../../assets/js/landing.js"></script>
+<script type="module" src="../../assets/js/login.js"></script>
 </body>
 </html>

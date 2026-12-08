@@ -17,3 +17,32 @@ body[data-product="covers-and-co"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="covers-and-co"] .cc-floor { display: grid; gap: var(--gap); grid-template-columns: 17rem minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { body[data-product="covers-and-co"] .cc-floor { grid-template-columns: 1fr; } }
+body[data-product="covers-and-co"] .cc-wait-list { list-style: none; margin: 0; padding: 0; }
+body[data-product="covers-and-co"] .cc-wait-list li + li { border-top: 1px solid var(--brand-border); }
+body[data-product="covers-and-co"] .cc-pick { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .1rem .5rem; padding: .6rem var(--cell-x); }
+body[data-product="covers-and-co"] .cc-pick .t-xs { grid-column: 2; }
+body[data-product="covers-and-co"] .cc-pick:hover { background: var(--brand-tint); }
+body[data-product="covers-and-co"] .cc-pick:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: -3px; }
+body[data-product="covers-and-co"] .cc-pick[aria-pressed="true"] { background: var(--brand-tint); box-shadow: inset 4px 0 0 var(--brand-primary); }
+body[data-product="covers-and-co"] .cc-pick-time { font-weight: 700; }
+body[data-product="covers-and-co"] .cc-pick-name { font-weight: 700; }
+body[data-product="covers-and-co"] .cc-hint { padding: .6rem .8rem; margin-bottom: .75rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-left: 4px solid var(--brand-primary); border-radius: var(--radius); font-size: .9rem; }
+body[data-product="covers-and-co"] .cc-plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; padding: 1rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-top: 6px solid var(--brand-border); border-radius: var(--radius); }
+body[data-product="covers-and-co"] .cc-table { min-height: 6rem; display: grid; align-content: center; gap: .15rem; padding: .5rem .6rem; text-align: left; font: inherit; color: var(--brand-text); background: var(--brand-bg); border: 2px solid var(--brand-border); border-radius: var(--radius); cursor: pointer; }
+body[data-product="covers-and-co"] .cc-table:hover { border-color: var(--brand-primary); }
+body[data-product="covers-and-co"] .cc-table:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+body[data-product="covers-and-co"] .cc-table[data-state="seated"] { background: color-mix(in srgb, var(--status-ok) 12%, var(--brand-surface)); border-color: var(--status-ok); }
+body[data-product="covers-and-co"] .cc-table[data-state="held"] { border-style: dashed; border-color: var(--status-warn); }
+body[data-product="covers-and-co"] .cc-table[data-fit="yes"] { border-color: var(--brand-primary); }
+body[data-product="covers-and-co"] .cc-table[data-suggested="yes"] { background: var(--brand-tint); border-width: 3px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 30%, transparent); }
+body[data-product="covers-and-co"] .cc-tid { font-size: 1.2rem; font-weight: 700; }
+body[data-product="covers-and-co"] .cc-tst { font-size: .8rem; font-weight: 700; }
+@media (max-width: 640px) {
+  body[data-product="covers-and-co"] .cc-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .6rem; gap: .5rem; }
+  body[data-product="covers-and-co"] .cc-table { grid-column: auto !important; grid-row: auto !important; }
+}
+body[data-product="covers-and-co"] .cc-allergy { color: var(--status-danger); font-weight: 700; }
+body[data-product="covers-and-co"] .cc-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .9rem; }
+@media (max-width: 640px) { body[data-product="covers-and-co"] .kpi-value { font-size: 1.75rem; } }

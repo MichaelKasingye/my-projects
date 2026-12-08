@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "Covers & Co" |
 | Demo user | Camille Durand, Host (one-click) |
 | Personas | Host, Manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Hosts seat regulars without knowing it is their anniversary or that they hate the window table, and the best guests feel like strangers.
