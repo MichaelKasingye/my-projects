@@ -7637,7 +7637,9 @@
       "text": "Rr"
     },
     "preview": {
-      "alt": "Replyroom interface: open tickets with order context"
+      "alt": "Replyroom interface: open tickets with order context",
+      "view": "inbox",
+      "image": "assets/img/product-previews/replyroom.webp"
     },
     "featured": false,
     "features": [
@@ -7745,19 +7747,19 @@
           "Ella Mårtensson",
           "Where is my order?",
           "Shipping",
-          "3 h"
+          "3 h 05 min"
         ],
         [
           "Rohan Gupta",
           "Wrong size",
           "Exchange",
-          "1 h"
+          "1 h 10 min"
         ],
         [
-          "Amélie Roux",
-          "Discount code not working",
-          "Promo",
-          "40 min"
+          "Grace Mwangi",
+          "Has my order shipped?",
+          "Shipping",
+          "50 min"
         ],
         [
           "Tunde Bakare",
@@ -7767,7 +7769,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 37,

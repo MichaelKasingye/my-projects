@@ -14,6 +14,8 @@ export function mount(el, o) {
   let selected = ctx.params?.[0] || null;
   const threads = () => (store.state[o.collection] || []).filter((t) => !o.filterFn || o.filterFn(t, ctx));
   const me = ctx.product.demo.demoUser.name;
+  /** Unsent reply text per thread, kept across redraws (a macro or status change must not wipe what is typed). */
+  const drafts = {};
 
   setHTML(el, html`<div class="grid gap-4" data-inbox style="grid-template-columns:minmax(0,1fr);align-items:start">
     <section class="panel" style="overflow:hidden">
@@ -47,6 +49,7 @@ export function mount(el, o) {
     const pane = $('[data-thread]', el);
     const t = threads().find((x) => x.id === selected);
     const sideEl = el.querySelector('[data-side]');
+    const hadFocus = document.activeElement?.id === 'ib-reply';
     if (!t) { setHTML(pane, html`<div class="panel-body empty"><strong>Select a conversation</strong>Pick one from the list to read and reply.</div>`); sideEl?.remove(); return; }
     setHTML(pane, html`<div class="panel-head"><div><strong>${t.subject}</strong><div class="t-xs muted">${t.from}</div></div>
       <div class="flex gap-2 items-center">
@@ -64,6 +67,9 @@ export function mount(el, o) {
         <div class="flex gap-2 justify-end"><button class="btn btn-primary btn-sm" type="submit">Send reply</button>
         ${o.closeOnSend !== false ? html`<button class="btn btn-sm" type="submit" data-send-close>Send and close</button>` : ''}</div>
       </form>`);
+    const box = $('#ib-reply', el);
+    if (box && drafts[t.id]) box.value = drafts[t.id];
+    if (box && hadFocus) box.focus({ preventScroll: true });
     if (o.side) {
       let side = sideEl;
       if (!side) { side = document.createElement('aside'); side.className = 'panel'; side.dataset.side = ''; layout.append(side); }
@@ -85,6 +91,7 @@ export function mount(el, o) {
       const t = threads().find((x) => x.id === selected);
       const m = o.macros[Number(b.dataset.macro)];
       $('#ib-reply', el).value = typeof m.text === 'function' ? m.text(t, ctx) : m.text;
+      drafts[selected] = $('#ib-reply', el).value;
       $('#ib-reply', el).focus();
       store.dispatch('inbox:macro', { macro: m.label });
     }),
@@ -99,6 +106,7 @@ export function mount(el, o) {
       const text = f.elements.text.value.trim();
       if (!text) { $('[data-err]', f).textContent = 'Write a reply first.'; f.elements.text.focus(); return; }
       const t = threads().find((x) => x.id === selected);
+      delete drafts[t.id];
       t.messages.push({ from: me, text, at: new Date().toISOString(), me: true });
       t.at = new Date().toISOString();
       const close = e.submitter?.hasAttribute('data-send-close');
@@ -113,6 +121,7 @@ export function mount(el, o) {
       }
       ctx.toast(close ? 'Reply sent and conversation closed' : 'Reply sent');
     }),
+    on(el, 'input', '#ib-reply', (e) => { if (selected) drafts[selected] = e.target.value; }),
     on(el, 'click', '[data-new]', () => o.compose(ctx)),
     store.subscribe(draw),
     () => mq.removeEventListener('change', applyLayout),

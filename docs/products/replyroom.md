@@ -12,7 +12,7 @@
 | Brand mark | monogram: "Rr" |
 | Demo user | Sipho Dlamini, Support agent (one-click) |
 | Personas | Agent, Team lead |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Support agents copy order numbers between the helpdesk and the shop admin for every ticket, and "where is my order" questions take five minutes each.
