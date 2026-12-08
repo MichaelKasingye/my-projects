@@ -112,7 +112,7 @@ export const report = (ctx) => ({
     const blocks = working(s).steps;
     return html`<section class="panel" aria-labelledby="ss-wind-h"><div class="panel-head"><h2 class="h4" id="ss-wind-h">Wind comfort map</h2><span class="t-xs muted">blocks over 16 m bring faster wind down to the ground</span></div>
       <div class="panel-body ss-windmap">${plan({ blocks, compact: true, title: 'Wind comfort across the open space', heat: { ...wind(blocks), kind: 'wind' } })}${legend('wind')}</div></section>
-      <p class="t-xs muted" style="margin-top:var(--gap)">Fast approximations for early design, not a consultant's assessment. Sun: box shadows every 15 minutes. Noise: ${ROAD.name} at ${ROAD.db} dB at 10 m, 3 dB less per doubling of distance. Wind: an empirical rule for tall blocks, no wind tunnel.</p>`;
+      <p class="t-xs muted" style="margin-top:var(--gap)">Simulated analysis: fast approximations for early design, not a consultant's assessment. Sun: box shadows every 15 minutes. Noise: ${ROAD.name} at ${ROAD.db} dB at 10 m, 3 dB less per doubling of distance. Wind: an empirical rule for tall blocks, no wind tunnel.</p>`;
   },
   ctx,
 });

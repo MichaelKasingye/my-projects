@@ -1,7 +1,8 @@
 // Snaglist module configs: Plan (inspection) pins snags on each level's drawing; Snags (records-workspace) lists them all
 // with trade, age and status. Subcontractors see only their own trade's snags.
 import { html, fmt } from '../../../assets/js/core/utils.js';
-import { STATUSES, TONES, LEVELS, TRADES, MY_TRADE, isSub, locate, tradeOf, ageDays } from '../store.js';
+import { STATUSES, TONES, LEVELS, TRADES, MY_TRADE, ROOMS, isSub, locate, levelNo, tradeOf, ageDays } from '../store.js';
+import { spot } from '../seed.js';
 import { planDrawing, statusesFor, setStatus, assignDialog } from './shared.js';
 
 const mine = (x, ctx) => !isSub(ctx) || x.trade === MY_TRADE;
@@ -28,6 +29,10 @@ export const plan = (ctx) => ({
     { key: 'priority', label: 'Priority', type: 'select', required: true, options: ['Normal', 'High', 'Low'] },
   ],
   defaults: () => ({ priority: 'Normal' }),
+  places: (level) => [...ROOMS.flatMap((r) => [['living', 'living room'], ['bed', 'bedroom'], ['bath', 'bathroom'], ['hall', 'entrance hall']].map(([k, n]) => { const [x, y] = spot(r.n, k); return { label: `Apt ${levelNo(level)}.${r.n}, ${n}`, x, y }; })),
+    { label: `Level ${levelNo(level)} corridor`, x: spot('corr', '', 0)[0], y: 250 }, { label: 'Stair core', x: 720, y: 120 }],
+  placeLabel: 'Flat and room',
+  placeError: (x, y, level) => (locate(level, x, y) === 'Outside the building line' ? 'That spot is outside the building line. Pin snags inside a flat, the corridor or the stair core.' : ''),
   build: (rec, c) => ({ ...rec, location: locate(rec.level, rec.x, rec.y), trade: isSub(c) ? MY_TRADE : '', by: isSub(c) ? tradeOf(MY_TRADE).contact : 'Olusegun Bello', fixedAt: '', verifiedAt: '' }),
   log: (rec) => `${rec.title} pinned in ${rec.location}`,
   toast: (rec) => `Snag pinned in ${rec.location}${rec.trade ? '' : '. Assign it to a trade.'}`,

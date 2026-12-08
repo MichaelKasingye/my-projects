@@ -38,8 +38,8 @@ export function mount(el, o) {
           <svg class="map-svg" viewBox="0 0 ${W} ${H}" data-plan role="group" aria-label="${o.ariaLabel || 'Plan'}" style="cursor:${placing ? 'crosshair' : 'default'};background:var(--brand-surface)">
             ${o.plan(level, ctx)}
             ${list.map((p, i) => html`<g class="map-asset" data-pin="${p.id}" tabindex="0" role="button" aria-label="${o.pinLabel ? o.pinLabel(p, i) : `${p.title}, ${p.status}`}" aria-pressed="${p.id === selected}" transform="translate(${p.x},${p.y})">
-              <path d="M0,0 C-9,-12 -9,-22 0,-24 C9,-22 9,-12 0,0 Z" fill="${`var(--status-${(o.tones || {})[p.status] || 'info'})`}" stroke="var(--brand-surface)" stroke-width="2"/>
-              <text y="-12" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#fff">${i + 1}</text></g>`)}
+              <g class="ins-pin-shape"><path d="M0,0 C-9,-12 -9,-22 0,-24 C9,-22 9,-12 0,0 Z" fill="${`var(--status-${(o.tones || {})[p.status] || 'info'})`}" stroke="var(--brand-surface)" stroke-width="2"/>
+              <text y="-12" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#fff">${i + 1}</text></g></g>`)}
           </svg>
         </div>
         <div class="grid gap-4">
@@ -66,26 +66,33 @@ export function mount(el, o) {
     const allowed = o.statusesFor ? o.statusesFor(p, ctx) : statuses;
     const acts = (o.actions || []).filter((a) => !a.when || a.when(p, ctx));
     setHTML(box, html`<div class="panel-head"><strong>${p.title}</strong><span class="t-xs muted">${p.id}</span></div>
-      <div class="panel-body"><dl class="kv">${(o.detailFields || o.fields).map((f) => html`<dt>${f.label}</dt><dd>${f.render ? f.render(p, ctx) : (p[f.key] || '—')}</dd>`)}</dl>
+      <div class="panel-body"><dl class="kv">${(o.detailFields || o.fields).map((f) => html`<dt>${f.label}</dt><dd>${f.render ? f.render(p, ctx) : (p[f.key] === '' || p[f.key] == null ? '—' : p[f.key])}</dd>`)}</dl>
       <div class="flex flex-wrap gap-2" style="margin-top:1rem" role="group" aria-label="Status">${statuses.map((s) => html`<button type="button" class="btn btn-sm ${s === p.status ? 'btn-primary' : ''}" data-status="${s}" aria-pressed="${s === p.status}" ${s !== p.status && !allowed.includes(s) ? html`disabled` : ''}>${s}</button>`)}</div>
       ${acts.length ? html`<div class="flex flex-wrap gap-2" style="margin-top:.75rem">${acts.map((a, i) => html`<button type="button" class="btn btn-sm ${a.primary ? 'btn-primary' : ''}" data-pin-action="${i}">${a.label}</button>`)}</div>` : ''}</div>`);
   }
 
-  function addAt(x, y) {
+  // o.places?(level, ctx) -> [{label, x, y}]: a keyboard user picks where the pin goes from this list (Batch 3 review)
+  // o.placeError?(x, y, level, ctx) -> message when a spot cannot take a pin (outside the building, say)
+  function addAt(x, y, keyboard = false) {
     const fid = 'pin-new';
+    const err = !keyboard && o.placeError ? o.placeError(x, y, level, ctx) : '';
+    if (err) { ctx.toast(err); return; }
+    const places = keyboard && o.places ? o.places(level, ctx) : null;
+    const fields = places ? [{ key: '__place', label: o.placeLabel || 'Where on the plan', type: 'select', required: true, options: [{ value: '', label: 'Choose a place' }, ...places.map((q, i) => ({ value: String(i), label: q.label }))] }, ...o.fields] : o.fields;
     ctx.openDialog({
       title: o.addTitle || 'New pin',
       label: 'pin',
       body: html`<form id="${fid}" novalidate><div class="disclaimer" data-error-summary tabindex="-1" hidden style="margin-bottom:1rem"></div>
-        <div style="display:grid;gap:.9rem">${renderFields(fid, o.fields, o.defaults ? o.defaults(ctx) : {})}</div></form>`,
+        <div style="display:grid;gap:.9rem">${renderFields(fid, fields, o.defaults ? o.defaults(ctx) : {})}</div></form>`,
       actions: html`<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="${fid}">Save pin</button>`,
       onMount: (dlg) => {
         const form = dlg.querySelector('form');
         form.querySelector('input, select')?.focus();
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          const vals = readForm(form, o.fields);
-          if (!showErrors(form, validate(o.fields, vals), fid)) return;
+          const vals = readForm(form, fields);
+          if (!showErrors(form, validate(fields, vals), fid)) return;
+          if (places) { const q = places[Number(vals.__place)]; x = q.x; y = q.y; delete vals.__place; }
           const base = { ...vals, x: Math.round(x), y: Math.round(y), level, status: (o.statuses || ['Open'])[0], at: new Date().toISOString() };
           const rec = o.build ? o.build(base, ctx) : base;
           const res = store.dispatch('record:create', { collection: o.collection, record: rec, prefix: o.prefix || 'PIN', label: o.label || 'pin', log: o.log ? o.log(rec) : `Pinned "${rec.title}" on ${level || 'the plan'}` });
@@ -100,11 +107,12 @@ export function mount(el, o) {
     });
   }
 
+  const refocus = (sel) => el.querySelector(sel)?.focus();
   const offs = [
     on(el, 'change', '[data-level]', (e, s) => { level = s.value; selected = null; draw(); }),
     on(el, 'click', '[data-place]', () => {
       placing = !placing; draw();
-      if (placing) ctx.toast('Click a spot on the plan. Keyboard: press Enter on the plan to place a pin in its centre.');
+      if (placing) ctx.toast(o.places ? 'Click a spot on the plan, or press Enter again to choose the place from a list.' : 'Click a spot on the plan. Keyboard: press Enter again to place a pin in its centre.');
     }),
     on(el, 'click', '[data-plan]', (e, svg) => {
       if (!placing || e.target.closest('[data-pin]')) return;
@@ -112,10 +120,10 @@ export function mount(el, o) {
       const p = pt.matrixTransform(svg.getScreenCTM().inverse());
       addAt(p.x, p.y);
     }),
-    on(el, 'keydown', '[data-place]', (e) => { if (e.key === 'Enter' && placing) { e.preventDefault(); addAt(W / 2, H / 2); } }),
+    on(el, 'keydown', '[data-place]', (e) => { if (e.key === 'Enter' && placing) { e.preventDefault(); addAt(W / 2, H / 2, true); } }),
     on(el, 'click', '[data-pin]', (e, g) => { if (!placing) { selected = g.dataset.pin; draw(); } }),
-    on(el, 'keydown', '[data-pin]', (e, g) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = g.dataset.pin; draw(); } }),
-    on(el, 'click', '[data-pick]', (e, b) => { selected = b.dataset.pick; draw(); }),
+    on(el, 'keydown', '[data-pin]', (e, g) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selected = g.dataset.pin; draw(); refocus(`[data-pin="${CSS.escape(selected)}"]`); } }),
+    on(el, 'click', '[data-pick]', (e, b) => { selected = b.dataset.pick; draw(); refocus(`[data-pick="${CSS.escape(selected)}"]`); }),
     on(el, 'click', '[data-pin-action]', (e, b) => {
       const p = all().find((x) => x.id === selected);
       const acts = (o.actions || []).filter((a) => !a.when || a.when(p, ctx));

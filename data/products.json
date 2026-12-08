@@ -4725,7 +4725,7 @@
       }
     },
     "sample": {
-      "title": "Open RFIs, Harbourview Tower",
+      "title": "Open RFIs, Harbourview Medical Offices",
       "columns": [
         "No.",
         "Subject",
@@ -4734,28 +4734,28 @@
       ],
       "rows": [
         [
-          "RFI-118",
-          "L3 slab edge detail",
-          "Architect",
+          "RFI-047",
+          "L3 slab edge embeds",
+          "Structural engineer",
           "Overdue"
         ],
         [
-          "RFI-121",
-          "Stair 2 handrail",
-          "Structural",
-          "Fri"
+          "RFI-048",
+          "L2 fire dampers",
+          "MEP engineer",
+          "10 Dec"
         ],
         [
-          "RFI-124",
-          "Lobby ceiling height",
+          "RFI-049",
+          "L4 imaging suite ceiling",
           "Architect",
-          "Mon"
+          "14 Dec"
         ],
         [
-          "RFI-125",
-          "Roof drain size",
-          "MEP",
-          "Tue"
+          "RFI-050",
+          "L1 terrace waterproofing",
+          "Architect",
+          "16 Dec"
         ]
       ]
     },
@@ -4857,7 +4857,7 @@
       },
       {
         "title": "Sun hours",
-        "description": "Shadow and daylight on facades.",
+        "description": "Shadows and sun hours on the open space.",
         "icon": "sun"
       },
       {
@@ -4936,7 +4936,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Hanne Sørensen",
-        "email": "hanne.s.rensen@solsticesite.example.com",
+        "email": "hanne.sorensen@solsticesite.example.com",
         "role": "Architect"
       }
     },
@@ -4984,7 +4984,7 @@
     "tagline": "Pin every defect to the drawing it belongs to.",
     "story": {
       "problem": "Snag lists live in spreadsheets with photos on someone's phone. Trades fix the wrong door, and handover slips by weeks.",
-      "solution": "Drop a pin on the floor plan, attach the photo, assign the trade and track it to closed, then export the report for the client.",
+      "solution": "Drop a pin on the floor plan, describe the defect, assign the trade and track it to verified, then hand the report to the client.",
       "outcomes": [
         {
           "label": "Snags closed before handover",
@@ -5081,7 +5081,7 @@
       },
       {
         "title": "Reports",
-        "description": "Per floor or per trade.",
+        "description": "Handover report per floor.",
         "icon": "file-text"
       }
     ],
@@ -5510,7 +5510,7 @@
       },
       {
         "title": "Client portal",
-        "description": "Photos, decisions and payments due.",
+        "description": "Selections, change orders to sign and the schedule.",
         "icon": "house"
       }
     ],
@@ -5712,7 +5712,7 @@
     "features": [
       {
         "title": "Map search",
-        "description": "Draw your area, filter by price and beds.",
+        "description": "Filter the map by price and beds.",
         "icon": "map"
       },
       {
@@ -5929,12 +5929,12 @@
       },
       {
         "title": "Maintenance",
-        "description": "Requests with priority, vendor and photos.",
+        "description": "Requests with priority, vendor and cost.",
         "icon": "wrench"
       },
       {
         "title": "Tenants",
-        "description": "Leases, contacts and renewal dates.",
+        "description": "Tenant, rent status and open repairs per unit.",
         "icon": "users"
       },
       {
@@ -6008,7 +6008,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Tomasz Wiśniewski",
-        "email": "tomasz.wi.niewski@tenantry.example.com",
+        "email": "tomasz.wisniewski@tenantry.example.com",
         "role": "Property manager"
       }
     },
@@ -6091,7 +6091,7 @@
       }
     ],
     "industry": "real-estate",
-    "description": "Commercial real-estate analytics: lease and sale comps, submarket statistics and available space in one research desk.",
+    "description": "Commercial real-estate analytics: lease comps, submarket statistics and available space in one research desk.",
     "longDescription": "Brokers spend half a day building a comp set for a client pitch, copying from PDFs and old deals, and still miss recent transactions. Filter comps by submarket, size and date, compare against market statistics and export a pitch-ready comp set in minutes. It includes comps, market stats, availability and comp sets.",
     "keywords": [
       "commercial real estate",
@@ -6138,7 +6138,7 @@
     "features": [
       {
         "title": "Comps",
-        "description": "Lease and sale transactions with terms.",
+        "description": "Lease transactions with rent, term and concessions.",
         "icon": "table"
       },
       {
@@ -6189,7 +6189,7 @@
           "label": "Comps",
           "icon": "table",
           "module": "records-workspace",
-          "description": "Lease and sale comparables."
+          "description": "Lease comparables."
         },
         {
           "key": "market",
@@ -6439,8 +6439,8 @@
     "demo": {
       "mode": "one-click",
       "demoUser": {
-        "name": "Noor Al-Sayed",
-        "email": "noor.al.sayed@roomscape.example.com",
+        "name": "Hana Okafor",
+        "email": "hana.okafor@roomscape.example.com",
         "role": "Listing agent"
       }
     },
@@ -7078,7 +7078,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Margot Lefèvre",
-        "email": "margot.lef.vre@tradeloom.example.com",
+        "email": "margot.lefevre@tradeloom.example.com",
         "role": "Owner, Petit Comptoir"
       }
     },
@@ -15793,7 +15793,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Inês Carvalho",
-        "email": "in.s.carvalho@blockhours.example.com",
+        "email": "ines.carvalho@blockhours.example.com",
         "role": "Network planner"
       }
     },
@@ -16003,7 +16003,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Ivo Petrović",
-        "email": "ivo.petrovi@hangarline.example.com",
+        "email": "ivo.petrovic@hangarline.example.com",
         "role": "Maintenance controller"
       }
     },
@@ -16215,7 +16215,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Kemal Aydın",
-        "email": "kemal.ayd.n@apronops.example.com",
+        "email": "kemal.aydin@apronops.example.com",
         "role": "Airport ops controller"
       }
     },
@@ -18343,7 +18343,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Tomás Duarte",
-        "email": "tom.s.duarte@splitline.example.com",
+        "email": "tomas.duarte@splitline.example.com",
         "role": "Runner"
       }
     },
@@ -22172,7 +22172,7 @@
       "mode": "one-click",
       "demoUser": {
         "name": "Lucía Herrera",
-        "email": "luc.a.herrera@edgewall.example.com",
+        "email": "lucia.herrera@edgewall.example.com",
         "role": "Web operations"
       }
     },

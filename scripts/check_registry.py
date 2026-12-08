@@ -7,6 +7,7 @@ every served file.
 Usage: python3 scripts/check_registry.py
 """
 import re
+import unicodedata
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -177,6 +178,12 @@ def check_product(r, p, inds):
         r.error(w, 'bad demo block')
     if not re.search(r'@[\w.-]*example\.(com|org|net)$', du.get('email', '')):
         r.error(w, f'demo email must use an example.com domain: {du.get("email")}')
+    # the local part spells the person's name in ASCII ("hanne.sorensen", not "hanne.s.rensen") (Batch 3 review)
+    local = du.get('email', '').split('@')[0]
+    ascii_last = unicodedata.normalize('NFKD', (du.get('name') or 'x').split()[-1].lower().translate(str.maketrans({'ø': 'o', 'æ': 'ae', 'ß': 'ss', 'ł': 'l', 'ı': 'i'}))).encode('ascii', 'ignore').decode()
+    last = re.sub(r'[^a-z]', '', ascii_last)
+    if not re.fullmatch(r'[a-z]+(\.[a-z]+)+', local) or last not in local.replace('.', ''):
+        r.error(w, f'demo email does not spell the name: {du.get("email")} for {du.get("name")}')
     ref_words = {x.lower() for x in re.findall(r'[A-Za-z0-9]+', p.get('reference', '')) if len(x) > 2}
     name_words = {x.lower() for x in re.findall(r'[A-Za-z0-9]+', p.get('name', ''))}
     if ref_words & name_words:

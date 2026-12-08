@@ -1,7 +1,7 @@
 // Search (map-ops): listings on the Linden Park street map with price labels, filters for price, bedrooms and type, and
 // a side panel with the estimate, save and viewing request for the selected home.
 import { mount } from '../../../assets/js/modules/map-ops.js';
-import { html, setHTML, on, $ } from '../../../assets/js/core/utils.js';
+import { html, setHTML, on, $, fmt } from '../../../assets/js/core/utils.js';
 import { filtered, estimateFor, listingOf, savedOf, usd, usdK, AREA } from '../store.js';
 import { streetMap, viewingDialog } from './shared.js';
 
@@ -46,7 +46,7 @@ export function render(el, ctx) {
       return html`<p class="pc-price num">${usd(l.price)}</p>
         <p class="t-sm">${l.beds} bed · ${l.baths} bath · ${l.sqft.toLocaleString('en-US')} sq ft · ${l.type}</p>
         <p class="t-sm" style="margin-top:.5rem">Estimate <strong class="num">${usd(e.value)}</strong> <span class="t-xs muted">(${usdK(e.low)} to ${usdK(e.high)}, from 5 sales)</span></p>
-        ${sv?.viewing ? html`<p class="t-sm pc-viewing" style="margin-top:.5rem">Viewing requested ${sv.viewing.date} at ${sv.viewing.time}</p>` : ''}`;
+        ${sv?.viewing ? html`<p class="t-sm pc-viewing" style="margin-top:.5rem">Viewing requested ${fmt.dateShort(`${sv.viewing.date}T12:00`)} at ${sv.viewing.time}</p>` : ''}`;
     },
     panelActions: (a, c) => {
       const sv = savedOf(c.store.state, a.id);

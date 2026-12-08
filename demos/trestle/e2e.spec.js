@@ -28,6 +28,7 @@ export default async function heroWorkflow(t) {
 
   await t.go('#/home');
   await t.expectText('[data-kpi="Forecast at completion"]', 'pending changes');
+  await t.expectText('[data-kpi="Schedule"]', '5 days behind');
 
   await t.go('#/submittals');
   await t.click('[data-move="SUB-033"][data-to="Under review"]');

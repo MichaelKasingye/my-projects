@@ -39,7 +39,7 @@ export const tags = (ctx) => ({
     actions: [
       { label: 'Show in the room', primary: true, run: (t, x) => { x.store.dispatch('face', { room: t.room, wall: fixtureOf(t.feature).wall }); x.navigate('tour', t.room); return true; } },
       { label: 'Answer', when: (t, x) => isAgent(x) && t.status === 'Open', run: (t, x) => { answerDialog(x, t); return true; } },
-      { label: 'Remove', when: (_t, x) => isAgent(x), run: (t, x) => { x.store.dispatch('tag:remove', { id: t.id }); return true; }, toast: (t) => `${t.id} removed` },
+      { label: 'Remove', when: (_t, x) => isAgent(x), run: (t, x) => { x.confirmDialog(`Remove ${t.id}`, `${t.by}'s ${t.kind.toLowerCase()} on the ${fixtureOf(t.feature).name.toLowerCase()} is deleted for everyone.`, 'Remove').then((ok) => { if (ok) { x.store.dispatch('tag:remove', { id: t.id }); x.toast(`${t.id} removed`); } }); return true; } },
     ],
   },
 });

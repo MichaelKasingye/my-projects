@@ -1,7 +1,7 @@
 // Porchlight Saved homes (records-workspace): the shortlist with price changes since saving, the estimate, and viewings.
 import { html, fmt } from '../../../assets/js/core/utils.js';
 import { listingOf, estimateFor, usd, AGENT } from '../store.js';
-import { viewingDialog } from './shared.js';
+import { viewingDialog, unsave } from './shared.js';
 
 const L = (r) => listingOf(r.id);
 const change = (r) => L(r).price - r.savedPrice;
@@ -43,7 +43,7 @@ export const saved = (ctx) => ({
       { label: 'Open listing', primary: true, run: (r, c) => { c.navigate('listing', r.id); return true; } },
       { label: 'Request viewing', when: (r) => !r.viewing && L(r).status === 'For sale', run: (r, c) => { viewingDialog(r.id, c); return true; } },
       { label: 'Cancel viewing', when: (r) => !!r.viewing, run: (r, c) => c.store.dispatch('viewing:cancel', { id: r.id }), toast: 'Viewing cancelled' },
-      { label: 'Remove', run: (r, c) => c.store.dispatch('home:unsave', { id: r.id }), toast: 'Removed from saved homes' },
+      { label: 'Remove', run: (r, c) => { unsave(r.id, c); return true; } },
     ],
   },
 });

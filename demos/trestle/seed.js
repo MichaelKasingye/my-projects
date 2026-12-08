@@ -10,7 +10,7 @@ export const CODES = [
   { id: '03', name: 'Concrete', budget: 2860000, committed: 2812000, toDate: 2190000, risk: 38000 },
   { id: '05', name: 'Structural steel and metals', budget: 2310000, committed: 2266000, toDate: 1312000, risk: 0 },
   { id: '07', name: 'Roofing and waterproofing', budget: 690000, committed: 655000, toDate: 61000, risk: -12000 },
-  { id: '08', name: 'Curtain wall and openings', budget: 1940000, committed: 1968000, toDate: 214000, risk: 0 },
+  { id: '08', name: 'Curtain wall and openings', budget: 1940000, committed: 1968000, toDate: 214000, risk: 28000 },
   { id: '09', name: 'Finishes', budget: 2180000, committed: 1260000, toDate: 0, risk: 45000 },
   { id: '22', name: 'Plumbing, HVAC and fire protection', budget: 3050000, committed: 2980000, toDate: 402000, risk: -20000 },
   { id: '26', name: 'Electrical', budget: 1820000, committed: 1795000, toDate: 288000, risk: 0 },

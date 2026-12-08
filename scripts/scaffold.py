@@ -10,6 +10,7 @@ For every product folder demos/<slug>/ this writes:
 A page is only regenerated while it still carries data-generated="scaffold". Remove that attribute to hand-own a page.
 Usage: python3 scripts/scaffold.py [slug ...]
 """
+import re
 import html as H
 import json
 import random
@@ -225,7 +226,10 @@ def section(p, key):
   <h2 class="lp-kicker" id="customers-h">Built for</h2><ul class="lp-list">{''.join(f"<li>{e(c)}</li>" for c in p['targetCustomers'])}</ul></div></section>'''
     if key == 'cta':
         band = p['landing']['composition'] in ('split-hero', 'consumer-app', 'product-shot', 'metrics-led')
-        task = p['demoTour'][1]['step'] if len(p['demoTour']) > 1 else p['demoTour'][0]['step']
+        # the CTA quotes one tour step on its own, so skip steps that lean on an earlier one ("assign it to Joinery")
+        tour = [t['step'] for t in p['demoTour']]
+        order = tour[1:2] + tour[:1] + tour[2:]
+        task = next((t for t in order if not re.search(r'\b(it|them|this|that)\b', t, re.I)), order[0])
         return f'''<section class="lp-section {'lp-band' if band else 'lp-closing'}" id="cta" aria-labelledby="cta-h"><div class="lp-wrap">
   <h2 id="cta-h">{f'Try it yourself: {e(task[0].lower() + task[1:])}.' if is_complete(p) else 'This prototype is being built.'}</h2>
   <p style="margin-top:.75rem;max-width:50ch">{'One click opens the demo with fictional data. Nothing you do there is real or stored after you close the tab.' if is_complete(p) else 'Register your interest and we will tell you when the clickable demo is ready.'}</p>

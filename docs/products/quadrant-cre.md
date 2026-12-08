@@ -37,13 +37,13 @@ Add three lease comps to a new comp set for a client pitch and see the averages 
 ## Views
 | Key | Label | Module | Purpose |
 |---|---|---|---|
-| `comps` | Comps | records-workspace | Lease and sale comparables. |
+| `comps` | Comps | records-workspace | Lease comparables. |
 | `market` | Market | custom | Submarket vacancy and rent trends. |
 | `availability` | Availability | records-workspace | Space on the market. |
 | `sets` | Comp sets | custom | Saved comp sets and averages. |
 
 ## Features
-- **Comps**: Lease and sale transactions with terms.
+- **Comps**: Lease transactions with rent, term and concessions.
 - **Market stats**: Vacancy, absorption and rent by submarket.
 - **Availability**: Spaces on the market now.
 - **Comp sets**: Save and export for pitches.

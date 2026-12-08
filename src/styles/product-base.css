@@ -460,3 +460,8 @@
   /* links inside running text are underlined, so they never rely on colour alone */
   :where(p, li, dd, td) a:not(.btn):not(.nav-link):not([class*="chip"]) { text-decoration: underline; text-underline-offset: 2px; }
 }
+
+/* Inspection pins: the drawing scales down on phones, so the pins scale back up to stay tappable (Batch 3 review). */
+@media (max-width: 640px) {
+  .ins-pin-shape { transform: scale(2); }
+}

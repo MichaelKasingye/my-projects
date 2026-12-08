@@ -46,7 +46,7 @@ As the client, choose the upgraded kitchen tile and approve the change order; th
 - **Schedule**: Phases with dependencies and selection deadlines.
 - **Selections**: Clients pick finishes with price differences.
 - **Change orders**: Priced, signed, added to the contract.
-- **Client portal**: Photos, decisions and payments due.
+- **Client portal**: Selections, change orders to sign and the schedule.
 
 ## Built for
 Custom home builders, Remodelers, Design-build firms

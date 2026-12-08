@@ -1,5 +1,6 @@
 // Budget (custom): cost codes with original, approved changes, revised budget, pending changes and forecast at
 // completion, a cost-to-date bar per code, and the change events a project manager approves or voids.
+import { simLabel } from '../../../assets/js/core/notices.js';
 import { html, setHTML, on, fmt } from '../../../assets/js/core/utils.js';
 import { budget, codeOf, usd, usdK, usdM, PROJECT } from '../store.js';
 
@@ -33,6 +34,7 @@ export function render(el, ctx) {
       </table></div>
       <p class="t-xs muted">Forecast = revised budget + pending changes + projected over or under on work not yet bought. Variance is revised minus forecast; negative is over.</p>
       <section class="panel" aria-labelledby="tr-ce-h"><div class="panel-head"><h2 class="h4" id="tr-ce-h">Change events</h2><span class="t-xs muted">${pend.length} pending, ${usd(pend.reduce((a, c) => a + c.amount, 0))}</span></div>
+        ${pend.length && isPM(ctx) ? html`<div style="padding:.5rem var(--cell-x) 0">${simLabel()}</div>` : ''}
         <ul class="tr-ce" data-changes>${[...pend, ...done].map((c) => html`<li data-ce="${c.id}">
           <div><strong class="num">${c.id}</strong> ${c.title}<br><span class="t-xs muted">${c.code} ${codeOf(c.code).name} · from ${c.source.startsWith('RFI') ? html`<a href="#/rfis/${c.source}">${c.source}</a>` : c.source} · ${fmt.dateShort(c.at)}</span></div>
           <span class="num tr-amt">${usd(c.amount)}</span>
@@ -45,7 +47,9 @@ export function render(el, ctx) {
     on(el, 'click', '[data-approve]', async (_e, b) => {
       const c = store.state.changes.find((x) => x.id === b.dataset.approve);
       const f = b.dataset.funding;
-      const msg = f === 'Contingency' ? `${usd(c.amount)} comes out of the contingency (${usdK(budget(store.state).contingency)} left) and onto ${c.code} ${codeOf(c.code).name}.` : `${usd(c.amount)} is added to the contract and to ${c.code} ${codeOf(c.code).name}. The owner signs the change order.`;
+      const left = budget(store.state).contingency;
+      if (f === 'Contingency' && c.amount > left) { ctx.toast(`${c.id} is ${usd(c.amount)}; only ${usdK(left)} of contingency is left. Fund it by owner change order.`); return; }
+      const msg = f === 'Contingency' ? `${usd(c.amount)} comes out of the contingency (${usdK(left)} left) and onto ${c.code} ${codeOf(c.code).name}.` : `${usd(c.amount)} is added to the contract and to ${c.code} ${codeOf(c.code).name}. The owner signs the change order.`;
       if (!(await ctx.confirmDialog(`Approve ${c.id}`, msg, 'Approve'))) return;
       flash = c.code;
       store.dispatch('ce:approve', { id: c.id, funding: f });

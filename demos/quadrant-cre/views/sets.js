@@ -2,6 +2,7 @@
 // net effective rent, term and concessions, the spread against each comp's submarket, and a CSV export.
 import { html, setHTML, on, $, fmt } from '../../../assets/js/core/utils.js';
 import { setOf, compsOf, averages, ner, psf, sfm, marketOf } from '../store.js';
+import { newSet } from './config.js';
 
 const csvCell = (v) => { const t = String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
 
@@ -12,15 +13,15 @@ export function render(el, ctx) {
   function draw() {
     const s = store.state;
     const set = setOf(s, open) || s.sets[0];
-    if (!set) { setHTML(el, html`<div class="empty"><strong>No comp sets yet</strong>Open a comp and choose Add to comp set.</div>`); return; }
+    if (!set) { setHTML(el, html`<div class="empty"><strong>No comp sets yet</strong>Open a comp and choose Add to comp set, or <button type="button" class="link-btn" data-new-set>start an empty set</button>.</div>`); return; }
     open = set.id;
     const cs = compsOf(s, set); const av = cs.length ? averages(cs) : null;
     const subs = [...new Set(cs.map((c) => c.submarket))];
     setHTML(el, html`<div class="qc-sets">
-      <nav class="panel qc-setlist" aria-label="Comp sets"><div class="panel-head"><strong class="t-sm">Comp sets</strong><span class="t-xs muted">${s.sets.length}</span></div>
+      <nav class="panel qc-setlist" aria-label="Comp sets"><div class="panel-head"><strong class="t-sm">Comp sets <span class="muted">${s.sets.length}</span></strong><button type="button" class="btn btn-sm" data-new-set>New set</button></div>
         <ul>${s.sets.map((x) => html`<li><button type="button" class="nav-link" data-set="${x.id}" aria-current="${x.id === set.id ? 'true' : 'false'}"><span>${x.name}<br><span class="t-xs muted">${x.comps.length} comps${x.id === s.active ? ' · active' : ''}</span></span></button></li>`)}</ul></nav>
       <section class="panel" aria-labelledby="qc-set-h" data-set-detail>
-        <div class="panel-head"><div><h2 class="h4" id="qc-set-h">${set.name}</h2><span class="t-xs muted">${set.client || 'No client named'} · created ${fmt.dateShort(set.created)}</span></div>
+        <div class="panel-head"><div><h2 class="h4" id="qc-set-h" tabindex="-1">${set.name}</h2><span class="t-xs muted">${set.client || 'No client named'} · created ${fmt.dateShort(set.created)}</span></div>
           <div class="flex flex-wrap gap-2">${set.id !== s.active ? html`<button type="button" class="btn btn-sm" data-activate>Add comps to this set</button>` : html`<span class="chip" data-tone="brand">Active</span>`}
             <button type="button" class="btn btn-sm btn-primary" data-export ${cs.length ? '' : html`disabled`}>Export CSV</button></div></div>
         ${av ? html`<div class="kpis qc-avg" data-averages>
@@ -56,8 +57,13 @@ export function render(el, ctx) {
 
   const offs = [
     on(el, 'click', '[data-set]', (_e, b) => { open = b.dataset.set; draw(); $(`[data-set="${open}"]`, el)?.focus(); }),
-    on(el, 'click', '[data-activate]', () => { store.dispatch('set:activate', { id: open }); ctx.toast('New comps go to this set'); }),
-    on(el, 'click', '[data-remove]', (_e, b) => { store.dispatch('set:remove', { set: open, id: b.dataset.remove }); ctx.toast(`${b.dataset.remove} removed`); }),
+    on(el, 'click', '[data-activate]', () => { store.dispatch('set:activate', { id: open }); ctx.toast('New comps go to this set'); $('[data-export]', el)?.focus(); }),
+    on(el, 'click', '[data-new-set]', () => newSet(null, ctx, () => { open = store.state.active; draw(); $(`[data-set="${open}"]`, el)?.focus(); })),
+    on(el, 'click', '[data-remove]', (_e, b) => {
+      const next = b.closest('tr').nextElementSibling?.dataset.comp || b.closest('tr').previousElementSibling?.dataset.comp;
+      store.dispatch('set:remove', { set: open, id: b.dataset.remove }); ctx.toast(`${b.dataset.remove} removed`);
+      ($(next ? `[data-remove="${next}"]` : '#qc-set-h', el))?.focus();
+    }),
     on(el, 'click', '[data-export]', exportCsv),
     store.subscribe(draw),
   ];

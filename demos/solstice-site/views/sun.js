@@ -68,7 +68,7 @@ export function render(el, ctx) {
               <button type="button" class="btn btn-primary" data-save style="width:100%">Save as Option ${nextLetter(s)}</button>`
             : html`<p class="t-sm" data-stale>${run ? 'The massing or the day has changed since the last run.' : 'No analysis has been run on this massing yet.'}</p>
               <p class="t-sm muted">Run the analysis to see hours of direct sun across the open space, then save the massing as an option to compare it.</p>`}
-            <p class="t-xs muted">Fast approximation for early design: box shadows every 15 minutes at ${SITE.name}'s latitude, no reflected light. Confirm with a daylight consultant before planning.</p>
+            <p class="t-xs muted">Simulated analysis: a fast approximation for early design, box shadows every 15 minutes at ${SITE.name}'s latitude, no reflected light. Confirm with a daylight consultant before planning.</p>
           </div></aside>
       </div></div>`);
   }

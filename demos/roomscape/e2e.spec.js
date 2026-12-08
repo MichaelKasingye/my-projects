@@ -39,6 +39,9 @@ export default async function heroWorkflow(t) {
   await t.submit('#rs-m-form');
   await t.expectText('#rs-m-label-err', 'label');
   await t.fill('#rs-m-label', 'Sofa wall');
+  await t.click('[data-quick="width"]');
+  t.expect(t.$('#rs-m-label').value === 'Sofa wall', 'the label survives a redraw');
+  await t.expectText('[data-readout]', '6.00 m');
   await t.submit('#rs-m-form');
   await t.expectText('[data-saved]', 'Sofa wall');
   await t.expectText('[data-saved]', '6.00 m');

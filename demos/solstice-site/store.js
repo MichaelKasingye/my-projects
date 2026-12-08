@@ -30,7 +30,9 @@ export const store = createStore({
     },
     'option:save': (s, { name, title, note }) => {
       const blocks = clone(working(s).steps);
-      const id = `OPT-${name.replace(/^Option\s*/i, '').toUpperCase().replace(/[^A-Z0-9]/g, '') || s.options.length + 1}`;
+      const stem = `OPT-${name.replace(/^Option\s*/i, '').toUpperCase().replace(/[^A-Z0-9]/g, '') || s.options.length + 1}`;
+      // names that differ only in punctuation ("C2", "C-2") would share an id: suffix until unique (Batch 3 review)
+      let id = stem; for (let k = 2; s.options.some((o) => o.id === id); k += 1) id = `${stem}-${k}`;
       s.options.unshift({ id, name, title, blocks, status: 'Draft', savedAt: new Date().toISOString(), by: 'Hanne Sørensen', note });
       const m = metrics(blocks);
       return { log: `Saved ${name}: ${m2(m.gfa)}, ${hrs(m.sunAvg)} sun on 21 March`, event: 'option:save' };

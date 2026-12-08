@@ -18,7 +18,7 @@
 Snag lists live in spreadsheets with photos on someone's phone. Trades fix the wrong door, and handover slips by weeks.
 
 ## How we solve it
-Drop a pin on the floor plan, attach the photo, assign the trade and track it to closed, then export the report for the client.
+Drop a pin on the floor plan, describe the defect, assign the trade and track it to verified, then hand the report to the client.
 
 ## Outcome signals (illustrative demo figures)
 - **98% vs 71%**: Snags closed before handover
@@ -46,7 +46,7 @@ Pin a defect on the Level 2 plan, assign it to the joinery trade, and see it in 
 - **Plan pins**: Defects placed on the drawing.
 - **Trade assignment**: Each snag goes to one subcontractor.
 - **Status tracking**: Open, fixed, verified.
-- **Reports**: Per floor or per trade.
+- **Reports**: Handover report per floor.
 
 ## Built for
 Main contractors, Developers, Facility managers

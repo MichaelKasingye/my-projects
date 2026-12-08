@@ -1,7 +1,7 @@
 // Trestle module configs: Project home (analytics), RFIs and Daily logs (records-workspace), Submittals (pipeline).
 import { html, fmt } from '../../../assets/js/core/utils.js';
 import { hBarChart } from '../../../assets/js/core/chart.js';
-import { PROJECT, CODES, COURT, codeOf, overdue, daysLate, budget, usd, usdK, usdM } from '../store.js';
+import { PROJECT, CODES, COURT, codeOf, overdue, daysLate, budget, behind, usd, usdK, usdM } from '../store.js';
 
 const isPM = (c) => c.persona === 'Project manager';
 const dShort = (v) => fmt.dateShort(v);
@@ -13,7 +13,7 @@ export const home = (ctx) => ({
     const late = open.filter(overdue);
     const review = s.submittals.filter((x) => ['Submitted', 'Under review'].includes(x.stage));
     return [
-      { label: 'Schedule', value: `Day ${PROJECT.today}`, note: `of ${PROJECT.days} · ${PROJECT.behind} days behind`, tone: PROJECT.behind > 0 ? 'warn' : '' },
+      { label: 'Schedule', value: `Day ${PROJECT.today}`, note: `of ${PROJECT.days} · ${behind(s)} days behind`, tone: behind(s) > 0 ? 'warn' : '' },
       { label: 'Open RFIs', value: String(open.length), delta: late.length ? `${late.length} overdue` : 'none overdue', deltaDir: late.length ? 'down' : 'up', good: !late.length },
       { label: 'Submittals in review', value: String(review.length), note: `${s.submittals.filter((x) => x.stage === 'Revise and resubmit').length} to resubmit` },
       { label: 'Forecast at completion', value: usdM(b.forecast), delta: `${usd(b.forecast - b.revised)} vs revised budget`, deltaDir: b.forecast > b.revised ? 'up' : 'down', good: b.forecast <= b.revised, note: `${usdK(b.pending)} in pending changes` },

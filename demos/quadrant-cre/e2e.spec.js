@@ -38,4 +38,14 @@ export default async function heroWorkflow(t) {
   await t.go('#/sets/SET-2');
   await t.click('[data-remove="LC-6088"]');
   await t.expectCount('[data-set-comps] tr[data-comp]', 2);
+
+  // a second pitch: start an empty set from Comp sets and it becomes the active set
+  await t.click('[data-new-set]');
+  await t.waitFor(() => t.$('#qc-set'), { message: 'new set form opens' });
+  await t.fill('#qc-set-name', 'Orrin Labs expansion');
+  await t.submit('#qc-set');
+  await t.expectCount('[data-set]', 3);
+  await t.expectText('[data-set-detail]', 'Orrin Labs expansion');
+  await t.go('#/comps');
+  await t.expectText('[data-active-set]', 'Orrin Labs expansion');
 }

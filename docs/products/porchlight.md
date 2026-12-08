@@ -43,7 +43,7 @@ Save a listing from the map, request a viewing, and see it on your Saved homes l
 | `estimate` | Estimate a home | custom | Get an estimate for any address. |
 
 ## Features
-- **Map search**: Draw your area, filter by price and beds.
+- **Map search**: Filter the map by price and beds.
 - **Listing detail**: Photos replaced by floor plan sketches, facts and history.
 - **Estimate with comps**: The five sales behind the number.
 - **Saved homes**: Shortlist with price change alerts.

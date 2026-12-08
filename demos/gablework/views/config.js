@@ -62,7 +62,7 @@ export const selections = (ctx) => ({
   },
   price: (o) => o.price,
   formatPrice: (v) => usd(v),
-  detail: (o) => { const cat = catOf(o.cat); return html`<p>${o.note || `${o.maker} ${o.name.toLowerCase()}.`}</p><dl class="kv" style="margin-top:1rem"><dt>Allowance</dt><dd>${usd(cat.allowance)}</dd><dt>Price</dt><dd>${usd(o.price)}</dd><dt>Difference</dt><dd>${signed(o.price - cat.allowance)}</dd>${o.extraDays ? html`<dt>Schedule</dt><dd>adds ${o.extraDays} days to ${cat.phase === 'tile' ? 'tiling' : cat.name.toLowerCase()}</dd>` : ''}</dl>`; },
+  detail: (o) => { const cat = catOf(o.cat); return html`<p>${o.note || `${o.maker} ${o.name.toLowerCase()}.`}</p><dl class="kv" style="margin-top:1rem"><dt>Allowance</dt><dd>${usd(cat.allowance)}</dd><dt>Price</dt><dd>${usd(o.price)}</dd><dt>Difference</dt><dd>${signed(o.price - cat.allowance)}</dd>${o.extraDays ? html`<dt>Schedule</dt><dd>adds ${o.extraDays} days to ${PHASES.find((ph) => ph.key === cat.phase).name.toLowerCase()}</dd>` : ''}</dl>`; },
   select: {
     label: (o, c) => (c.store.state.chosen[o.cat] === o.id ? 'Chosen' : isClient(c) ? 'Choose' : 'Client chooses'),
     disabled: (o, c) => !isClient(c) || c.store.state.chosen[o.cat] === o.id || (c.store.state.chosen[o.cat] && selectionState(c.store.state, o.cat) === 'Decided'),
@@ -70,7 +70,7 @@ export const selections = (ctx) => ({
       const s = c.store.state; const cat = catOf(o.cat); const diff = o.price - cat.allowance;
       if (!isClient(c) || s.chosen[o.cat] === o.id || (s.chosen[o.cat] && selectionState(s, o.cat) === 'Decided')) return;
       const replacing = pendingCO(s, o.cat);
-      const msg = diff ? `${o.name} is ${signed(diff)} against the ${usd(cat.allowance)} allowance. A change order comes to you to sign${o.extraDays ? `, and tiling takes ${o.extraDays} more days` : ''}.${replacing ? ` It replaces ${replacing.id}.` : ''}` : `${o.name} is within the ${usd(cat.allowance)} allowance. Nothing to sign.`;
+      const msg = diff ? `${o.name} is ${signed(diff)} against the ${usd(cat.allowance)} allowance. A change order comes to you to sign${o.extraDays ? `, and ${PHASES.find((ph) => ph.key === cat.phase).name.toLowerCase()} takes ${o.extraDays} more days` : ''}.${replacing ? ` It replaces ${replacing.id}.` : ''}` : `${o.name} is within the ${usd(cat.allowance)} allowance. Nothing to sign.`;
       if (!(await c.confirmDialog(`Choose ${o.name}?`, msg, 'Choose'))) return;
       c.store.dispatch('selection:choose', { id: o.id });
       c.toast(diff ? `${cat.name} chosen. Sign the change order to confirm it.` : `${cat.name} chosen`);

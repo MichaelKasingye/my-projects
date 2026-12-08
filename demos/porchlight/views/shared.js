@@ -50,7 +50,7 @@ export function viewingDialog(id, ctx) {
   ctx.openDialog({
     title: `Request a viewing: ${l.address}`,
     body: html`<form id="${fid}" novalidate><div class="disclaimer" data-error-summary tabindex="-1" hidden style="margin-bottom:1rem"></div>
-      <p class="t-sm" style="margin-bottom:1rem">${AGENT.name} at ${AGENT.office} confirms the time. ${had ? `This replaces your request for ${had.date} at ${had.time}.` : 'The home is added to your saved homes.'}</p>
+      <p class="t-sm" style="margin-bottom:1rem">${AGENT.name} at ${AGENT.office} confirms the time. ${had ? `This replaces your request for ${fmt.dateShort(`${had.date}T12:00`)} at ${had.time}.` : 'The home is added to your saved homes.'}</p>
       <div style="display:grid;gap:.9rem">${renderFields(fid, f, had ? { date: had.date, time: had.time } : {})}</div></form>`,
     actions: html`<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="${fid}">Request viewing</button>`,
     onMount: (dlg) => {
@@ -66,4 +66,13 @@ export function viewingDialog(id, ctx) {
       });
     },
   });
+}
+
+/** Remove a saved home; when a viewing is requested, confirm first because the request is withdrawn too (Batch 3 review). */
+export async function unsave(id, ctx) {
+  const l = listingOf(id); const v = savedOf(ctx.store.state, id)?.viewing;
+  if (v && !(await ctx.confirmDialog(`Remove ${l.address}?`, `Your viewing request for ${fmt.date(`${v.date}T12:00`)} at ${v.time} is withdrawn as well.`, 'Remove and withdraw'))) return false;
+  ctx.store.dispatch('home:unsave', { id });
+  ctx.toast(`${l.address} removed from saved homes${v ? '; viewing request withdrawn' : ''}`);
+  return true;
 }

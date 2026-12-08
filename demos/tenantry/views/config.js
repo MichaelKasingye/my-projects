@@ -105,6 +105,8 @@ export const maintenance = (ctx) => ({
   titleOf: (o) => `${o.id} · ${o.title}`,
   meta: (o, c) => html`${unitLabel(unitOf(c.store.state, o.unitId))}<br><span class="tn-pri" data-p="${o.priority}">${o.priority}</span> · ${o.vendor || 'no vendor yet'}${o.stage === 'Closed' ? html` · ${usd(o.cost)}` : html` · ${fmt.ago(o.reported)}`}`,
   laneTotal: (cards) => (cards.some((o) => o.priority === 'Urgent' && o.stage !== 'Closed') ? 'urgent inside' : ''),
+  // a closed request keeps its resolution and cost; a recurrence is a new request (Batch 3 review)
+  guard: (o) => (o.stage === 'Closed' ? `${o.id} is closed. Log a new request if the problem comes back.` : null),
   onMove: (o, from, to, c) => {
     if ((to === 'Assigned' || to === 'In progress') && !o.vendor) { stageDialog(o, to, c); return false; }
     if (to === 'Closed') { stageDialog(o, to, c); return false; }

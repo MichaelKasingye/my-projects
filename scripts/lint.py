@@ -229,6 +229,9 @@ def lint_js(r):
                 r.error(f'{where}:{i}', f'filler word "{m.group(0)}"')
             if EMOJI.search(line):
                 r.error(f'{where}:{i}', 'emoji in JS')
+            # the shell owns main[data-view]; a product attribute of the same name collides with it (Batch 3 review)
+            if where.startswith('demos/') and re.search(r'''data-view(?:=|\]|["'\s>])''', line):
+                r.error(f'{where}:{i}', 'data-view is reserved for the app shell; name the product attribute something else')
         for m in re.finditer(r'''(?:^|\s)(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]''', code, re.M):
             spec = m.group(1) or m.group(2)
             if not spec.startswith(('./', '../')):

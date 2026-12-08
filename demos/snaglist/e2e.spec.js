@@ -12,6 +12,9 @@ export default async function heroWorkflow(t) {
   await t.go('#/plan');
   await t.select('#ins-level', 'Level 2');
   await t.click('[data-place]');
+  clickPlan(15, 480);
+  await t.expectText('.toast-region', 'outside the building line');
+  t.expect(!t.$('#pin-new'), 'no snag outside the building');
   clickPlan(200, 420);
   await t.waitFor(() => t.$('#pin-new'), { message: 'new snag form opens' });
   await t.fill('#pin-new-title', 'Wardrobe door off its runner');
@@ -57,4 +60,17 @@ export default async function heroWorkflow(t) {
   await t.expectText('[data-area="Apt 2.04"]', 'S-2041');
   await t.expectText('[data-area="Apt 2.04"] tr[data-ref="S-2041"]', 'Verified');
   await t.expectText('[data-area="Apt 2.04"]', '1 to close');
+
+  // keyboard path: choose the flat and room from a list instead of clicking the drawing
+  await t.go('#/plan');
+  await t.select('#ins-level', 'Level 2');
+  await t.click('[data-place]');
+  await t.press('[data-place]', 'Enter');
+  await t.waitFor(() => t.$('#pin-new-__place'), { message: 'place list offered' });
+  const opt = Array.from(t.$('#pin-new-__place').options).find((o) => o.textContent === 'Apt 2.05, bedroom');
+  await t.select('#pin-new-__place', opt.value);
+  await t.fill('#pin-new-title', 'Skirting gap behind the door');
+  await t.fill('#pin-new-where', 'Skirting');
+  await t.submit('#pin-new');
+  await t.expectText('[data-pin-detail]', 'Apt 2.05');
 }

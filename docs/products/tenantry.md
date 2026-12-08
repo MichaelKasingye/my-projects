@@ -44,8 +44,8 @@ Dispatch a leak request to a plumber, close it, and see the unit's red badge cle
 
 ## Features
 - **Rent roll**: Charges, payments and balances per unit.
-- **Maintenance**: Requests with priority, vendor and photos.
-- **Tenants**: Leases, contacts and renewal dates.
+- **Maintenance**: Requests with priority, vendor and cost.
+- **Tenants**: Tenant, rent status and open repairs per unit.
 - **Vacancies**: Units coming up and days vacant.
 
 ## Built for

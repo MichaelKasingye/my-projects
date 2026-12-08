@@ -44,7 +44,7 @@ Raise Block B to 9 storeys, run the sun analysis, save it as an option and compa
 
 ## Features
 - **Massing**: Drag volumes and set storeys.
-- **Sun hours**: Shadow and daylight on facades.
+- **Sun hours**: Shadows and sun hours on the open space.
 - **Wind comfort**: Comfort zones at street level.
 - **Noise**: Facade exposure from nearby roads.
 

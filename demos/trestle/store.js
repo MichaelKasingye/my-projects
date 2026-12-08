@@ -5,7 +5,7 @@ import { seed, PROJECT, CODES, CONTINGENCY, COURT, TRADES } from './seed.js';
 
 export { PROJECT, CODES, CONTINGENCY, COURT, TRADES };
 export const usd = (v) => `${v < 0 ? '−' : ''}$${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
-export const usdK = (v) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1000).toFixed(Math.abs(v) >= 100000 ? 0 : 1)}k`;
+export const usdK = (v) => (v === 0 ? '$0' : `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1000).toFixed(Math.abs(v) >= 100000 ? 0 : 1)}k`);
 export const usdM = (v) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1e6).toFixed(2)}M`;
 export const codeOf = (id) => CODES.find((c) => c.id === id);
 export const rfiOf = (s, id) => s.rfis.find((r) => r.id === id);
@@ -29,6 +29,9 @@ export function budget(s) {
 }
 const nextCE = (s) => `CE-0${Math.max(...s.changes.map((c) => Number(c.id.slice(3)))) + 1}`;
 
+/** Days behind: the seeded slip plus schedule impacts from RFIs answered in the demo (Batch 3 review). */
+export const behind = (s) => PROJECT.behind + s.rfis.reduce((a, r) => a + (r.addedDays || 0), 0);
+
 export const store = createStore({
   key: 'demo:trestle',
   seed,
@@ -36,7 +39,7 @@ export const store = createStore({
     'rfi:open': (s, { id }) => ({ log: false, event: overdue(rfiOf(s, id)) ? 'rfi:open:overdue' : 'rfi:open' }),
     'rfi:answer': (s, { id, answer, cost, days, code }) => {
       const r = rfiOf(s, id);
-      Object.assign(r, { answer, cost, days, code, status: 'Answered', court: 'Trestle (GC)', answeredAt: new Date().toISOString() });
+      Object.assign(r, { answer, cost, days, addedDays: days || 0, code, status: 'Answered', court: 'Trestle (GC)', answeredAt: new Date().toISOString() });
       return { log: `${id} answered${cost ? `: cost impact ${usd(cost)}` : ''}${days ? `, ${days} ${days === 1 ? 'day' : 'days'}` : ''}`, event: cost ? 'rfi:answer:cost' : 'rfi:answer' };
     },
     'rfi:convert': (s, { id }) => {

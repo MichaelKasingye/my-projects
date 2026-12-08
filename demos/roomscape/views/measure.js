@@ -12,6 +12,7 @@ export function render(el, ctx) {
   let room = ctx.params?.[0] && roomOf(ctx.params[0]) ? ctx.params[0] : store.state.here;
   let wall = store.state.facing[room] || 'N';
   let pts = [];
+  let labelText = ''; // kept across redraws so a point click does not wipe what was typed (Batch 3 review)
 
   const dist = () => (pts.length === 2 ? Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) : null);
   function snap(x, y) {
@@ -43,7 +44,7 @@ export function render(el, ctx) {
           </div>
           <form class="rs-msave" id="rs-m-form" novalidate>
             <div class="field" style="flex:1 1 14rem"><label class="label" for="rs-m-label">Label</label>
-              <input class="input" id="rs-m-label" maxlength="60" placeholder="For example, Sofa wall" aria-describedby="rs-m-label-err"><p class="field-error" id="rs-m-label-err" hidden></p></div>
+              <input class="input" id="rs-m-label" maxlength="60" value="${labelText}" placeholder="For example, Sofa wall" aria-describedby="rs-m-label-err"><p class="field-error" id="rs-m-label-err" hidden></p></div>
             <button type="submit" class="btn btn-primary" data-save-m>Save measurement</button>
           </form>
         </div>
@@ -82,6 +83,7 @@ export function render(el, ctx) {
       pts = b.dataset.quick === 'width' ? [{ x: 0, y: 1 }, { x: len, y: 1 }] : [{ x: len / 2, y: 0 }, { x: len / 2, y: r.ceiling }];
       draw(); $(`[data-quick="${b.dataset.quick}"]`, el).focus();
     }),
+    on(el, 'input', '#rs-m-label', (e) => { labelText = e.target.value; }),
     on(el, 'click', '[data-reset]', reset),
     on(el, 'submit', '#rs-m-form', (e) => {
       e.preventDefault();
@@ -91,7 +93,7 @@ export function render(el, ctx) {
       if (msg) { input.focus(); return; }
       store.dispatch('measure:save', { room, wall, label, m: Math.round(d * 100) / 100, by: PEOPLE[ctx.persona] || PEOPLE.Viewer });
       ctx.toast(`${label}: ${mm(d)} saved`);
-      pts = []; draw();
+      pts = []; labelText = ''; draw();
     }),
     on(el, 'click', '[data-del]', (_e, b) => store.dispatch('measure:remove', { id: b.dataset.del })),
     store.subscribe(draw),

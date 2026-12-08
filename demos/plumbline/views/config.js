@@ -98,6 +98,8 @@ export const delays = (ctx) => ({
   meta: (r) => html`<span class="num">${r.gap} pts behind</span> · ${r.stage === 'Resolved' ? 'closed' : html`<span class="num">${r.slip} days</span> slip`}<br>${elementOf(r.element).trade}${r.recovery && r.stage !== 'Resolved' ? html`<br>Recover by ${fmt.dateShort(r.recoverBy)}` : ''}`,
   laneTotal: (cards) => (cards.length && cards[0].stage !== 'Resolved' ? `${cards.reduce((a, r) => a + r.slip, 0)} days slip` : ''),
   header: (list) => html`<p class="t-sm" style="margin-bottom:.6rem" data-delay-sum>${list.filter((r) => r.stage !== 'Resolved').length} open delays. A delay moves to Recovery planned only with a written plan and a date.</p>`,
+  // a resolved delay is closed: re-flag the element by raising a new delay from the floor heatmap (Batch 3 review)
+  guard: (r) => (r.stage === 'Resolved' ? `${r.id} is resolved. Raise a new delay from Floors if the work slips again.` : null),
   onMove: (r, from, to, cx) => {
     if (to === 'Recovery planned' && !r.recovery) { recoveryDialog(r, to, cx); return false; }
     cx.store.dispatch('delay:move', { id: r.id, to });

@@ -6,7 +6,7 @@ import { SUBMARKETS, BANDS, psf, sfm, ner, isAnalyst, setOf, compsOf, averages, 
 
 const month = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-function newSet(c, ctx) {
+export function newSet(c, ctx, done) {
   const fid = 'qc-set';
   const f = [
     { key: 'name', label: 'Set name', required: true, maxLength: 60, placeholder: 'For example, Calder Legal relocation' },
@@ -15,7 +15,7 @@ function newSet(c, ctx) {
   ctx.openDialog({
     title: 'New comp set',
     body: html`<form id="${fid}" novalidate><div class="disclaimer" data-error-summary tabindex="-1" hidden style="margin-bottom:1rem"></div>
-      <p class="t-sm" style="margin-bottom:1rem">${c.id}, ${c.address}, is the first comp. Comps you add next go to this set until you pick another in Comp sets.</p>
+      <p class="t-sm" style="margin-bottom:1rem">${c ? `${c.id}, ${c.address}, is the first comp. ` : ''}Comps you add next go to this set until you pick another in Comp sets.</p>
       <div style="display:grid;gap:.9rem">${renderFields(fid, f, {})}</div></form>`,
     actions: html`<button class="btn" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="${fid}">Create set</button>`,
     onMount: (dlg) => {
@@ -25,9 +25,10 @@ function newSet(c, ctx) {
         e.preventDefault();
         const v = readForm(form, f);
         if (!showErrors(form, validate(f, v), fid)) return;
-        ctx.store.dispatch('set:create', { name: v.name.trim(), client: v.client.trim(), first: c.id });
+        ctx.store.dispatch('set:create', { name: v.name.trim(), client: v.client.trim(), first: c?.id || '' });
         dlg.close();
-        ctx.toast(`Set "${v.name.trim()}" created with ${c.id}`);
+        ctx.toast(`Set "${v.name.trim()}" created${c ? ` with ${c.id}` : ''}`);
+        done?.();
       });
     },
   });

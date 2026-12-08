@@ -25,6 +25,8 @@ const lag = (f, key, i) => LAG[`${f}:${key}`] ?? ((f * 5 + i * 3) % 4);
 function measure(f, weeksAgo) {
   const out = {};
   ELEMENTS.forEach((e, i) => { const p = planned(f, e.key, weeksAgo); out[e.key] = p === 0 ? 0 : p >= 100 && lag(f, e.key, i) < 3 ? 100 : Math.max(0, p - lag(f, e.key, i)); });
+  // a trade cannot be further on than the one before it (Batch 3 review: ceiling grid ahead of fire stopping)
+  ELEMENTS.forEach((e, i) => { if (i) out[e.key] = Math.min(out[e.key], out[ELEMENTS[i - 1].key]); });
   return out;
 }
 

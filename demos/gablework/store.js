@@ -44,6 +44,9 @@ export function phasesOf(s, jobId) {
 }
 export const finishOf = (s, jobId) => phasesOf(s, jobId).at(-1).end;
 
+/** Change-order numbers are zero-padded to three digits: CO-014, then CO-100 (not CO-0100). */
+const coId = (api) => `CO-${api.nextId('CO').slice(3).padStart(3, '0')}`;
+
 export const store = createStore({
   key: 'demo:gablework',
   seed,
@@ -57,13 +60,13 @@ export const store = createStore({
       const diff = o.price - c.allowance;
       let co = null;
       if (diff !== 0) {
-        co = api.nextId('CO').replace('CO-', 'CO-0');
+        co = coId(api);
         s.changes.unshift({ id: co, job: CLIENT_JOB, title: `${c.name} ${diff > 0 ? 'upgrade' : 'credit'}: ${o.name}`, amount: diff, days: o.extraDays, phase: c.phase, cat: o.cat, source: 'Selection', status: 'Awaiting client', at: new Date().toISOString() });
       }
       return { log: `${c.name} chosen: ${o.name}${co ? `, ${signed(diff)} against the allowance as ${co}` : ', within the allowance'}`, event: 'selection:choose' };
     },
     'co:create': (s, { title, amount, days, phase, job }, api) => {
-      const id = api.nextId('CO').replace('CO-', 'CO-0');
+      const id = coId(api);
       s.changes.unshift({ id, job, title, amount, days, phase, source: 'Builder', status: 'Awaiting client', at: new Date().toISOString() });
       return { log: `${id} sent to the client: ${title}, ${signed(amount)}${days ? `, ${days} days` : ''}`, event: 'co:create' };
     },

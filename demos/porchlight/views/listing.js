@@ -2,7 +2,7 @@
 // it was built from and each adjustment shown; save the home and request a viewing.
 import { html, setHTML, on, $, fmt } from '../../../assets/js/core/utils.js';
 import { LISTINGS, AGENT, ADJ, listingOf, savedOf, estimateFor, usd, usdK, miles } from '../store.js';
-import { floorPlan, viewingDialog } from './shared.js';
+import { floorPlan, viewingDialog, unsave } from './shared.js';
 
 const sgn = (v) => (v === 0 ? '—' : `${v > 0 ? '+' : '−'}${usd(Math.abs(v))}`);
 
@@ -50,8 +50,8 @@ export function render(el, ctx) {
   const offs = [
     on(el, 'click', '[data-save]', () => {
       const l = listingOf(id);
-      if (savedOf(store.state, id)) { store.dispatch('home:unsave', { id }); ctx.toast(`${l.address} removed from saved homes`); } else { store.dispatch('home:save', { id }); ctx.toast(`${l.address} saved`); }
-      $('[data-save]', el)?.focus();
+      if (savedOf(store.state, id)) unsave(id, ctx).then(() => $('[data-save]', el)?.focus());
+      else { store.dispatch('home:save', { id }); ctx.toast(`${l.address} saved`); $('[data-save]', el)?.focus(); }
     }),
     on(el, 'click', '[data-book]', () => viewingDialog(id, ctx)),
     store.subscribe(draw),

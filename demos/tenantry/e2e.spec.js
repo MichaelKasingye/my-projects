@@ -30,6 +30,9 @@ export default async function heroWorkflow(t) {
   await t.fill('#tn-wo-cost', '240');
   await t.submit('#tn-wo');
   await t.expectText('[data-lane="Closed"]', 'WO-2201');
+  await t.click('[data-move="WO-2201"][data-to="In progress"]');
+  await t.expectText('.toast-region', 'WO-2201 is closed');
+  await t.expectText('[data-lane="Closed"]', 'WO-2201');
 
   await t.go('#/units/EC-2A');
   t.expect(t.$('[data-unit="EC-2A"]').dataset.b === 'amber', 'the leak is fixed; the balance keeps the unit amber');

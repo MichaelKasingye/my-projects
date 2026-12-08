@@ -10,7 +10,7 @@
 | Type style / radius / density | display-heavy / sm / comfortable |
 | Palette | primary `#E8C547`, secondary `#6CA6C1`, background `#16140E`, text `#EDECE8` (dark) |
 | Brand mark | symbol+wordmark: "Roomscape" + door |
-| Demo user | Noor Al-Sayed, Listing agent (one-click) |
+| Demo user | Hana Okafor, Listing agent (one-click) |
 | Personas | Agent, Viewer |
 | Build status | complete |
 
