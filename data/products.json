@@ -5916,7 +5916,9 @@
       "text": "Tn"
     },
     "preview": {
-      "alt": "Tenantry interface: occupancy, collections and open work orders"
+      "alt": "Tenantry interface: occupancy, collections and open work orders",
+      "view": "units",
+      "image": "assets/img/product-previews/tenantry.webp"
     },
     "featured": false,
     "features": [
@@ -5997,7 +5999,7 @@
           "description": "Requests from new to closed."
         }
       ],
-      "heroWorkflow": "Dispatch a leak request to a plumber, close it, and see the unit go green in Units and the work-order count drop in Portfolio.",
+      "heroWorkflow": "Dispatch a leak request to a plumber, close it, and see the unit's red badge clear in Units and the work-order count drop in Portfolio.",
       "personas": [
         "Property manager"
       ]
@@ -6045,7 +6047,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 29,

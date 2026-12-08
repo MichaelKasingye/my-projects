@@ -12,7 +12,7 @@
 | Brand mark | monogram: "Tn" |
 | Demo user | Tomasz Wiśniewski, Property manager (one-click) |
 | Personas | Property manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Property managers chase rent in one system and repairs in another, so a tenant withholding rent over a leak shows up as just a late payment.
@@ -26,7 +26,7 @@ Each unit shows its tenant, rent status and open repairs together, with maintena
 - **−9**: Vacancy days per turn
 
 ## Hero workflow
-Dispatch a leak request to a plumber, close it, and see the unit go green in Units and the work-order count drop in Portfolio.
+Dispatch a leak request to a plumber, close it, and see the unit's red badge clear in Units and the work-order count drop in Portfolio.
 
 ## Demo tour
 1. Find the unit with a red badge (`#/units`)
