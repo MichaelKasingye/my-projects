@@ -12,7 +12,7 @@
 | Brand mark | monogram: "RK" |
 | Demo user | Yara Haddad, Kitchen manager (one-click) |
 | Personas | Kitchen manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Kitchens run four tablets for four delivery apps, re-key every order into the POS and forget to mark a sold-out item on two of them.

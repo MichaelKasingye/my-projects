@@ -8489,7 +8489,9 @@
       "text": "RK"
     },
     "preview": {
-      "alt": "Relay Kitchen interface: incoming orders by stage"
+      "alt": "Relay Kitchen interface: incoming orders by stage",
+      "view": "menu",
+      "image": "assets/img/product-previews/relay-kitchen.webp"
     },
     "featured": false,
     "features": [
@@ -8589,36 +8591,36 @@
         "Order",
         "Channel",
         "Items",
-        "Due"
+        "Stage"
       ],
       "rows": [
         [
-          "A-3381",
-          "Channel A",
-          "3",
-          "12:40"
-        ],
-        [
-          "B-9920",
+          "B-9921",
           "Channel B",
-          "2",
-          "12:45"
+          "2 × Halloumi Wrap, 1 × Fattoush",
+          "New"
         ],
         [
-          "W-0187",
+          "W-0188",
           "Web",
-          "5",
-          "12:50"
+          "2 × Falafel Bowl, 2 × Za'atar Fries",
+          "New"
         ],
         [
           "A-3384",
           "Channel A",
-          "1",
-          "12:52"
+          "1 × Lamb Kofta Plate",
+          "Accepted"
+        ],
+        [
+          "A-3381",
+          "Channel A",
+          "2 × Chicken Shawarma Wrap, 1 × Za'atar Fries",
+          "Ready"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 41,
