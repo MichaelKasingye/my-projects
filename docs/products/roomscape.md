@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Roomscape" + door |
 | Demo user | Noor Al-Sayed, Listing agent (one-click) |
 | Personas | Agent, Viewer |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Remote buyers and tenants book viewings for properties they rule out in thirty seconds, wasting agents' afternoons.
@@ -40,7 +40,7 @@ Walk into the kitchen, add a tag on the oven, and see it in Tags and as a marker
 | `tour` | Tour | custom | Walk the floor plan room by room. |
 | `measure` | Measure | custom | Measure walls and openings. |
 | `tags` | Tags | records-workspace | Tags left on the tour. |
-| `spaces` | Spaces | catalogue | All tours in the library. |
+| `spaces` | Spaces | catalogue | Every room with its size, ceiling and tags. |
 
 ## Features
 - **Plan walkthrough**: Move between rooms on the plan.

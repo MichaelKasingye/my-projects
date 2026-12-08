@@ -17,3 +17,58 @@ body[data-product="roomscape"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="roomscape"] .rs-tour { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+body[data-product="roomscape"] .rs-measure { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; }
+body[data-product="roomscape"] .rs-mside { display: grid; gap: var(--gap); }
+@media (max-width: 1000px) { body[data-product="roomscape"] .rs-tour, body[data-product="roomscape"] .rs-measure { grid-template-columns: 1fr; } }
+body[data-product="roomscape"] .rs-plan { display: block; width: 100%; height: auto; font-family: Arial, sans-serif; }
+body[data-product="roomscape"] .rs-outline { fill: none; stroke: var(--brand-text); stroke-width: 0.14; }
+body[data-product="roomscape"] .rs-room rect { fill: #2A2719; stroke: #8C8672; stroke-width: 0.06; }
+body[data-product="roomscape"] .rs-room[role="button"] { cursor: pointer; outline: none; }
+body[data-product="roomscape"] .rs-room[role="button"]:hover rect, body[data-product="roomscape"] .rs-room[role="button"]:focus-visible rect { fill: #3A3622; }
+body[data-product="roomscape"] .rs-room[role="button"]:focus-visible rect { stroke: var(--brand-secondary); stroke-width: 0.1; }
+body[data-product="roomscape"] .rs-room[data-here="true"] rect, body[data-product="roomscape"] .rs-room[data-hl="true"] rect { fill: #4A4120; stroke: var(--brand-primary); stroke-width: 0.1; }
+body[data-product="roomscape"] .rs-rname { font-size: 0.36px; font-weight: 700; fill: var(--brand-text); }
+body[data-product="roomscape"] .rs-rarea { font-size: 0.28px; fill: var(--brand-muted); }
+body[data-product="roomscape"] .rs-door { stroke: var(--brand-bg); stroke-width: 0.2; }
+body[data-product="roomscape"] .rs-plan-mini .rs-door { stroke: var(--brand-surface); }
+body[data-product="roomscape"] .rs-mark { stroke: var(--brand-bg); stroke-width: 0.05; }
+body[data-product="roomscape"] [data-kind="Question"].rs-mark, body[data-product="roomscape"] .rs-key[data-kind="Question"], body[data-product="roomscape"] .rs-pin[data-kind="Question"] circle { fill: var(--brand-secondary); background: var(--brand-secondary); }
+body[data-product="roomscape"] [data-kind="Note"].rs-mark, body[data-product="roomscape"] .rs-key[data-kind="Note"], body[data-product="roomscape"] .rs-pin[data-kind="Note"] circle { fill: #EDECE8; background: #EDECE8; }
+body[data-product="roomscape"] [data-kind="Issue"].rs-mark, body[data-product="roomscape"] .rs-key[data-kind="Issue"], body[data-product="roomscape"] .rs-pin[data-kind="Issue"] circle { fill: #FF8A65; background: #FF8A65; }
+body[data-product="roomscape"] .rs-you path { fill: var(--brand-primary); }
+body[data-product="roomscape"] .rs-you circle { fill: var(--brand-primary); stroke: var(--brand-bg); stroke-width: 0.06; }
+body[data-product="roomscape"] .rs-legend { display: flex; gap: 1rem; list-style: none; margin: .6rem 0 0; padding: 0; color: var(--brand-muted); }
+body[data-product="roomscape"] .rs-legend li { display: flex; align-items: center; gap: .35rem; }
+body[data-product="roomscape"] .rs-key { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; }
+body[data-product="roomscape"] .rs-faces { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .75rem; }
+body[data-product="roomscape"] .rs-faces .btn[aria-pressed="true"] { background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary); }
+body[data-product="roomscape"] .rs-elev { display: block; width: 100%; height: auto; max-height: 24rem; font-family: Arial, sans-serif; }
+body[data-product="roomscape"] .rs-wall { fill: #2E2B20; stroke: #8C8672; stroke-width: 0.03; }
+body[data-product="roomscape"] .rs-floor { stroke: var(--brand-text); stroke-width: 0.05; }
+body[data-product="roomscape"] .rs-fix rect { fill: #3F3B2B; stroke: #B5AE93; stroke-width: 0.02; }
+body[data-product="roomscape"] .rs-fix text { fill: var(--brand-text); }
+body[data-product="roomscape"] .rs-fix-door rect { fill: #1B1912; stroke: var(--brand-secondary); stroke-dasharray: 0.06 0.04; }
+body[data-product="roomscape"] .rs-fix[role="button"] { cursor: pointer; outline: none; }
+body[data-product="roomscape"] .rs-fix[role="button"]:hover rect, body[data-product="roomscape"] .rs-fix[role="button"]:focus-visible rect { stroke: var(--brand-primary); stroke-width: 0.045; fill: #4A4120; }
+body[data-product="roomscape"] .rs-pin circle { stroke: var(--brand-bg); stroke-width: 0.03; }
+body[data-product="roomscape"] .rs-dim { fill: var(--brand-muted); }
+body[data-product="roomscape"] .rs-mcanvas svg { cursor: crosshair; }
+body[data-product="roomscape"] .rs-mline circle { fill: var(--brand-primary); }
+body[data-product="roomscape"] .rs-mline line { stroke: var(--brand-primary); stroke-width: 0.035; }
+body[data-product="roomscape"] .rs-mbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
+body[data-product="roomscape"] .rs-readout { font-size: var(--fs-xl, 1.5rem); font-weight: 700; color: var(--brand-primary); min-width: 9rem; margin-right: auto; }
+body[data-product="roomscape"] .rs-msave { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+body[data-product="roomscape"] .rs-doors { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .75rem; }
+body[data-product="roomscape"] .rs-doors .t-xs { margin-right: .25rem; text-transform: uppercase; letter-spacing: .06em; }
+body[data-product="roomscape"] .rs-tags { border-top: 1px solid var(--brand-border); padding: .9rem var(--cell-x); }
+body[data-product="roomscape"] .rs-tags ul, body[data-product="roomscape"] .rs-mlist { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .6rem; }
+body[data-product="roomscape"] .rs-tags li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .6rem; align-items: start; }
+body[data-product="roomscape"] .rs-tags .chip { justify-self: start; }
+body[data-product="roomscape"] .rs-answer { margin-top: .3rem; padding-left: .6rem; border-left: 3px solid var(--brand-secondary); }
+body[data-product="roomscape"] .rs-mlist li { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem var(--cell-x); border-top: 1px solid var(--brand-border); }
+body[data-product="roomscape"] .rs-mlist { gap: 0; margin: 0; }
+body[data-product="roomscape"] .rs-thumb { padding: .75rem; background: var(--brand-bg); }
+body[data-product="roomscape"] .rs-thumb .rs-plan { max-height: 8rem; }
+body[data-product="roomscape"] .rs-thumb-big .rs-plan { max-height: 16rem; }
+body[data-product="roomscape"] .rs-plan-mini .rs-room rect { fill: #2A2719; }

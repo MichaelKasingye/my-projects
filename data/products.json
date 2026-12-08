@@ -6347,7 +6347,9 @@
       "symbol": "door"
     },
     "preview": {
-      "alt": "Roomscape interface: walk the floor plan room by room"
+      "alt": "Roomscape interface: walk the floor plan room by room",
+      "view": "tour",
+      "image": "assets/img/product-previews/roomscape.webp"
     },
     "featured": false,
     "features": [
@@ -6425,7 +6427,7 @@
           "label": "Spaces",
           "icon": "building",
           "module": "catalogue",
-          "description": "All tours in the library."
+          "description": "Every room with its size, ceiling and tags."
         }
       ],
       "heroWorkflow": "Walk into the kitchen, add a tag on the oven, and see it in Tags and as a marker on the plan.",
@@ -6477,7 +6479,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 31,
