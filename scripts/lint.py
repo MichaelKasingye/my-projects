@@ -30,6 +30,7 @@ CSS_BANS = [
 ]
 FONT_FAMILY = re.compile(r'font-family\s*:\s*([^;}]+)')
 ALLOWED_FONTS = {'arial', '"helvetica neue"', 'helvetica', '"liberation sans"', 'sans-serif', 'inherit', 'var(--font-sans)'}
+REFERENCES = sorted({p['reference'] for p in __import__('json').loads((ROOT / 'data' / 'products.json').read_text()) if p.get('reference')})
 FRAMEWORKS = re.compile(r'''(?:from|import)\s*\(?\s*['"](react|react-dom|vue|@angular/[\w-]+|svelte|jquery|alpinejs|lit|preact|htmx\.org|solid-js)['"/]''')
 
 
@@ -251,6 +252,11 @@ def lint_js(r):
                 r.error(where, f'import target missing: {spec}')
         if FRAMEWORKS.search(code):
             r.error(where, 'framework import')
+        # registry reference names (any product's) must never appear in a demo's text (Batch 4: "Lemonade" as a drink)
+        if where.startswith('demos/'):
+            for ref in REFERENCES:
+                if re.search(r'(?<![A-Za-z0-9])' + re.escape(ref) + r'(?![A-Za-z0-9])', code):
+                    r.error(where, f'registry reference name "{ref}" in demo source; rename it')
         # content rule: no national ID, card or bank inputs anywhere (Batch 2 review)
         for m in re.finditer(r'<label[^>]*>([^<]*)', code):
             if SENSITIVE.search(m.group(1)):
