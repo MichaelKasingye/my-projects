@@ -7849,7 +7849,9 @@
       "text": "BRIGADE"
     },
     "preview": {
-      "alt": "Brigade POS interface: table map with status"
+      "alt": "Brigade POS interface: table map with status",
+      "view": "floor",
+      "image": "assets/img/product-previews/brigade-pos.webp"
     },
     "featured": false,
     "features": [
@@ -7945,7 +7947,7 @@
       }
     },
     "sample": {
-      "title": "Kitchen, grill station",
+      "title": "Kitchen rail",
       "columns": [
         "Ticket",
         "Table",
@@ -7956,30 +7958,30 @@
         [
           "#284",
           "T7",
-          "2 × hanger steak",
+          "2 × Hanger steak",
           "06:12"
         ],
         [
           "#285",
           "T3",
-          "1 × lamb, 1 × fish",
+          "1 × Lamb rump",
           "04:40"
         ],
         [
           "#287",
-          "T12",
-          "2 × duck",
-          "01:05"
+          "T10",
+          "2 × Burrata, 1 × Beetroot salad",
+          "02:30"
         ],
         [
           "#288",
           "Bar 2",
-          "1 × burger",
-          "00:20"
+          "1 × Burger",
+          "00:21"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 38,

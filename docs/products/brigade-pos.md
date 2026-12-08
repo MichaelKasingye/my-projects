@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "BRIGADE" |
 | Demo user | Marisol Vega, Server (one-click) |
 | Personas | Server, Kitchen |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Servers write orders on pads, walk them to the kitchen and re-key them at a terminal. Courses fire at the wrong time and mains die under the lamp.
