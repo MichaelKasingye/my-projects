@@ -6777,7 +6777,9 @@
       "symbol": "awning"
     },
     "preview": {
-      "alt": "Bazaarline interface: sales, buy-box share and account health"
+      "alt": "Bazaarline interface: sales, buy-box share and account health",
+      "view": "pricing",
+      "image": "assets/img/product-previews/bazaarline.webp"
     },
     "featured": false,
     "features": [
@@ -6906,7 +6908,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 33,

@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "bazaarline" + awning |
 | Demo user | Kenji Watanabe, Marketplace manager (one-click) |
 | Personas | Seller |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Marketplace sellers lose the buy box to a rival a few cents cheaper and run out of stock on their best seller without warning.
