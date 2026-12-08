@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Counterpart" + counter |
 | Demo user | Freya Holm, Owner, Holm & Hearth (one-click) |
 | Personas | Merchant |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Small merchants run their shop across a storefront builder, a spreadsheet of stock and an email inbox, and oversell items they no longer have.

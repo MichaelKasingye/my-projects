@@ -6562,7 +6562,9 @@
       "symbol": "counter"
     },
     "preview": {
-      "alt": "Counterpart interface: today's sales and tasks"
+      "alt": "Counterpart interface: today's sales and tasks",
+      "view": "products",
+      "image": "assets/img/product-previews/counterpart.webp"
     },
     "featured": false,
     "features": [
@@ -6691,7 +6693,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 32,

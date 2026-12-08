@@ -58,7 +58,7 @@ export function validate(fields, values) {
     }
     if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v))) errors[f.key] = 'Enter a valid email address.';
     if (f.maxLength && String(v).length > f.maxLength) errors[f.key] = `${f.label} must be ${f.maxLength} characters or fewer.`;
-    if (f.pattern && !new RegExp(f.pattern).test(String(v))) errors[f.key] = f.patternMessage || `${f.label} is not in the expected format.`;
+    if (f.pattern && !new RegExp(`^(?:${f.pattern.replace(/^\^|\$$/g, '')})$`).test(String(v))) errors[f.key] = f.patternMessage || `${f.label} is not in the expected format.`;
   }
   return errors;
 }
