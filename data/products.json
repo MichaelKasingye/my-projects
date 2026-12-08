@@ -6130,7 +6130,9 @@
       "symbol": "quadrant"
     },
     "preview": {
-      "alt": "Quadrant CRE interface: lease and sale comparables"
+      "alt": "Quadrant CRE interface: lease and sale comparables",
+      "view": "sets",
+      "image": "assets/img/product-previews/quadrant-cre.webp"
     },
     "featured": false,
     "features": [
@@ -6260,7 +6262,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 30,

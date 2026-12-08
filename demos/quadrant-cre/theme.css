@@ -17,3 +17,22 @@ body[data-product="quadrant-cre"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="quadrant-cre"] .qc-active { padding: .6rem .9rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-left: 4px solid var(--brand-primary); }
+body[data-product="quadrant-cre"] .qc-warn { padding: .5rem .75rem; background: #FBF1E6; border-left: 3px solid var(--status-warn); }
+body[data-product="quadrant-cre"] .qc-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: var(--gap); }
+body[data-product="quadrant-cre"] .qc-tabs .btn[aria-pressed="true"] { background: var(--brand-primary); color: var(--brand-on-primary); border-color: var(--brand-primary); }
+body[data-product="quadrant-cre"] .qc-market .kpis, body[data-product="quadrant-cre"] .qc-avg { margin-bottom: var(--gap); }
+body[data-product="quadrant-cre"] .qc-vs { margin-bottom: var(--gap); padding: .6rem .9rem; border-left: 4px solid var(--brand-secondary); background: var(--brand-surface); }
+body[data-product="quadrant-cre"] .qc-charts { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); margin-bottom: var(--gap); }
+body[data-product="quadrant-cre"] .chart .qc-dash { stroke-dasharray: 5 4; }
+body[data-product="quadrant-cre"] tr[data-on="true"] > * { background: #F6ECED; font-weight: 700; }
+body[data-product="quadrant-cre"] .qc-sets { display: grid; gap: var(--gap); grid-template-columns: 17rem minmax(0, 1fr); align-items: start; }
+body[data-product="quadrant-cre"] .qc-setlist ul { list-style: none; margin: 0; padding: 0; }
+body[data-product="quadrant-cre"] .qc-setlist .nav-link { width: 100%; border-radius: 0; border-top: 1px solid var(--brand-border); text-align: left; }
+body[data-product="quadrant-cre"] .qc-setlist .nav-link[aria-current="true"] { background: #F6ECED; box-shadow: inset 3px 0 0 var(--brand-primary); }
+body[data-product="quadrant-cre"] [data-set-detail] .panel-head { flex-wrap: wrap; gap: .5rem; }
+body[data-product="quadrant-cre"] [data-set-detail] .qc-avg { padding: var(--cell-x); margin: 0; }
+body[data-product="quadrant-cre"] [data-set-detail] .qc-vs { margin: 0 var(--cell-x) var(--gap); }
+@media (max-width: 900px) { body[data-product="quadrant-cre"] .qc-sets { grid-template-columns: 1fr; } }
+body[data-product="quadrant-cre"] .table tbody th { text-transform: none; letter-spacing: 0; font-size: inherit; }
+body[data-product="quadrant-cre"] .table tbody th .muted { font-weight: 400; }

@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "QUADRANT" + quadrant |
 | Demo user | Aidan Mercer, Office broker (one-click) |
 | Personas | Broker, Analyst |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Brokers spend half a day building a comp set for a client pitch, copying from PDFs and old deals, and still miss recent transactions.
