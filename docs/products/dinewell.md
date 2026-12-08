@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Dinewell" + plate |
 | Demo user | Oskar Nilsson, Diner (one-click) |
 | Personas | Diner |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Diners call three restaurants to find a table for six on Saturday, and restaurants spend their afternoon prep time answering the phone.

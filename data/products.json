@@ -8063,7 +8063,9 @@
       "symbol": "plate"
     },
     "preview": {
-      "alt": "Dinewell interface: restaurants with tables at your time"
+      "alt": "Dinewell interface: restaurants with tables at your time",
+      "view": "search",
+      "image": "assets/img/product-previews/dinewell.webp"
     },
     "featured": false,
     "features": [
@@ -8175,23 +8177,23 @@
           "Kin Ramen",
           "Japanese",
           "Docklands",
-          "20:15"
-        ],
-        [
-          "Verdure",
-          "Vegetarian",
-          "Market Sq",
-          "18:45, 21:00"
+          "20:00, 20:15, 20:30"
         ],
         [
           "The Salt House",
           "Seafood",
           "Harbour",
-          "19:45"
+          "20:00, 20:30"
+        ],
+        [
+          "Lantern House",
+          "Chinese",
+          "Docklands",
+          "20:30"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 39,
