@@ -12,7 +12,7 @@
 | Brand mark | symbol+wordmark: "Murmuration" + flock |
 | Demo user | Bianca Rossi, Retention lead (one-click) |
 | Personas | Marketer |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 Shops send the same newsletter to everyone, unsubscribes climb, and abandoned carts go unanswered because setting up automations is fiddly.

@@ -17,3 +17,35 @@ body[data-product="murmuration"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="murmuration"] .mm-flows { display: grid; gap: var(--gap); grid-template-columns: 17rem minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { body[data-product="murmuration"] .mm-flows { grid-template-columns: 1fr; } }
+body[data-product="murmuration"] .mm-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+body[data-product="murmuration"] .mm-flow { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .5rem; text-align: left; padding: .75rem .85rem; font: inherit; color: var(--brand-text); background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius); cursor: pointer; }
+body[data-product="murmuration"] .mm-flow:hover { border-color: var(--brand-primary); }
+body[data-product="murmuration"] .mm-flow:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+body[data-product="murmuration"] .mm-flow[aria-current="true"] { border-color: var(--brand-primary); box-shadow: inset 4px 0 0 var(--brand-primary); }
+body[data-product="murmuration"] .mm-flow-name { font-weight: 700; }
+body[data-product="murmuration"] .mm-flow .t-xs { grid-column: 1 / -1; }
+body[data-product="murmuration"] .mm-head { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+body[data-product="murmuration"] .mm-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+body[data-product="murmuration"] .mm-proj { margin-bottom: .75rem; }
+body[data-product="murmuration"] .mm-warn { padding: .5rem .7rem; border-left: 3px solid var(--status-danger); background: var(--brand-tint); margin-bottom: .75rem; }
+body[data-product="murmuration"] .mm-canvas { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; justify-items: center; max-width: 34rem; margin-inline: auto; }
+body[data-product="murmuration"] .mm-node { width: 100%; }
+body[data-product="murmuration"] .mm-card { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .6rem; align-items: start; padding: .7rem .8rem; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius); }
+body[data-product="murmuration"] .mm-node[data-kind="wait"] .mm-card { background: var(--brand-bg); border-style: dashed; }
+body[data-product="murmuration"] .mm-node[data-kind="sms"] .mm-card { border-left: 4px solid var(--brand-secondary); }
+body[data-product="murmuration"] .mm-node[data-kind="email"] .mm-card { border-left: 4px solid var(--brand-primary); }
+body[data-product="murmuration"] .mm-trigger { background: var(--brand-tint); }
+body[data-product="murmuration"] .mm-ico { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-tint); color: var(--brand-primary-ink); }
+body[data-product="murmuration"] .mm-kind { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand-muted); }
+body[data-product="murmuration"] .mm-text { font-weight: 600; overflow-wrap: anywhere; }
+body[data-product="murmuration"] .mm-exit { color: var(--brand-muted); }
+body[data-product="murmuration"] .mm-gap { position: relative; display: grid; justify-items: center; padding: .35rem 0; }
+body[data-product="murmuration"] .mm-gap::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px solid var(--brand-border); }
+body[data-product="murmuration"] .mm-add { position: relative; display: inline-flex; align-items: center; gap: .3rem; min-height: 2rem; padding: .2rem .7rem; font: inherit; font-size: .8rem; color: var(--brand-primary-ink); background: var(--brand-surface); border: 1px dashed var(--brand-primary); border-radius: 999px; cursor: pointer; }
+body[data-product="murmuration"] .mm-add:hover { background: var(--brand-tint); }
+body[data-product="murmuration"] .mm-add:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+body[data-product="murmuration"] .mm-sugg { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; justify-items: start; }
+body[data-product="murmuration"] .mm-sugg .btn { text-align: left; white-space: normal; }
+@media (max-width: 640px) { body[data-product="murmuration"] .kpi-value { font-size: 1.75rem; } }

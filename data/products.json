@@ -7421,7 +7421,9 @@
       "symbol": "flock"
     },
     "preview": {
-      "alt": "Murmuration interface: automation flows and their steps"
+      "alt": "Murmuration interface: automation flows and their steps",
+      "view": "flows",
+      "image": "assets/img/product-previews/murmuration.webp"
     },
     "featured": false,
     "features": [
@@ -7529,13 +7531,13 @@
           "Abandoned cart",
           "Checkout started",
           "Live",
-          "$18,420"
+          "$18,152"
         ],
         [
           "Welcome",
           "Subscribed",
           "Live",
-          "$9,870"
+          "$11,050"
         ],
         [
           "Win-back",
@@ -7547,11 +7549,11 @@
           "Post-purchase",
           "Order fulfilled",
           "Live",
-          "$4,210"
+          "$5,440"
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 36,
