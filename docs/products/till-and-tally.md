@@ -12,7 +12,7 @@
 | Brand mark | wordmark: "Till & Tally" |
 | Demo user | Luca Bianchi, Store manager, Canal St (one-click) |
 | Personas | Store associate, Store manager |
-| Build status | planned |
+| Build status | complete |
 
 ## The problem
 A customer wants a size that is out of stock, the clerk cannot see the other store's shelves, and the sale walks out of the door.

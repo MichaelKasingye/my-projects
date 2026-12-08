@@ -17,3 +17,33 @@ body[data-product="till-and-tally"] {
 /* tokens:end */
 
 /* Product-specific styles below this line are kept when tokens are regenerated. */
+body[data-product="till-and-tally"] .tt-reg { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr) 24rem; align-items: start; }
+@media (max-width: 980px) { body[data-product="till-and-tally"] .tt-reg { grid-template-columns: 1fr; } }
+body[data-product="till-and-tally"] .tt-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+body[data-product="till-and-tally"] .tt-tile { width: 100%; min-height: 6.5rem; display: grid; gap: .2rem; align-content: start; text-align: left; padding: .8rem; font: inherit; color: var(--brand-text); background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: var(--radius); cursor: pointer; }
+body[data-product="till-and-tally"] .tt-tile:hover { border-color: var(--brand-primary); }
+body[data-product="till-and-tally"] .tt-tile:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+body[data-product="till-and-tally"] .tt-tile-name { font-weight: 700; }
+body[data-product="till-and-tally"] .tt-tile-price { font-size: 1.25rem; font-weight: 700; }
+body[data-product="till-and-tally"] .tt-basket { position: sticky; top: 1rem; }
+body[data-product="till-and-tally"] .tt-lines { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .6rem; }
+body[data-product="till-and-tally"] .tt-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto 4.5rem; gap: .5rem; align-items: center; }
+body[data-product="till-and-tally"] [data-receipt] .tt-lines li { grid-template-columns: minmax(0, 1fr) auto; }
+body[data-product="till-and-tally"] .tt-lines li > .num { text-align: right; }
+body[data-product="till-and-tally"] .tt-step { display: inline-flex; align-items: center; gap: .35rem; }
+body[data-product="till-and-tally"] .tt-disc { display: grid; grid-template-columns: auto 5rem; gap: .3rem .6rem; align-items: center; margin: .75rem 0; }
+body[data-product="till-and-tally"] .tt-disc .t-xs { grid-column: 1 / -1; }
+body[data-product="till-and-tally"] .tt-sub, body[data-product="till-and-tally"] .tt-total { display: flex; justify-content: space-between; gap: 1rem; }
+body[data-product="till-and-tally"] .tt-total { border-top: 1px solid var(--brand-border); padding-top: .6rem; margin-top: .4rem; font-size: 1.2rem; }
+body[data-product="till-and-tally"] .tt-total strong { font-size: 1.6rem; }
+body[data-product="till-and-tally"] .tt-pay { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .75rem; }
+body[data-product="till-and-tally"] .tt-pay .btn { min-height: 3rem; font-size: 1.05rem; }
+body[data-product="till-and-tally"] .tt-note { padding: .5rem .7rem; background: var(--brand-tint); border-left: 3px solid var(--brand-primary); margin-top: .6rem; }
+body[data-product="till-and-tally"] .tt-sizes { display: grid; gap: .75rem; }
+body[data-product="till-and-tally"] .tt-size { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem; align-items: start; padding-top: .6rem; border-top: 1px solid var(--brand-border); }
+body[data-product="till-and-tally"] .tt-size-h { font-weight: 700; font-size: 1.2rem; }
+body[data-product="till-and-tally"] .tt-size > .btn { justify-self: start; }
+body[data-product="till-and-tally"] .tt-remote { grid-column: 2; display: flex; flex-wrap: wrap; gap: .4rem; }
+body[data-product="till-and-tally"] .tt-n[data-n="out"] { color: var(--status-danger); font-weight: 700; }
+body[data-product="till-and-tally"] .tt-n[data-n="low"] { color: #8A5A00; font-weight: 700; }
+@media (max-width: 640px) { body[data-product="till-and-tally"] .kpi-value { font-size: 1.75rem; } }

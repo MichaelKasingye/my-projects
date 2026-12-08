@@ -7204,7 +7204,9 @@
       "text": "Till & Tally"
     },
     "preview": {
-      "alt": "Till & Tally interface: basket, totals and simulated payment"
+      "alt": "Till & Tally interface: basket, totals and simulated payment",
+      "view": "register",
+      "image": "assets/img/product-previews/till-and-tally.webp"
     },
     "featured": false,
     "features": [
@@ -7334,7 +7336,7 @@
         ]
       ]
     },
-    "buildStatus": "planned"
+    "buildStatus": "complete"
   },
   {
     "id": 35,
